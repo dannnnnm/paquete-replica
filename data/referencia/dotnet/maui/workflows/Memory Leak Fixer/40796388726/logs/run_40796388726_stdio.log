@@ -1,0 +1,174 @@
+[INFO] Auto-detected DNS servers from /run/systemd/resolve/resolv.conf: 168.63.129.16
+[WARN] ⚠️  Using --env-all: All host environment variables will be passed to container
+[WARN]    This may expose sensitive credentials if logs or configs are shared
+[INFO] API proxy enabled: OpenAI=false, Anthropic=false, Copilot=true (github-token), Gemini=false, Vertex=false
+[INFO] COPILOT_MODEL 'gpt-6.1-sol' is not in this AWF version's offline catalog; deferring validation to runtime provider discovery
+[INFO] Allowed domains: *.blob.core.windows.net, *.githubusercontent.com, *.vsblob.vsassets.io, api.business.githubcopilot.com, api.enterprise.githubcopilot.com, api.github.com, api.githubcopilot.com, api.individual.githubcopilot.com, api.nuget.org, api.snapcraft.io, archive.ubuntu.com, azure.archive.ubuntu.com, azuresearch-usnc.nuget.org, azuresearch-ussc.nuget.org, builds.dotnet.microsoft.com, ci.dot.net, codeload.github.com, crl.geotrust.com, crl.globalsign.com, crl.identrust.com, crl.sectigo.com, crl.thawte.com, crl.usertrust.com, crl.verisign.com, crl3.digicert.com, crl4.digicert.com, crls.ssl.com, dc.services.visualstudio.com, dev.azure.com, dist.nuget.org, docs.github.com, dot.net, dotnet.microsoft.com, dotnetcli.blob.core.windows.net, github-cloud.githubusercontent.com, github-cloud.s3.amazonaws.com, github.blog, github.com, github.githubassets.com, host.docker.internal, json-schema.org, json.schemastore.org, keyserver.ubuntu.com, lfs.github.com, nuget.org, nuget.pkg.github.com, nugetregistryv2prod.blob.core.windows.net, objects.githubusercontent.com, ocsp.digicert.com, ocsp.geotrust.com, ocsp.globalsign.com, ocsp.identrust.com, ocsp.sectigo.com, ocsp.ssl.com, ocsp.thawte.com, ocsp.usertrust.com, ocsp.verisign.com, oneocsp.microsoft.com, packagecloud.io, packages.cloud.google.com, packages.microsoft.com, patch-diff.githubusercontent.com, patchdiff.githubusercontent.com, pkgs.dev.azure.com, ppa.launchpad.net, raw.githubusercontent.com, registry.npmjs.org, s.symcb.com, s.symcd.com, security.ubuntu.com, telemetry.enterprise.githubcopilot.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com, www.googleapis.com, www.microsoft.com, awmg-mcpg
+[INFO] Network-isolation mode: enforcing egress via Docker network topology (no host iptables, no sudo).
+[INFO] Generating configuration files...
+[WARN] Network-isolation: removing 1 non-portable DNS server(s) that may become unreachable from Docker bridge containers when host routing is modified by tools like Tailscale: 168.63.129.16
+[WARN] Network-isolation: no portable DNS servers remain after filtering; falling back to 8.8.8.8, 8.8.4.4. If your environment requires specific DNS, use --dns-servers to override.
+[INFO] API proxy sidecar enabled - API keys will be held securely in sidecar container
+[INFO] API proxy will route through Squid to respect domain whitelisting
+[INFO] Starting containers...
+[INFO] Topology mode: starting squid-proxy first to create awf-net...
+ Network awf-1793235014032_awf-ext  Creating
+ Network awf-1793235014032_awf-ext  Created
+ Network awf-net  Creating
+ Network awf-net  Created
+ Container awf-squid  Creating
+ Container awf-squid  Created
+ Container awf-squid  Starting
+ Container awf-squid  Started
+[INFO] squid-proxy started; attaching topology peers before full bring-up...
+[INFO] Attaching 1 trusted container(s) to the internal network...
+[INFO] Network-isolation: connecting container "awmg-mcpg" to "awf-net"...
+[INFO] Topology peer "awmg-mcpg" has IP 172.30.0.2 on awf-net
+[INFO] Patched docker-compose.yml with 3 topology peer host(s) for static DNS compatibility
+[INFO] Appended 3 topology peer(s) to chroot hosts file: /tmp/awf-1793235014032/chroot-zuH9xq/hosts
+[INFO] Topology peers attached; continuing with full container bring-up...
+ Container awf-api-proxy  Creating
+ Container awf-squid  Recreate
+ Container awf-api-proxy  Created
+ Container awf-squid  Recreated
+ Container awf-agent  Creating
+ Container awf-agent  Created
+ Container awf-api-proxy  Starting
+ Container awf-squid  Starting
+ Container awf-api-proxy  Started
+ Container awf-squid  Started
+ Container awf-api-proxy  Waiting
+ Container awf-squid  Waiting
+ Container awf-api-proxy  Healthy
+ Container awf-squid  Healthy
+ Container awf-agent  Starting
+ Container awf-agent  Started
+[SUCCESS] Containers started successfully
+[INFO] Executing agent command...
+[entrypoint] Agentic Workflow Firewall - Agent Container
+[entrypoint] ==================================
+[entrypoint] Adjusting awfuser UID:GID from 1000:1000 to 1001:1001
+[entrypoint] UID/GID adjustment complete
+[entrypoint] Configuring DNS...
+[entrypoint] DNS configured with Docker embedded DNS (127.0.0.11) only
+[entrypoint] iptables-init skipped (proxy-based egress): skipping init container wait
+[health-check] API Proxy Pre-flight Check
+[health-check] ==========================================
+[health-check] Checking GitHub Copilot API proxy configuration...
+[health-check] COPILOT_API_URL=http://172.30.0.30:10002
+[health-check] ✓ COPILOT_GITHUB_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_PROVIDER_API_KEY is placeholder value (correct)
+[health-check] COPILOT_PROVIDER_BASE_URL=http://172.30.0.30:10002 (offline+BYOK mode)
+[health-check] ✓ COPILOT_PROVIDER_BASE_URL matches COPILOT_API_URL
+[health-check] ✓ Copilot CLI offline+BYOK mode configured
+[health-check] Testing connectivity to GitHub Copilot API proxy at http://172.30.0.30:10002...
+[health-check] ✓ GitHub Copilot API proxy is reachable at http://172.30.0.30:10002
+[health-check] ==========================================
+[health-check] ✓ All API proxy health checks passed
+[health-check] ✓ Credential isolation verified
+[health-check] ✓ Connectivity established
+[health-check] ==========================================
+[entrypoint] Pre-seeding JVM build tool proxy configuration (squid-proxy:3128)...
+[entrypoint] ✓ Created Maven proxy config (/host/home/runner/.m2/settings.xml)
+[entrypoint] ✓ Created Gradle proxy config (/host/home/runner/.gradle/gradle.properties)
+[entrypoint] ✓ Set JAVA_TOOL_OPTIONS with proxy and nonProxyHosts flags
+[entrypoint] Proxy configuration:
+[entrypoint]   HTTP_PROXY=http://172.30.0.10:3128
+[entrypoint]   HTTPS_PROXY=http://172.30.0.10:3128
+[entrypoint] Network information:
+[entrypoint]   IP address: 172.30.0.20 
+[entrypoint]   Hostname: 4b52f64df7c8
+[entrypoint] ==================================
+[entrypoint] Chroot mode enabled - dropping CAP_SYS_CHROOT and CAP_SYS_ADMIN
+[entrypoint] Switching to awfuser (UID: 1001, GID: 1001)
+[entrypoint] Executing command: /bin/bash -c /bin/bash -c 'set +o histexpand; export PATH="${RUNNER_TEMP}/gh-aw/mcp-cli/bin:$PATH" && : "${RUNNER_TOOL_CACHE:?RUNNER_TOOL_CACHE must be set}"; GH_AW_TOOL_CACHE="$RUNNER_TOOL_CACHE"; export PATH="$(find "$GH_AW_TOOL_CACHE" -maxdepth 5 -type d -name bin 2>/dev/null | tr '\''\n'\'' '\'':'\'')$PATH"; [ -n "$GOROOT" ] && export PATH="$GOROOT/bin:$PATH" || true; [ -n "$ERLANG_HOME" ] && export PATH="$ERLANG_HOME/bin:$PATH" || true && GH_AW_NODE_EXEC="${GH_AW_NODE_BIN:-}"; if [ -z "$GH_AW_NODE_EXEC" ] || [ ! -x "$GH_AW_NODE_EXEC" ]; then GH_AW_NODE_EXEC="$(command -v node 2>/dev/null || true)"; fi; if [ -z "$GH_AW_NODE_EXEC" ]; then echo "node runtime missing on this runner — check runtimes.node in workflow YAML" >&2; exit 127; fi; GH_AW_NPM_GLOBAL_ROOT="$(npm root -g 2>/dev/null || true)"; if [ -n "$GH_AW_NPM_GLOBAL_ROOT" ]; then export NODE_PATH="${GH_AW_NPM_GLOBAL_ROOT}${NODE_PATH:+:${NODE_PATH}}"; fi; "$GH_AW_NODE_EXEC" "${RUNNER_TEMP}/gh-aw/actions/copilot_harness.cjs" "${RUNNER_TEMP}/gh-aw/bin/copilot" --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-tool github --allow-tool safeoutputs --allow-tool '\''shell(awk)'\'' --allow-tool '\''shell(basename)'\'' --allow-tool '\''shell(bash)'\'' --allow-tool '\''shell(cat)'\'' --allow-tool '\''shell(chmod)'\'' --allow-tool '\''shell(curl:*)'\'' --allow-tool '\''shell(cut)'\'' --allow-tool '\''shell(date)'\'' --allow-tool '\''shell(dirname)'\'' --allow-tool '\''shell(dotnet:*)'\'' --allow-tool '\''shell(echo)'\'' --allow-tool '\''shell(env)'\'' --allow-tool '\''shell(exit)'\'' --allow-tool '\''shell(find)'\'' --allow-tool '\''shell(gh:*)'\'' --allow-tool '\''shell(git add:*)'\'' --allow-tool '\''shell(git branch:*)'\'' --allow-tool '\''shell(git checkout:*)'\'' --allow-tool '\''shell(git commit:*)'\'' --allow-tool '\''shell(git merge:*)'\'' --allow-tool '\''shell(git rm:*)'\'' --allow-tool '\''shell(git status)'\'' --allow-tool '\''shell(git switch:*)'\'' --allow-tool '\''shell(git:*)'\'' --allow-tool '\''shell(github:*)'\'' --allow-tool '\''shell(grep)'\'' --allow-tool '\''shell(head)'\'' --allow-tool '\''shell(jq)'\'' --allow-tool '\''shell(ls)'\'' --allow-tool '\''shell(mkdir)'\'' --allow-tool '\''shell(printf)'\'' --allow-tool '\''shell(pwd)'\'' --allow-tool '\''shell(safeoutputs:*)'\'' --allow-tool '\''shell(sed)'\'' --allow-tool '\''shell(set)'\'' --allow-tool '\''shell(sh)'\'' --allow-tool '\''shell(sort)'\'' --allow-tool '\''shell(tail)'\'' --allow-tool '\''shell(tee)'\'' --allow-tool '\''shell(test)'\'' --allow-tool '\''shell(tr)'\'' --allow-tool '\''shell(uniq)'\'' --allow-tool '\''shell(wc)'\'' --allow-tool '\''shell(xargs)'\'' --allow-tool '\''shell(yq)'\'' --allow-tool write --allow-all-paths --add-dir "${GITHUB_WORKSPACE}" --prompt-file /tmp/gh-aw/aw-prompts/prompt.txt'
+
+[entrypoint] Chroot mode: running command inside host filesystem (/host)
+[entrypoint] Mounted procfs at /host/proc (nosuid,nodev,noexec,hidepid=2)
+[entrypoint] One-shot token library copied to chroot at /tmp/awf-lib/one-shot-token.so
+[entrypoint] System CA bundle found at /etc/ssl/certs/ca-certificates.crt (already accessible in chroot)
+[entrypoint] DNS configuration created in chroot (/host/etc/resolv.conf)
+[entrypoint] Running as host user: runner (UID: 1001)
+[entrypoint] Chroot working directory: /home/runner/work/maui/maui
+[entrypoint] Using host PATH for chroot
+[entrypoint] Adding JAVA_HOME/bin to PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin
+[entrypoint] DNS configuration will be removed on exit
+[entrypoint] Transferred /host/tmp/gh-aw ownership to chroot user (1001:1001)
+[entrypoint][WARN] Failed to transfer /host/home/runner/work/_temp/gh-aw/safeoutputs ownership to chroot user
+[entrypoint] Node.js available via GH_AW_NODE_BIN: /usr/local/bin/node
+[entrypoint] Unsetting sensitive tokens from parent shell environment...
+[entrypoint] Unset COPILOT_GITHUB_TOKEN from /proc/1/environ
+[entrypoint] Unset COPILOT_PROVIDER_API_KEY from /proc/1/environ
+[copilot-harness] starting: command=/home/runner/work/_temp/gh-aw/bin/copilot maxRetries=3 initialDelayMs=5000 backoffMultiplier=2 maxDelayMs=60000 nodeVersion=v22.23.4 platform=linux
+[copilot-harness] pre-flight: command is accessible and executable: /home/runner/work/_temp/gh-aw/bin/copilot
+[copilot-harness] resolved --prompt-file: path=/tmp/gh-aw/aw-prompts/prompt.txt size=40845B
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: saved 18004B to /tmp/gh-aw/sandbox/firewall/awf-reflect.json
+[copilot-harness] COPILOT_PROVIDER_WIRE_API already set to responses — skipping auto-configure
+[copilot-harness] attempt 1: spawning: /home/runner/work/_temp/gh-aw/bin/copilot --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-tool github --allow-tool safeoutputs --allow-tool shell(awk) --allow-tool sh
+[copilot-harness] attempt 1: process started (pid=113)
+● Orient checkout and discover required GitHub CLIs (shell)                                       5s
+  │ dotnet --version; git branch --show-current; git log --oneline -1; git status --short; github
+  │ --help; safeoutputs --help
+  └ 21 lines…
+
+● Read discovery and completion command schemas (shell)
+  │ github search_pull_requests --help; github search_issues --help; github pull_request_read
+  │ --help; safeoutputs noop --help
+  └ 56 lines…
+
+● Find workflow leak-fix PRs before selecting new work (shell)
+  │ printf '%s' '{"query":"repo:dotnet/maui is:pr is:open label:agentic-workflows \"[leak-fix]\"
+  │ in:title","sort":"created","order":"asc","perPage":100}' | github search_pull_requests .
+  └ 13 lines…
+
+● Find oldest eligible scanner leak issues (shell)
+  │ printf '%s' '{"query":"repo:dotnet/maui is:issue is:open label:agentic-workflows \"[leak-scan]\"
+  │ in:title","sort":"created","order":"asc","perPage":100}' | github search_issues .
+  └ 13 lines…
+
+● Record no eligible leak work through required safe output (shell)
+  │ safeoutputs noop --message "Memory Leak Fixer: no action needed. Complete GitHub searches found
+  │ no open [leak-fix] PRs labeled agentic-workflows requiring review follow-up and no open
+  │ [leak-scan] issues labeled agentic-workflows. No files changed and no PR emitted."
+  └ 13 lines…
+
+[copilot-harness] attempt 1: post-result watchdog armed inactivityTimeout=120000ms
+
+
+Changes    +0 -0
+Duration   24s
+Tokens     ↑ 206.3k (169.3k cached, 37.0k written) • ↓ 437 (53 reasoning)
+Resume     copilot --resume=46f6ff2c-cacf-45b8-a490-212aeb4d78bd
+[copilot-harness] attempt 1: process exit event exitCode=0
+[copilot-harness] attempt 1: process closed exitCode=0 duration=25s stdout=1381B stderr=179B hasOutput=true
+[copilot-harness] success on attempt 1: totalDuration=25s
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: saved 18195B to /tmp/gh-aw/sandbox/firewall/awf-reflect.json
+[copilot-harness] done: exitCode=0 totalDuration=25s
+[INFO] Stopping containers...
+ Container awf-agent  Stopping
+ Container awf-agent  Stopped
+ Container awf-agent  Removing
+ Container awf-agent  Removed
+ Container awf-squid  Stopping
+ Container awf-api-proxy  Stopping
+ Container awf-api-proxy  Stopped
+ Container awf-api-proxy  Removing
+ Container awf-api-proxy  Removed
+ Container awf-squid  Stopped
+ Container awf-squid  Removing
+ Container awf-squid  Removed
+ Network awf-1793235014032_awf-ext  Removing
+ Network awf-net  Removing
+ Network awf-net  Resource is still in use
+ Network awf-1793235014032_awf-ext  Removed
+[SUCCESS] Containers stopped successfully
+[INFO] Agent session state preserved at: /tmp/awf-agent-session-state-1793235014032
+[INFO] API proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs
+[INFO] CLI proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/cli-proxy-logs
+[INFO] Squid logs available at: /tmp/gh-aw/sandbox/firewall/logs
+[INFO] Audit artifacts available at: /tmp/gh-aw/sandbox/firewall/audit
+[SUCCESS] Command completed successfully
+Process exiting with code: 0

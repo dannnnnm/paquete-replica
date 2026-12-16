@@ -1,0 +1,38 @@
+{
+    "run_id": 42718453732,
+    "run_name": "Fstar NFV PR audit",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-11-09T23:11:50Z",
+    "artifacts": "https://api.github.com/repos/Z3Prover/z3/actions/runs/42718453732/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 6691,
+            "aic": 12.216610000000001,
+            "ambient_context": {
+                "input_tokens": 5333,
+                "cached_tokens": 0
+            },
+            "action_minutes": 5,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            }
+        ]
+    }
+}

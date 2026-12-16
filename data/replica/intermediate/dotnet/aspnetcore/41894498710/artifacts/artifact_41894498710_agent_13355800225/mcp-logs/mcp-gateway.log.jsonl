@@ -1,0 +1,1 @@
+{"line": 1157, "parts": [{"kind": "call", "id": null, "tool": "noop"}], "data": "[2026-11-04T19:14:52.924Z] [INFO] [client] MCP tool call request, session=agent:386cf2e863e7, tool=noop, args={\"integrity\":\"high\",\"message\":\"Source-only review of dotnet/aspnetcore#70294 at [REDACTED] completed with no findings; no review comments were published.\",\"secrecy\":\"public\"}"}

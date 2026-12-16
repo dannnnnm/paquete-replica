@@ -1,0 +1,23 @@
+{
+ "total_count": 3,
+ "workflow_runs": [
+  {
+   "id": 35832896185,
+   "run_attempt": 1,
+   "name": "CI Failure Doctor",
+   "placeholder": true
+  },
+  {
+   "id": 35832580273,
+   "run_attempt": 1,
+   "name": "CI Failure Doctor",
+   "placeholder": true
+  },
+  {
+   "id": 34114725380,
+   "run_attempt": 1,
+   "name": "CI Failure Doctor",
+   "placeholder": true
+  }
+ ]
+}

@@ -1,0 +1,793 @@
+{
+    "overview": {
+        "run_id": 40796388726,
+        "workflow_name": "Memory Leak Fixer",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-10-29T00:47:55Z",
+        "started_at": "2026-10-29T00:47:55Z",
+        "updated_at": "2026-10-29T00:53:33Z",
+        "duration": "5.6m",
+        "event": "schedule",
+        "branch": "main",
+        "url": "https://github.com/dotnet/maui/actions/runs/40796388726",
+        "logs_path": "D:\\gaw-miner\\logs\\run-40796388726"
+    },
+    "comparison": {
+        "baseline_found": true,
+        "baseline": {
+            "run_id": 40688594066,
+            "workflow_name": "Memory Leak Fixer",
+            "conclusion": "success",
+            "created_at": "2026-10-28T12:32:08Z",
+            "selection": "cohort_match",
+            "matched_on": [
+                "event",
+                "task_domain",
+                "execution_style",
+                "actuation_style",
+                "dispatch_mode",
+                "tool_breadth"
+            ]
+        },
+        "delta": {
+            "turns": {
+                "before": 0,
+                "after": 0,
+                "changed": false
+            },
+            "posture": {
+                "before": "read_only",
+                "after": "read_only",
+                "changed": false
+            },
+            "blocked_requests": {
+                "before": 0,
+                "after": 0,
+                "changed": false
+            }
+        },
+        "classification": {
+            "label": "stable"
+        },
+        "recommendation": {
+            "action": "No action needed; this run matches the selected successful baseline closely."
+        }
+    },
+    "task_domain": {
+        "name": "code_fix",
+        "label": "Code Fix",
+        "reason": "The workflow appears oriented toward code changes or pull request review."
+    },
+    "behavior_fingerprint": {
+        "execution_style": "directed",
+        "tool_breadth": "narrow",
+        "actuation_style": "read_only",
+        "resource_profile": "moderate",
+        "dispatch_mode": "standalone",
+        "agentic_fraction": 0
+    },
+    "metrics": {
+        "token_usage": 206740,
+        "ambient_context": {
+            "input_tokens": 32083,
+            "cached_tokens": 0
+        },
+        "action_minutes": 6,
+        "error_count": 0,
+        "warning_count": 0
+    },
+    "key_findings": [
+        {
+            "category": "performance",
+            "severity": "medium",
+            "title": "High Token Usage",
+            "description": "Used 207k tokens",
+            "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+        },
+        {
+            "category": "success",
+            "severity": "info",
+            "title": "Workflow Completed Successfully",
+            "description": "Completed in 0 turns with no errors",
+            "impact": "No action needed"
+        }
+    ],
+    "recommendations": [
+        {
+            "priority": "low",
+            "action": "Monitor workflow performance over time",
+            "reason": "Tracking metrics helps identify trends and optimization opportunities",
+            "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+        }
+    ],
+    "observability_insights": [
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Directed execution path",
+            "summary": "The run remained relatively linear with 0 turns and 0 tool types.",
+            "evidence": "turns=0 tool_types=0"
+        },
+        {
+            "category": "actuation",
+            "severity": "info",
+            "title": "Read-only posture observed",
+            "summary": "The workflow stayed in an analysis posture and did not emit any GitHub write actions.",
+            "evidence": "created_items=0 safe_items=0"
+        },
+        {
+            "category": "network",
+            "severity": "info",
+            "title": "Network policy aligned",
+            "summary": "The firewall observed 14 request(s) with 0 blocked, for a 0% block rate.",
+            "evidence": "blocked=0 total=14"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Log template patterns mined",
+            "summary": "Analysis identified 2 distinct event templates across 6 pipeline stages from 2 events.",
+            "evidence": "tool_result=1 finish=1"
+        },
+        {
+            "category": "reliability",
+            "severity": "low",
+            "title": "1 anomalous event pattern(s) detected",
+            "summary": "Anomaly detection flagged 1 event(s) as unusual based on template similarity and cluster rarity.",
+            "evidence": "stage=tool_result score=0.65: new log template discovered; rare cluster (few observations)"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Agent stage sequence",
+            "summary": "The observed pipeline stage sequence for this run.",
+            "evidence": "tool_result finish"
+        }
+    ],
+    "performance_metrics": {
+        "tokens_per_minute": 36699.40828402367,
+        "network_requests": 14
+    },
+    "engine_config": {
+        "engine_id": "copilot",
+        "engine_name": "GitHub Copilot CLI",
+        "model": "gpt-6.1-sol",
+        "version": "1.0.79",
+        "cli_version": "v0.86.2",
+        "firewall_version": "v0.27.44",
+        "trigger_event": "schedule",
+        "repository": "dotnet/maui"
+    },
+    "prompt_analysis": {
+        "prompt_size": 40845,
+        "prompt_file": "aw-prompts\\prompt.txt"
+    },
+    "session_analysis": {
+        "wall_time": "5.6m",
+        "timeout_detected": false
+    },
+    "safe_output_summary": {
+        "total_items": 0,
+        "items_by_type": {},
+        "summary": "No items",
+        "temporary_id_map_status": "loaded"
+    },
+    "downloaded_files": [
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\.downloaded-artifacts\\all",
+            "size": 0,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\agent-stdio.log",
+            "size": 14840,
+            "description": "Agent standard output/error logs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\agent_output.json",
+            "size": 289,
+            "description": "Validated safe outputs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\agent_usage.json",
+            "size": 163,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\aw-prompts\\prompt-import-tree.json",
+            "size": 43364,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\aw-prompts\\prompt-template.txt",
+            "size": 14788,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\aw-prompts\\prompt.txt",
+            "size": 40845,
+            "description": "Input prompt for AI agent"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\aw_info.json",
+            "size": 856,
+            "description": "Engine configuration and workflow metadata"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\awf-config.json",
+            "size": 6693,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\detection.log",
+            "size": 11831,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\github_rate_limits.jsonl",
+            "size": 970,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\gateway.md",
+            "size": 5875,
+            "description": "Markdown documentation"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\github.log",
+            "size": 5760,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\mcp-gateway.log",
+            "size": 353416,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\observed-url-domains.json",
+            "size": 2,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\rpc-messages.jsonl",
+            "size": 92282,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\safeoutputs\\server.log",
+            "size": 9288,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\safeoutputs.log",
+            "size": 43188,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\mcp-logs\\tools.json",
+            "size": 10552,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\models.json",
+            "size": 14703,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\pre-agent-audit.txt",
+            "size": 64104,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\run_summary.json",
+            "size": 37778,
+            "description": "Cached summary of workflow run analysis"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\safe-output-items.jsonl",
+            "size": 0,
+            "description": "Created items manifest (audit trail)"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\safeoutputs.jsonl",
+            "size": 266,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\agent\\logs\\process-1793235028108-113.log",
+            "size": 1075173,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\audit\\awf-resolved-config.json",
+            "size": 13152,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\audit\\docker-compose.redacted.yml",
+            "size": 25474,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\audit\\policy-manifest.json",
+            "size": 5179,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\audit\\squid.conf",
+            "size": 8816,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\awf-reflect.json",
+            "size": 18195,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\access.log",
+            "size": 3544,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\api-proxy-logs\\models.json",
+            "size": 16933,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\api-proxy-logs\\otel.jsonl",
+            "size": 5895,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\api-proxy-logs\\token-tracker-audit.jsonl",
+            "size": 2288,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\api-proxy-logs\\token-usage.jsonl",
+            "size": 3182,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\audit.jsonl",
+            "size": 7025,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\sandbox\\firewall\\logs\\cache.log",
+            "size": 6404,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\temporary-id-map.json",
+            "size": 3,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\usage\\activity\\summary.json",
+            "size": 432,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\usage\\agent\\token_usage.jsonl",
+            "size": 3182,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\usage\\agent_usage.json",
+            "size": 163,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\usage\\detection\\token_usage.jsonl",
+            "size": 0,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\usage\\github_rate_limits.jsonl",
+            "size": 970,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\0_conclusion.txt",
+            "size": 33722,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\1_safe_outputs.txt",
+            "size": 34995,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\2_detection.txt",
+            "size": 93081,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\3_agent.txt",
+            "size": 395350,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\4_activation.txt",
+            "size": 119652,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\5_pat_pool.txt",
+            "size": 5998,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\6_pre_activation.txt",
+            "size": 5695,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\activation\\system.txt",
+            "size": 784,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\agent\\system.txt",
+            "size": 573,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\conclusion\\system.txt",
+            "size": 1074,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\detection\\system.txt",
+            "size": 689,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\pat_pool\\system.txt",
+            "size": 574,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\pre_activation\\system.txt",
+            "size": 706,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-40796388726\\workflow-logs\\safe_outputs\\system.txt",
+            "size": 767,
+            "description": "Text file"
+        }
+    ],
+    "noops": [
+        {
+            "message": "Memory Leak Fixer: no action needed. Complete GitHub searches found no open [leak-fix] PRs labeled agentic-workflows requiring review follow-up and no open [leak-scan] issues labeled agentic-workflows. No files changed and no PR emitted.",
+            "timestamp": "",
+            "workflow_name": "Memory Leak Fixer",
+            "run_id": 40796388726
+        }
+    ],
+    "firewall_token_usage": {
+        "total_input_tokens": 206303,
+        "total_output_tokens": 437,
+        "total_cache_read_tokens": 169265,
+        "total_cache_write_tokens": 0,
+        "total_requests": 6,
+        "total_duration_ms": 16144,
+        "total_response_bytes": 1646886,
+        "cache_efficiency": 0,
+        "ambient_context": {
+            "input_tokens": 32083,
+            "cached_tokens": 0
+        },
+        "by_model": {
+            "gpt-6.1-sol": {
+                "provider": "copilot",
+                "input_tokens": 206303,
+                "output_tokens": 437,
+                "cache_read_tokens": 169265,
+                "cache_write_tokens": 0,
+                "requests": 6,
+                "duration_ms": 16144,
+                "response_bytes": 1646886
+            }
+        },
+        "subagent_model_requests": [
+            {
+                "agent_name": "container",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "host",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "peer",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "server",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "awk",
+                "invocation_count": 2,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "basename",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "bash",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "cat",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "chmod",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "cut",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "date",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "dirname",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "echo",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "env",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "exit",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "find",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "grep",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "head",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "jq",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "ls",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "mkdir",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "printf",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "pwd",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "sed",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "set",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "sh",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "sort",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "tail",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "tee",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "test",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "tr",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "uniq",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "wc",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "xargs",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "shell",
+                "requested_model": "yq",
+                "invocation_count": 1,
+                "effective_model": "gpt-6.1-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            }
+        ],
+        "subagent_model_actuals": [
+            {
+                "model": "gpt-6.1-sol",
+                "provider": "copilot",
+                "requests": 6
+            }
+        ],
+        "mismatch_count": 36,
+        "warnings": [
+            "partial or incorrect data: sub-agent model requests are inferred from agent-stdio.log; use token_usage.jsonl for reliable token consumption"
+        ]
+    },
+    "github_rate_limit_usage": {
+        "total_requests_made": 5,
+        "core_consumed": 4,
+        "core_consumed_source": "response_headers_delta",
+        "core_remaining": 14995,
+        "core_limit": 15000,
+        "resources": [
+            {
+                "resource": "core",
+                "requests_made": 5,
+                "quota_consumed": 4,
+                "final_remaining": 14995,
+                "limit": 15000
+            }
+        ]
+    },
+    "firewall_analysis": {
+        "allowed_domains": [
+            "api.githubcopilot.com:443"
+        ],
+        "total_requests": 14,
+        "allowed_requests": 14,
+        "blocked_requests": 0,
+        "requests_by_domain": {
+            "api.githubcopilot.com:443": {
+                "allowed": 14,
+                "blocked": 0
+            }
+        }
+    },
+    "policy_analysis": {
+        "policy_summary": "10 rules, SSL Bump disabled, DLP disabled",
+        "rule_hits": [],
+        "total_requests": 0,
+        "allowed_count": 0,
+        "denied_count": 0,
+        "unique_domains": 0
+    }
+}

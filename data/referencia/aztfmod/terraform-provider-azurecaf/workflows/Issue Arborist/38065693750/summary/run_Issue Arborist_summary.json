@@ -1,0 +1,57 @@
+{
+    "run_id": 38065693750,
+    "run_name": "Issue Arborist",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-10-10T15:57:23Z",
+    "artifacts": "https://api.github.com/repos/aztfmod/terraform-provider-azurecaf/actions/runs/38065693750/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 161393,
+            "aic": 1.252466,
+            "ambient_context": {
+                "input_tokens": 22131,
+                "cached_tokens": 0
+            },
+            "action_minutes": 5,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 161k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            },
+            {
+                "category": "optimization",
+                "severity": "low",
+                "title": "Potential Deterministic Alternative",
+                "description": "This Issue Response run looks stable enough that deterministic automation may be a simpler fit.",
+                "impact": "A deterministic implementation may be cheaper and easier to govern"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            },
+            {
+                "priority": "medium",
+                "action": "Consider whether a scripted rule or deterministic workflow step could replace this agentic path.",
+                "reason": "This Issue Response run looks stable enough that deterministic automation may be a simpler fit."
+            }
+        ]
+    }
+}

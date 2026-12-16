@@ -1,0 +1,64 @@
+{
+    "run_id": 37388719244,
+    "run_name": "CI Doctor \u2014 Weekly Remediation",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-10-05T23:28:51Z",
+    "artifacts": "https://api.github.com/repos/openvinotoolkit/openvino/actions/runs/37388719244/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 205283,
+            "aic": 414.20615000000004,
+            "ambient_context": {
+                "input_tokens": 8000,
+                "cached_tokens": 0
+            },
+            "action_minutes": 47,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 205k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "network",
+                "severity": "medium",
+                "title": "Blocked Network Requests",
+                "description": "Agent attempted to access blocked domains: raw.githubusercontent.com:443, storage.openvinotoolkit.org:443",
+                "impact": "Blocked requests may indicate missing network permissions or unexpected behavior"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            },
+            {
+                "category": "performance",
+                "severity": "high",
+                "title": "Resource Heavy For Domain",
+                "description": "This Issue Response run consumed a heavy execution profile for its task shape.",
+                "impact": "Higher cost and latency than a comparable well-behaved run"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "medium",
+                "action": "Add blocked domains to the workflow network allow-list",
+                "reason": "Firewall-blocked domains prevent the agent from completing its tasks",
+                "example": "Add the blocked domain(s) to your workflow frontmatter:\n\n```yaml\nnetwork:\n  allowed:\n    - raw.githubusercontent.com:443\n    - storage.openvinotoolkit.org:443\n```"
+            },
+            {
+                "priority": "high",
+                "action": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions.",
+                "reason": "This Issue Response run consumed a heavy execution profile for its task shape."
+            }
+        ]
+    }
+}

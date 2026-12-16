@@ -1,0 +1,829 @@
+[INFO] Auto-detected DNS servers from /run/systemd/resolve/resolv.conf: 168.63.129.16
+[WARN] ⚠️  Using --env-all: All host environment variables will be passed to container
+[WARN]    This may expose sensitive credentials if logs or configs are shared
+[INFO] API proxy enabled: OpenAI=false, Anthropic=false, Copilot=true (github-token), Gemini=false, Vertex=false
+[INFO] Allowed domains: *.pythonhosted.org, anaconda.org, api.snapcraft.io, archive.ubuntu.com, azure.archive.ubuntu.com, binstar.org, bootstrap.pypa.io, conda.anaconda.org, conda.binstar.org, crl.geotrust.com, crl.globalsign.com, crl.identrust.com, crl.sectigo.com, crl.thawte.com, crl.usertrust.com, crl.verisign.com, crl3.digicert.com, crl4.digicert.com, crls.ssl.com, files.pythonhosted.org, github.com, json-schema.org, json.schemastore.org, keyserver.ubuntu.com, ocsp.digicert.com, ocsp.geotrust.com, ocsp.globalsign.com, ocsp.identrust.com, ocsp.sectigo.com, ocsp.ssl.com, ocsp.thawte.com, ocsp.usertrust.com, ocsp.verisign.com, packagecloud.io, packages.cloud.google.com, packages.microsoft.com, pip.pypa.io, ppa.launchpad.net, pypi.org, pypi.python.org, repo.anaconda.com, repo.continuum.io, s.symcb.com, s.symcd.com, security.ubuntu.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com, www.googleapis.com, awmg-mcpg
+[INFO] Network-isolation mode: enforcing egress via Docker network topology (no host iptables, no sudo).
+[INFO] Generating configuration files...
+[INFO] API proxy sidecar enabled - API keys will be held securely in sidecar container
+[INFO] API proxy will route through Squid to respect domain whitelisting
+[INFO] Starting containers...
+[INFO] Topology mode: starting squid-proxy first to create awf-net...
+ Network awf-net  Creating
+ Network awf-net  Created
+ Network awf-gdxxkc_awf-ext  Creating
+ Network awf-gdxxkc_awf-ext  Created
+ Container awf-squid  Creating
+ Container awf-squid  Created
+ Container awf-squid  Starting
+ Container awf-squid  Started
+[INFO] squid-proxy started; attaching topology peers before full bring-up...
+[INFO] Attaching 1 trusted container(s) to the internal network...
+[INFO] Network-isolation: connecting container "awmg-mcpg" to "awf-net"...
+[INFO] Topology peer "awmg-mcpg" has IP 172.30.0.2 on awf-net
+[INFO] Patched docker-compose.yml with 3 topology peer host(s) for static DNS compatibility
+[INFO] Appended 3 topology peer(s) to chroot hosts file: /tmp/awf-GDXXkC/chroot-WaICG3/hosts
+[INFO] Topology peers attached; continuing with full container bring-up...
+ Container awf-api-proxy  Creating
+ Container awf-squid  Recreate
+ Container awf-api-proxy  Created
+ Container awf-squid  Recreated
+ Container awf-agent  Creating
+ Container awf-agent  Created
+ Container awf-squid  Starting
+ Container awf-api-proxy  Starting
+ Container awf-api-proxy  Started
+ Container awf-squid  Started
+ Container awf-api-proxy  Waiting
+ Container awf-squid  Waiting
+ Container awf-squid  Healthy
+ Container awf-api-proxy  Healthy
+ Container awf-agent  Starting
+ Container awf-agent  Started
+[SUCCESS] Containers started successfully
+[INFO] Executing agent command...
+[entrypoint] Agentic Workflow Firewall - Agent Container
+[entrypoint] ==================================
+[entrypoint] Adjusting awfuser UID:GID from 1000:1000 to 1001:1001
+[entrypoint] UID/GID adjustment complete
+[entrypoint] Configuring DNS...
+[entrypoint] DNS configured with Docker embedded DNS (127.0.0.11) only
+[entrypoint] iptables-init skipped (proxy-based egress): skipping init container wait
+[health-check] API Proxy Pre-flight Check
+[health-check] ==========================================
+[health-check] Checking GitHub Copilot API proxy configuration...
+[health-check] COPILOT_API_URL=http://172.30.0.30:10002
+[health-check] ✓ COPILOT_GITHUB_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_PROVIDER_API_KEY is placeholder value (correct)
+[health-check] COPILOT_PROVIDER_BASE_URL=http://172.30.0.30:10002 (offline+BYOK mode)
+[health-check] ✓ COPILOT_PROVIDER_BASE_URL matches COPILOT_API_URL
+[health-check] ✓ Copilot CLI offline+BYOK mode configured
+[health-check] Testing connectivity to GitHub Copilot API proxy at http://172.30.0.30:10002...
+[health-check] ✓ GitHub Copilot API proxy is reachable at http://172.30.0.30:10002
+[health-check] ==========================================
+[health-check] ✓ All API proxy health checks passed
+[health-check] ✓ Credential isolation verified
+[health-check] ✓ Connectivity established
+[health-check] ==========================================
+[entrypoint] Pre-seeding JVM build tool proxy configuration (squid-proxy:3128)...
+[entrypoint] ✓ Created Maven proxy config (/host/home/runner/.m2/settings.xml)
+[entrypoint] ✓ Created Gradle proxy config (/host/home/runner/.gradle/gradle.properties)
+[entrypoint] ✓ Set JAVA_TOOL_OPTIONS with proxy and nonProxyHosts flags
+[entrypoint] Proxy configuration:
+[entrypoint]   HTTP_PROXY=http://172.30.0.10:3128
+[entrypoint]   HTTPS_PROXY=http://172.30.0.10:3128
+[entrypoint] Network information:
+[entrypoint]   IP address: 172.30.0.20 
+[entrypoint]   Hostname: 503873f04580
+[entrypoint] ==================================
+[entrypoint] Chroot mode enabled - dropping CAP_SYS_CHROOT and CAP_SYS_ADMIN
+[entrypoint] Switching to awfuser (UID: 1001, GID: 1001)
+[entrypoint] Executing command: /bin/bash -c /bin/bash -c 'set +o histexpand; export PATH="${RUNNER_TEMP}/gh-aw/mcp-cli/bin:$PATH" && : "${RUNNER_TOOL_CACHE:?RUNNER_TOOL_CACHE must be set}"; GH_AW_TOOL_CACHE="$RUNNER_TOOL_CACHE"; GH_AW_TOOL_BINS="$(find "$GH_AW_TOOL_CACHE" -maxdepth 5 -type d -name bin 2>/dev/null | tr '\''\n'\'' '\'':'\'')"; GH_AW_TOOL_BINS="${GH_AW_TOOL_BINS%:}"; export PATH="$PATH${GH_AW_TOOL_BINS:+:}$GH_AW_TOOL_BINS"; [ -n "$GOROOT" ] && export PATH="$GOROOT/bin:$PATH" || true; [ -n "$ERLANG_HOME" ] && export PATH="$ERLANG_HOME/bin:$PATH" || true && GH_AW_NODE_EXEC="${GH_AW_NODE_BIN:-}"; if [ -z "$GH_AW_NODE_EXEC" ] || [ ! -x "$GH_AW_NODE_EXEC" ]; then GH_AW_NODE_EXEC="$(command -v node 2>/dev/null || true)"; fi; if [ -z "$GH_AW_NODE_EXEC" ]; then echo "node runtime missing on this runner — check runtimes.node in workflow YAML" >&2; exit 127; fi; GH_AW_NPM_GLOBAL_ROOT="$(npm root -g 2>/dev/null || true)"; if [ -n "$GH_AW_NPM_GLOBAL_ROOT" ]; then export NODE_PATH="${GH_AW_NPM_GLOBAL_ROOT}${NODE_PATH:+:${NODE_PATH}}"; fi; "$GH_AW_NODE_EXEC" "${RUNNER_TEMP}/gh-aw/actions/copilot_harness.cjs" "${RUNNER_TEMP}/gh-aw/bin/copilot" --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-all-tools --allow-all-paths --add-dir "${GITHUB_WORKSPACE}" --prompt-file /tmp/gh-aw/aw-prompts/prompt.txt'
+
+[entrypoint] Chroot mode: running command inside host filesystem (/host)
+[entrypoint] Mounted procfs at /host/proc (nosuid,nodev,noexec,hidepid=2)
+[entrypoint] Bind-mounted container cgroup subtree at /host/sys/fs/cgroup (ro)
+[entrypoint] One-shot token library copied to chroot at /run/awf-lib/one-shot-token.so
+[entrypoint] Chromium/Playwright runtime libraries staged for chroot at /host/run/awf-lib/browser-libs
+[entrypoint] System CA bundle found at /etc/ssl/certs/ca-certificates.crt (already accessible in chroot)
+[entrypoint] DNS configuration created in chroot (/host/etc/resolv.conf)
+[entrypoint] Running as host user: runner (UID: 1001)
+[entrypoint] Chroot working directory: /home/runner/work/openvino/openvino
+[entrypoint] Using host PATH for chroot
+[entrypoint] Adding JAVA_HOME/bin to PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin
+[entrypoint] DNS configuration will be removed on exit
+[entrypoint] Transferred /host/tmp/gh-aw ownership to chroot user (1001:1001)
+[entrypoint][WARN] Failed to transfer /host/home/runner/work/_temp/gh-aw/safeoutputs ownership to chroot user
+[entrypoint] Node.js available via GH_AW_NODE_BIN: /usr/local/bin/node
+[entrypoint] Unsetting sensitive tokens from parent shell environment...
+[entrypoint] Unset COPILOT_GITHUB_TOKEN from /proc/1/environ
+[entrypoint] Unset COPILOT_PROVIDER_API_KEY from /proc/1/environ
+[copilot-harness] starting: command=/home/runner/work/_temp/gh-aw/bin/copilot maxRetries=3 initialDelayMs=5000 backoffMultiplier=2 maxDelayMs=60000 nodeVersion=v22.23.3 platform=linux
+[copilot-harness] pre-flight: command is accessible and executable: /home/runner/work/_temp/gh-aw/bin/copilot
+[copilot-harness] resolved --prompt-file: path=/tmp/gh-aw/aw-prompts/prompt.txt size=21998B
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: unable to persist reflect payload to /home/runner/work/_temp/awf-reflect.json: EACCES: permission denied, open '/home/runner/work/_temp/awf-reflect.json'
+[copilot-harness] inference routing: mode=cli configuredModel="claude-sonnet-5" endpoint=managed-by-copilot-cli
+[copilot-harness] attempt 1: spawning: /home/runner/work/_temp/gh-aw/bin/copilot --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-all-tools --allow-all-paths --add-dir /home/runner/work/openvino/openvino -p
+[copilot-harness] attempt 1: process started (pid=390)
+● Read summary and tracking issue files (shell)
+  │ echo "--- summary.txt ---"; cat /tmp/gh-aw/agent/ci-doctor-remediation/summary.txt 2>/dev/null;
+  │ echo; echo "--- tracking-issue.txt ---"; cat
+  │ /tmp/gh-aw/agent/ci-doctor-remediation/tracking-issue.txt 2>/dev/null; echo "(end)"; echo; echo
+  │ "--- dir tree ---"; find /tmp/gh-aw/agent/ci-doctor-remediation/ -maxdepth 3 | head -100
+  └ 96 lines…
+
+● View top pattern details (shell)
+  │ cd /tmp/gh-aw/agent/ci-doctor-remediation
+  │ echo "=== a87e9543 pattern ==="; cat mq/patterns/a87e95431b0e8175.json
+  │ echo; echo "=== 5b4b1e69 pattern ==="; cat mq/patterns/5b4b1e6917a69856.json
+  │ echo; echo "=== eb0b94c8 pattern ==="; cat mq/patterns/eb0b94c864ee1a85.json
+  │ echo; echo "=== d94563b0 pattern (post-commit) ==="; cat …
+  └ 113 lines…
+
+● View investigation records for flaky ACL test (shell)
+  │ cd /tmp/gh-aw/agent/ci-doctor-remediation
+  │ echo "=== mq investigation for eb0b94c8 (2026-10-02-04-38-52) ==="
+  │ cat mq/investigations/2026-10-02-04-38-52-777-36963098158.json
+  │ echo; echo "=== post-commit investigation d94563b0 ==="
+  │ cat post-commit/investigations/2026-09-30-10-22-26-000-36698768818.json…
+  └ 82 lines…
+
+● View PCH investigation record (shell)
+  │ cd /tmp/gh-aw/agent/ci-doctor-remediation
+  │ cat mq/investigations/2026-10-05-23-14-06-031-37382707255.json
+  │
+  └ 33 lines…
+
+● View remaining fields of PCH investigation (shell)
+  │ cd /tmp/gh-aw/agent/ci-doctor-remediation
+  │ python3 -c "
+  │ import json
+  │ d = json.load(open('mq/investigations/2026-10-05-23-14-06-031-37382707255.json'))
+  │ print(json.dumps({k:v for k,v in d.items() if k in …
+  └ 5 lines…
+
+● View libopenvino investigation (shell)
+  │ cd /tmp/gh-aw/agent/ci-doctor-remediation
+  │ cat mq/investigations/2026-10-01-12-33-04-000-36855299174.json
+  │
+  └ 36 lines…
+
+● Find LLM accuracy test workflow file (shell)
+  │ find /home/runner/work/openvino/openvino/.github -iname "*llm_accuracy*" 2>/dev/null
+  └ 1 line…
+
+● View LLM accuracy test job workflow (shell)
+  │ cat /home/runner/work/openvino/openvino/.github/workflows/job_llm_accuracy_tests.yml
+  └ 126 lines…
+
+● Check LLM test requirements and install action (shell)
+  │ find /home/runner/work/openvino/openvino -path "*/tests/llm/requirements.txt" -o -path
+  │ "*/tests/llm/accuracy_conformance.py" 2>/dev/null
+  │ echo "---"
+  │ cat /home/runner/work/openvino/openvino/tests/llm/requirements.txt 2>/dev/null
+  │ echo "---install_ov_wheels---"…
+  └ 95 lines…
+
+● Investigate whowhatbench extras dependency on openvino_genai (shell)                           13s
+  │ grep -n "llm-test-openvino\|openvino_genai\|extras_require\|install_requires" -r
+  │ /home/runner/work/openvino/openvino/tests/llm/ 2>/dev/null
+  │ echo "---"
+  │ pip download --no-deps -d /tmp/gh-aw/agent/genai_check "whowhatbench[llm-test-openvino] @ git+
+  │ https://github.com/openvinotoolkit/openvino.genai.git#subdirectory=tools/who_what_benchmark" …
+  └ 12 lines…
+
+● Check whowhatbench package metadata for genai dependency (shell)
+  │ cd /tmp/gh-aw/agent/genai_check
+  │ unzip -p whowhatbench-1.0.0.dev0+7a797268.zip "*/METADATA" 2>/dev/null | grep -i "Requires-Dist"
+  │ | sort -u
+  └ No Content
+
+● List zip contents (shell)
+  │ cd /tmp/gh-aw/agent/genai_check
+  │ unzip -l whowhatbench-1.0.0.dev0+7a797268.zip | head -30
+  └ 30 lines…
+
+● View setup.py, setup.cfg, requirements for extras (shell)
+  │ cd /tmp/gh-aw/agent/genai_check
+  │ unzip -p whowhatbench-1.0.0.dev0+7a797268.zip whowhatbench/setup.py
+  │ echo "=== setup.cfg ==="
+  │ unzip -p whowhatbench-1.0.0.dev0+7a797268.zip whowhatbench/setup.cfg
+  │ echo "=== requirements.txt ==="…
+  └ 140 lines…
+
+● Search for genai wheel artifact handling (shell)
+  │ grep -rn "openvino_genai_wheel\|genai.*wheel\|openvino_genai"
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_llm_accuracy_tests.yml
+  │ echo "--- search broader for genai wheel artifact pattern ---"
+  │ grep -rln "openvino_genai" /home/runner/work/openvino/openvino/.github/workflows/*.yml | head
+  │ -20
+  └ 1 line…
+
+✗ Check constraints.txt for openvino pinning (shell)
+  │ cat /home/runner/work/openvino/openvino/tests/constraints.txt 2>/dev/null | head -30
+  │ echo "---"
+  │ grep -n "openvino\b\|openvino-genai\|openvino_genai"
+  │ /home/runner/work/openvino/openvino/tests/constraints.txt
+  └ numpy>=1.23.2,<2.6.0  # Python bindings, frontends
+    attrs==26.1.0
+    distro==1.9.0
+    h5py>=3.1.0,<3.17.0
+    Jinja2>=2.11.2
+    pandas>=1.3.5
+    pymongo>=3.12.0
+    PyYAML>=5.4.1
+    scipy>=1.11.1
+    sympy>=1.10
+    wheel>=0.38.1
+    defusedxml>=0.7.1
+    tensorflow>=2.5,<2.21.0
+    requests>=2.33.0
+    onnx>=1.22.0
+    onnxruntime>=1.23.2
+    opencv-python>=4.5
+    paddlepaddle==3.3.0
+    protobuf>=5.26.0,<7.0.0
+    py>=1.9.0
+    pytest>=5.0,<9.2
+    pytest-dependency==0.6.1
+    pytest-html==4.2.0
+    pytest-timeout==2.4.0
+    kornia==0.8.3
+
+    --extra-index-url https://download.pytorch.org/whl/cpu
+    torch~=2.13.0
+    torchvision~=0.28.0
+    ---
+    Failed with exit code 1
+
+● Check openvino-genai PyPI metadata for openvino dependency spec (shell)
+  │ pip download --no-deps -d /tmp/gh-aw/agent/genai2 openvino-genai 2>&1 | tail -5
+  │ cd /tmp/gh-aw/agent/genai2 && ls
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile([f for f in __import__('os').listdir('.') if f.endswith('.whl')][0])…
+  └ 16 lines…
+
+● Search workflows for genai wheel build artifacts (shell)
+  │ grep -rln "genai" /home/runner/work/openvino/openvino/.github/workflows/*.yml | head -20
+  │ echo "---"
+  │ grep -n "openvino_genai\|genai_wheel\|GenAI"
+  │ /home/runner/work/openvino/openvino/.github/workflows/linux.yml 2>/dev/null | head -30
+  └ 3 lines…
+
+● Find primTypeCheck implementation (shell)
+  │ grep -n "primTypeCheck\s*(" -r /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/f
+  │ unctional/utils/cpu_test_utils.*
+  └ 3 lines…
+
+● Check if genai wheel bundles libopenvino.so (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ for n in z.namelist():…
+  └ 6 lines…
+
+● Check genai wheel requires-dist (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ print(z.read('openvino_genai-2026.4.1.0.dist-info/METADATA').decode())…
+  └ 14 lines…
+
+● List all Requires-Dist lines (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ md = z.read('openvino_genai-2026.4.1.0.dist-info/METADATA').decode()…
+  └ 8 lines…
+
+✗ Search for genai wheel references across CI (shell)
+  │ grep -rln "genai"
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_python_unit_tests.yml
+  │ /home/runner/work/openvino/openvino/.github/workflows/linux.yml 2>/dev/null
+  │ grep -rn "openvino_genai\|openvino-genai"
+  │ /home/runner/work/openvino/openvino/.github/workflows/*.yml …
+  └
+    Failed with exit code 1
+
+● Search for genai wheel artifact names and callers of LLM accuracy job (shell)
+  │ grep -rln "genai_wheel\|GenAI_Wheel\|openvino_genai_wheel\|Wheels_GenAI\|openvino_genai.*wheel"
+  │ /home/runner/work/openvino/openvino/.github 2>/dev/null
+  │ echo "---search job_llm_accuracy_tests callers---"
+  │ grep -rln "job_llm_accuracy_tests" /home/runner/work/openvino/openvino/.github/workflows/*.yml
+  └ 2 lines…
+
+● View LLM accuracy job invocation context in ubuntu_24.yml (shell)
+  │ grep -n "job_llm_accuracy_tests\|LLM_Accuracy\|needs:"
+  │ /home/runner/work/openvino/openvino/.github/workflows/ubuntu_24.yml | head -40
+  └ 23 lines…
+
+● List full genai wheel contents (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ for n in z.namelist():…
+  └ 13 lines…
+
+● Check optimum-intel dependency on openvino version (shell)
+  │ pip download --no-deps -d /tmp/gh-aw/agent/oi_check "optimum-intel[nncf,tests]==2.0.0" 2>&1 |
+  │ tail -5
+  │ cd /tmp/gh-aw/agent/oi_check && ls
+  └ 6 lines…
+
+● Check Openvino_tokenizers job definition (shell)
+  │ sed -n '1,100p' /home/runner/work/openvino/openvino/.github/workflows/ubuntu_24.yml | grep -n
+  │ "Openvino_tokenizers\|job_build_wheel\|job_tokenizers\|uses:"
+  └ 5 lines…
+
+● View Openvino_tokenizers and LLM_Accuracy job definitions (shell)
+  │ sed -n '95,200p' /home/runner/work/openvino/openvino/.github/workflows/ubuntu_24.yml
+  └ 106 lines…
+
+● View full genai metadata header (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ md = z.read('openvino_genai-2026.4.1.0.dist-info/METADATA').decode()…
+  └ 53 lines…
+
+✗ Check if genai wheel built in job_build_linux (shell)
+  │ grep -n "genai\|GenAI" /home/runner/work/openvino/openvino/.github/workflows/job_build_linux.yml
+  └
+    Failed with exit code 1
+
+● Search for any genai build job in repo CI (shell)
+  │ grep -rln "openvino.genai\|openvino_genai"
+  │ /home/runner/work/openvino/openvino/.github/workflows/*.yml
+  │ /home/runner/work/openvino/openvino/.github/actions/*/action.yml 2>/dev/null
+  │ echo "---"
+  │ find /home/runner/work/openvino/openvino -iname "*genai*" -path "*.github*" 2>/dev/null
+  └ 2 lines…
+
+● Check for nightly index usage for genai install alignment (shell)
+  │ grep -rn "storage.openvinotoolkit.org\|extra-index-url\|--pre"
+  │ /home/runner/work/openvino/openvino/tests/llm/requirements.txt
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_llm_accuracy_tests.yml 2>/dev/null
+  │ echo "---check other genai test setups elsewhere in repo e.g. samples tests---"
+  │ grep -rln "openvino-genai\|openvino_genai" /home/runner/work/openvino/openvino/tests/ …
+  └ 3 lines…
+
+● Check optimum-intel dependency pins on openvino (shell)
+  │ cd /tmp/gh-aw/agent/oi_check
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('optimum_intel-2.0.0-py3-none-any.whl')
+  │ for n in z.namelist():…
+  └ 15 lines…
+
+● Check openvino_tokenizers dependency on openvino version pin (shell)
+  │ pip download --no-deps -d /tmp/gh-aw/agent/tok_check openvino_tokenizers 2>&1 | tail -3
+  │ cd /tmp/gh-aw/agent/tok_check
+  │ python3 -c "
+  │ import zipfile, glob
+  │ f = glob.glob('*.whl')[0]…
+  └ 16 lines…
+
+● View primTypeCheck assertion context (shell)
+  │ sed -n '220,270p' /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/functional/uti
+  │ ls/cpu_test_utils.cpp
+  └ 51 lines…
+
+● Check repo version info for build numbering (shell)
+  │ cat /home/runner/work/openvino/openvino/src/cmake/version.cmake 2>/dev/null | head -20
+  │ find /home/runner/work/openvino/openvino -maxdepth 2 -iname "VERSION*" 2>/dev/null
+  │ cat /home/runner/work/openvino/openvino/VERSION.txt 2>/dev/null
+  │ echo "---"
+  │ grep -rn "OpenVINO_VERSION\|ov_version\|CI_BUILD_NUMBER\|build_number" …
+  └ 2 lines…
+
+● Check if genai nightly install pattern exists elsewhere (shell)
+  │ grep -n "genai\|storage.openvinotoolkit"
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_gguf_llamacpp_validation.yml | head
+  │ -20
+  └ 1 line…
+
+✗ Search for pinned genai versions anywhere in repo (shell)
+  │ grep -rn "openvino-genai\s*==\|openvino_genai\s*==" /home/runner/work/openvino/openvino
+  │ --include="*.txt" --include="*.yml" --include="*.cfg" --include="*.toml" 2>/dev/null
+  └
+    Failed with exit code 1
+
+● Check for nightly wheel index usage pattern elsewhere (shell)
+  │ grep -rln "storage.openvinotoolkit.org" /home/runner/work/openvino/openvino/.github/
+  │ /home/runner/work/openvino/openvino/tests/ 2>/dev/null | head -20
+  └ 9 lines…
+
+● View openvino_provider action for nightly wheel pattern (shell)
+  │ cat /home/runner/work/openvino/openvino/.github/actions/openvino_provider/action.yml | head -60
+  └ 60 lines…
+
+● Search for PCH configuration in CMake (shell)
+  │ grep -rn "PCH\|target_precompile_headers\|ENABLE_PCH\|invalid-pch"
+  │ /home/runner/work/openvino/openvino/cmake/*.cmake
+  │ /home/runner/work/openvino/openvino/CMakeLists.txt 2>/dev/null | head -40
+  └ No Content
+
+● Search for PCH cmake usage (shell)
+  │ grep -rln "precompile_headers\|PRECOMPILE_HEADERS\|cmake_pch"
+  │ /home/runner/work/openvino/openvino --include="*.cmake" --include="CMakeLists.txt" 2>/dev/null |
+  │ head -20
+  └ 4 lines…
+
+● View faster_build.cmake PCH logic (shell)
+  │ grep -n "precompile\|PCH\|pch"
+  │ /home/runner/work/openvino/openvino/cmake/developer_package/faster_build.cmake
+  └ 11 lines…
+
+● Find ARM64 cross-compile workflow and PCH enable flags (shell)
+  │ grep -rn "ENABLE_FASTER_BUILD\|FASTER_BUILD_PCH\b"
+  │ /home/runner/work/openvino/openvino/src/core/reference/CMakeLists.txt
+  │ /home/runner/work/openvino/openvino/cmake/developer_package/*.cmake 2>/dev/null | head -20
+  │ echo "---check arm64 cross compile workflow for sccache/PCH flags---"
+  │ grep -rln "arm64_cross\|ARM64 cross" …
+  └ 10 lines…
+
+● Check ARM64 workflow cmake options and sccache config (shell)
+  │ grep -n "ENABLE_FASTER_BUILD\|sccache\|cmake-options\|SCCACHE"
+  │ /home/runner/work/openvino/openvino/.github/workflows/ubuntu_22_arm64_cross_compilation.yml
+  └ 2 lines…
+
+● View ARM64 workflow cmake options section (shell)
+  │ sed -n '1,60p'
+  │ /home/runner/work/openvino/openvino/.github/workflows/ubuntu_22_arm64_cross_compilation.yml |
+  │ grep -n "runner\|image\|sccache\|SCCACHE_"
+  │ echo "---"
+  │ sed -n '130,170p' …
+  └ 43 lines…
+
+● Inspect RPATH and NEEDED libs of genai python extension (shell)
+  │ cd /tmp/gh-aw/agent/genai2
+  │ python3 -c "
+  │ import zipfile
+  │ z = zipfile.ZipFile('openvino_genai-2026.4.1.0-2636-cp313-cp313-manylinux_2_28_x86_64.whl')
+  │ z.extract('openvino_genai/py_openvino_genai.cpython-313-x86_64-linux-gnu.so', …
+  └ 28 lines…
+
+✗ Check for existing version-matching patterns (shell)
+  │ grep -n "ov_version\|get_ov_version\|wheel_version\|openvino-.*\.whl\|openvino_wheel"
+  │ /home/runner/work/openvino/openvino/.github/actions/openvino_provider/action.yml | head -20
+  │ echo "---search nightly wheel naming + genai pairing pattern in repo scripts---"
+  │ grep -rn "openvino-genai" /home/runner/work/openvino/openvino/.github/actions/ 2>/dev/null
+  └ 55:  ov_version:
+    57:    value: ${{ steps.openvino_s3_wheel.outputs.ov_version ||
+    steps.openvino_commit_wheel.outputs.ov_version }}
+    148:        echo "ov_version=$version" >> $GITHUB_OUTPUT
+    220:        echo "ov_version=$version" >> $GITHUB_OUTPUT
+    ---search nightly wheel naming + genai pairing pattern in repo scripts---
+    Failed with exit code 1
+
+● View full job_llm_accuracy_tests.yml for editing (shell)
+  │ sed -n '1,200p' /home/runner/work/openvino/openvino/.github/workflows/job_llm_accuracy_tests.yml
+  └ 126 lines…
+
+● Check nightly wheel index for openvino-genai matching versions (shell)                          8s
+  │ pip index versions openvino-genai --index-url
+  │ https://storage.openvinotoolkit.org/simple/wheels/nightly 2>&1 | head -20
+  │ echo "---check nncf etc for comparisons---"
+  │ curl -s https://storage.openvinotoolkit.org/simple/wheels/nightly/openvino-genai/ 2>&1 | head
+  │ -40
+  └ 7 lines…
+
+● Check sccache configuration in job_build_linux.yml (shell)
+  │ grep -n "sccache\|SCCACHE"
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_build_linux.yml | head -40
+  └ 17 lines…
+
+● View reference library CMakeLists for PCH usage (shell)
+  │ cat /home/runner/work/openvino/openvino/src/core/reference/CMakeLists.txt | head -60
+  └ 59 lines…
+
+● Check which workflows use ENABLE_FASTER_BUILD (shell)
+  │ grep -rln "ENABLE_FASTER_BUILD" /home/runner/work/openvino/openvino/.github/workflows/*.yml
+  └ 4 lines…
+
+● Check git history of ARM64 workflow for PCH flag (shell)
+  │ cd /home/runner/work/openvino/openvino && git log --oneline --
+  │ .github/workflows/ubuntu_22_arm64_cross_compilation.yml | head -20
+  │ echo "---blame ENABLE_FASTER_BUILD line---"
+  │ git log -p --follow -- .github/workflows/ubuntu_22_arm64_cross_compilation.yml | grep -n
+  │ "ENABLE_FASTER_BUILD" | head -20
+  └ 3 lines…
+
+● View impl type definitions in test utils header (shell)
+  │ grep -n "acl_f32\|\"acl\"\|undef\b\|IMPL_TYPE\|impl_desc_type" /home/runner/work/openvino/openvi
+  │ no/src/plugins/intel_cpu/tests/functional/utils/cpu_test_utils.hpp | head -40
+  └ 1 line…
+
+● Read ubuntu_22_arm64_cross_compilation.yml
+  │ .github/workflows/ubuntu_22_arm64_cross_compilation.yml
+  └ L140:162 (22 lines read)
+
+● Check how cmake-options input is consumed (shell)
+  │ grep -n "cmake-options\|CMAKE_CXX_FLAGS\|cmake \\$"
+  │ /home/runner/work/openvino/openvino/.github/workflows/job_build_linux.yml | head -20
+  └ 4 lines…
+
+● Check if other ENABLE_FASTER_BUILD workflows also use sccache via job_build_linux (shell)
+  │ for f in android.yml coverity.yml linux_sanitizers.yml; do
+  │ echo "=== $f ==="
+  │ grep -n "sccache\|job_build" /home/runner/work/openvino/openvino/.github/workflows/$f | head -10
+  │ done
+  └ 9 lines…
+
+● View sentencepiece download failure investigations (shell)
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/mq/investigations/2026-10-01-16-36-03-000-36887680376
+  │ .json
+  │ echo "---"
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/mq/investigations/2026-10-01-13-27-03-000-36863877140
+  │ .json
+  └ 74 lines…
+
+✗ Find sentencepiece FetchContent declaration (shell)
+  │ grep -rln "sentencepiece"
+  │ /home/runner/work/openvino/openvino/src/bindings/python/tools/openvino_tokenizers/ 2>/dev/null
+  │ grep -rn "sentencepiece-0.2.1\|FetchContent_Declare.*sentencepiece\|sentencepiece.*URL"
+  │ /home/runner/work/openvino/openvino --include="*.cmake" --include="CMakeLists.txt" 2>/dev/null
+  └
+    Failed with exit code 1
+
+✗ Locate tokenizers submodule (shell)
+  │ find /home/runner/work/openvino/openvino -iname "*tokenizer*" -maxdepth 3 -type d 2>/dev/null
+  │ cat /home/runner/work/openvino/openvino/.gitmodules 2>/dev/null | grep -A2 tokenizer
+  └
+    Failed with exit code 1
+
+● Quick check of ACL executor selection in pooling.cpp (shell)
+  │ grep -n "acl\|ACL"
+  │ /home/runner/work/openvino/openvino/src/plugins/intel_cpu/src/nodes/pooling.cpp | head -30
+  └ 14 lines…
+
+● Read cpu_test_utils.cpp
+  │ src/plugins/intel_cpu/tests/functional/utils/cpu_test_utils.cpp
+  └ L190:264 (75 lines read)
+
+● Find other requirements files referencing nightly OV wheel index (shell)
+  │ grep -rln "storage.openvinotoolkit.org/simple/wheels"
+  │ /home/runner/work/openvino/openvino/tests/ /home/runner/work/openvino/openvino/.github/
+  │ 2>/dev/null
+  │ echo "---"
+  │ grep -rn "storage.openvinotoolkit.org/simple/wheels" …
+  └ 7 lines…
+
+✗ Check if tokenizers extension build source is in this repo (shell)
+  │ find /home/runner/work/openvino/openvino -iname "openvino_tokenizers*" -maxdepth 4 2>/dev/null
+  │ find /home/runner/work/openvino/openvino -path "*openvino_tokenizers*CMakeLists.txt" 2>/dev/null
+  │ grep -n "openvino_tokenizers" /home/runner/work/openvino/openvino/.gitmodules 2>/dev/null
+  └
+    Failed with exit code 1
+
+● Find job that builds tokenizers extension (shell)
+  │ grep -rln "OpenVINO tokenizers extension\|tokenizers_wheel"
+  │ /home/runner/work/openvino/openvino/.github/workflows/*.yml | head
+  └ 10 lines…
+
+● View job_tokenizers.yml to find sentencepiece source download (shell)
+  │ cat /home/runner/work/openvino/openvino/.github/workflows/job_tokenizers.yml | head -80
+  └ 80 lines…
+
+● Search broader for genai patterns in CI (shell)
+  │ grep -rn "genai"
+  │ /home/runner/work/openvino/openvino/.github/actions/openvino_provider/action.yml
+  │ echo "---"
+  │ grep -rln "openvino-genai\|openvino_genai" /home/runner/work/openvino/openvino/.github/
+  │ 2>/dev/null
+  └ 9 lines…
+
+● View GGUF sccache and Windows pip-proxy investigations (shell)
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/post-commit/investigations/2026-10-01-09-59-49-967-36
+  │ 836680252.json
+  │ echo "---windows pip proxy---"
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/post-commit/investigations/2026-09-30-03-20-47-000-36
+  │ 656403596.json
+  └ 114 lines…
+
+● Check for existing flaky-test patterns and GGUF build step (shell)
+  │ grep -rn "GTEST_SKIP\|flaky\|retry\|RetryTest\|should_be_skipped" /home/runner/work/openvino/ope
+  │ nvino/src/plugins/intel_cpu/tests/functional/utils/cpu_test_utils.cpp | head -20
+  │ echo "---search repo wide for similar PCH disables for cross compile---"
+  │ cat /home/runner/work/openvino/openvino/.github/workflows/job_gguf_llamacpp_validation.yml |
+  │ grep -n "sccache\|SCCACHE\|Build llama.cpp\|cmake --build"
+  └ 18 lines…
+
+● Search for existing flaky test retry mechanism (shell)
+  │ grep -rn "FLAKY\|retry_count\|GTEST_RETRY\|gtest_repeat\|rerun_failed"
+  │ /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/functional/utils/*.hpp
+  │ /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/functional/utils/*.cpp
+  │ 2>/dev/null | head -20
+  │ echo "---check for existing skip mechanism for acl flakiness---"…
+  └ 4 lines…
+
+● cat /home/runner/work/openvino/openvino/.github/workflows/job_gguf_llamacpp_validation.yml (shell)
+  │ cat /home/runner/work/openvino/openvino/.github/workflows/job_gguf_llamacpp_validation.yml
+  └ 121 lines…
+
+✗ Check for existing test skip mechanisms (shell)
+  │ find /home/runner/work/openvino/openvino -iname "*skip*list*" -path "*intel_cpu*" 2>/dev/null |
+  │ head
+  │ find /home/runner/work/openvino/openvino -iname "*disabled*test*" 2>/dev/null | head
+  │ grep -rln "DISABLED_\|GTEST_SKIP"
+  │ /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/functional/utils/ 2>/dev/null
+  └
+    Failed with exit code 1
+
+● Inspect CPUTestsBase constants and acl usage (shell)
+  │ grep -n "any_type\|acl_f32\|static.*std::string\|undef" /home/runner/work/openvino/openvino/sr
+  │ c/plugins/intel_cpu/tests/functional/utils/cpu_test_utils.hpp | head -30
+  │ echo "---search usage of 'acl' selectedType string across tests---"
+  │ grep -rln "\"acl_f32\"\|CPUSpecificParams.*acl"
+  │ /home/runner/work/openvino/openvino/src/plugins/intel_cpu/tests/functional/ 2>/dev/null | head…
+  └ 13 lines…
+
+● View ARM64 toolchain file (shell)
+  │ find /home/runner/work/openvino/openvino -iname "arm64.toolchain.cmake" 2>/dev/null
+  │ cat /home/runner/work/openvino/openvino/cmake/arm64.toolchain.cmake 2>/dev/null
+  └ 12 lines…
+
+● Check git status before making changes (shell)
+  │ cd /home/runner/work/openvino/openvino && git status --short | head -20 && git branch
+  │ --show-current
+  └ 1 line…
+
+I'll now implement two code fixes: (1) remove PCH on ARM64 cross-compile to stop the recurring sccache/PCH corruption, and (2) add a retry wrapper to the GGUF llama.cpp build step for the sccache startup-timeout flake.
+
+● Create branch for PCH fix (shell)
+  │ cd /home/runner/work/openvino/openvino && git checkout -b
+  │ fix-arm64-cross-compile-pch-sccache-flake 2>&1
+  └ 1 line…
+
+● Check history of ENABLE_FASTER_BUILD flag addition (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git log --follow -p --all -- .github/workflows/ubuntu_22_arm64_cross_compilation.yml 2>/dev/null
+  │ | grep -n "ENABLE_FASTER_BUILD\|^commit\|^Date" | head -40
+  └ 3 lines…
+
+● Check commit history context (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git log --oneline -5 -- .github/workflows/ubuntu_22_arm64_cross_compilation.yml
+  │ git show e2f91127 --stat | head -20
+  └ 21 lines…
+
+● Blame the ENABLE_FASTER_BUILD line (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git blame -L 160,162 .github/workflows/ubuntu_22_arm64_cross_compilation.yml 2>&1 | head -5
+  └ 3 lines…
+
+● Edit ubuntu_22_arm64_cross_compilation.yml -1
+  └ .github/workflows/ubuntu_22_arm64_cross_compilation.yml
+
+Now the GGUF sccache fix: add a small retry around the llama.cpp build step since the first compiler invocation that spawns the sccache daemon can race.
+
+● Read job_gguf_llamacpp_validation.yml
+  │ .github/workflows/job_gguf_llamacpp_validation.yml
+  └ L80:94 (14 lines read)
+
+● Edit job_gguf_llamacpp_validation.yml +17
+  └ .github/workflows/job_gguf_llamacpp_validation.yml
+
+Now let's verify both YAML files are syntactically valid.
+
+✗ Validate YAML syntax of edited workflows (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ python3 -c "import yaml;
+  │ yaml.safe_load(open('.github/workflows/ubuntu_22_arm64_cross_compilation.yml'))" && echo OK1
+  │ python3 -c "import yaml;
+  │ yaml.safe_load(open('.github/workflows/job_gguf_llamacpp_validation.yml'))" && echo OK2
+  └ Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+    import yaml; yaml.safe_load(open('.github/workflows/ubuntu_22_arm64_cross_compilation.yml'))
+    ^^^^^^^^^^^
+    ModuleNotFoundError: No module named 'yaml'
+    Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+    import yaml; yaml.safe_load(open('.github/workflows/job_gguf_llamacpp_validation.yml'))
+    ^^^^^^^^^^^
+    ModuleNotFoundError: No module named 'yaml'
+    Failed with exit code 1
+
+● Install pyyaml and validate workflows (shell)
+  │ pip install --quiet pyyaml 2>&1 | tail -3
+  │ cd /home/runner/work/openvino/openvino
+  │ python3 -c "import yaml;
+  │ yaml.safe_load(open('.github/workflows/ubuntu_22_arm64_cross_compilation.yml'))" && echo OK1
+  │ python3 -c "import yaml; …
+  └ 3 lines…
+
+Both valid. Now commit and create the first PR.
+
+● Commit PCH fix (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git add .github/workflows/ubuntu_22_arm64_cross_compilation.yml
+  │ git -c user.name="Copilot" -c user.email="223556219+Copilot@users.noreply.github.com" commit
+  │ -m "Disable PCH on ARM64 cross-compilation build to avoid invalid-pch failures" -m
+  │ "sccache-cached precompiled headers for openvino_reference are intermittently…
+  └ 10 lines…
+
+Now the GGUF sccache fix — move to a separate branch.
+
+● Check diff state of gguf file (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git diff e2f91127 HEAD -- .github/workflows/job_gguf_llamacpp_validation.yml
+  └ No Content
+
+● Check status for uncommitted gguf changes (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git status --short
+  └ 1 line…
+
+Good, the GGUF change is still uncommitted on this branch. Let's stash it, create the PCH PR first, then move the GGUF change to its own branch.
+
+● Stash GGUF changes before creating first PR (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git stash
+  │ git log --oneline -2
+  │ git stash list
+  └ 4 lines…
+
+Now create the PCH PR.
+
+● create_pull_request (MCP: safeoutputs) · title: "Disable PCH on ARM64 cross-compilation build to …
+  └ {"result":"success","patch":{"path":"/tmp/gh-aw/aw-fix-arm64-cross-compile-pc...
+
+[safeoutputs-cli] hasTerminalSafeOutput: terminal entry found in /home/runner/work/_temp/gh-aw/safeoutputs/outputs.jsonl: type=create_pull_request
+[copilot-harness] attempt 1: post-result watchdog armed inactivityTimeout=120000ms
+Now create the second branch/PR for the GGUF sccache retry fix.
+
+● Create second branch and pop GGUF stash (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git checkout e2f91127 -b fix-gguf-sccache-startup-timeout
+  │ git stash pop
+  │ git status --short
+  └ 10 lines…
+
+● Confirm diff only touches intended lines (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git diff .github/workflows/job_gguf_llamacpp_validation.yml
+  └ 27 lines…
+
+● Commit GGUF sccache retry fix (shell)
+  │ cd /home/runner/work/openvino/openvino
+  │ git add .github/workflows/job_gguf_llamacpp_validation.yml
+  │ git -c user.name="Copilot" -c user.email="223556219+Copilot@users.noreply.github.com" commit
+  │ -m "Pre-start sccache server with retries in GGUF llama.cpp validation job" -m "The first
+  │ sccache-wrapped compiler invocation in the llama.cpp build can…
+  └ 8 lines…
+
+● create_pull_request (MCP: safeoutputs) · body: "## Problem  The GGUF Frontend x llama.cpp validat…
+  └ {"result":"success","patch":{"path":"/tmp/gh-aw/aw-fix-gguf-sccache-startup-t...
+
+Two PRs created. Now evaluate the remaining top issues for a possible third PR, and prepare the weekly report.
+
+● Review remaining lower-priority network issues (shell)
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/mq/patterns/bba899b95ab90f76.json
+  │ echo "---"
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/mq/patterns/abe11b87b263e6c2.json
+  │ echo "---"
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/mq/patterns/b6957c2b9e09de1c.json
+  └ 63 lines…
+
+The remaining issues (SSL certs, ECONNREFUSED, sentencepiece 5xx downloads) are single-occurrence transient network blips best fixed by retry/escalation, not a bounded code change. The libopenvino.so ImportError (highest impact, 8× lifetime) requires aligning the genai wheel version pinning with this repo's build artifacts — beyond a confident minimal fix within budget. I'll report these as tracked follow-ups rather than force a third PR.
+
+● Confirm tracking issue number (shell)
+  │ cat /tmp/gh-aw/agent/ci-doctor-remediation/tracking-issue.txt
+  └ 1 line…
+
+Tracking issue #38446 exists; I'll append this week's report via `add_comment`.
+
+● add_comment (MCP: safeoutputs) · body: "## Weekly CI Remediation — 2026-W40 (2026-09-28 → 2026-10…
+  └ {"result":"success","temporary_id":"aw_usHJ24uz","comment":"#aw_usHJ24uz"}
+
+Done. Summary:
+
+- **2 PRs opened**: disabled PCH on the ARM64 cross-compile build (fixing the recurring `invalid-pch` sccache corruption, 4 lifetime occurrences) and added a retrying sccache-server pre-start step for the GGUF llama.cpp validation job (fixing the sccache startup-timeout race).
+- **Report-only / infra items tracked**: the `libopenvino.so.2640` ImportError (8× lifetime, needs genai/runtime version alignment), recurring ACL `primType` flakiness across CPU tests (needs CPU-plugin owner attention), Windows pip-proxy corruption, transient SSL cert failures, and sentencepiece CDN 5xx downloads.
+- Weekly findings appended to the persistent tracking issue #38446.
+
+
+
+Changes    +17 -1
+Duration   40m 8s
+Tokens     ↑ 9.3m (9.2m cached) • ↓ 197.1k
+Resume     copilot --resume=f4922e27-ce84-4f39-bbe5-94ca4c351564
+[copilot-harness] attempt 1: process exit event exitCode=0
+[copilot-harness] attempt 1: process closed exitCode=0 duration=40m 9s stdout=30964B stderr=152B hasOutput=true
+[copilot-harness] success on attempt 1: totalDuration=40m 9s
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: unable to persist reflect payload to /home/runner/work/_temp/awf-reflect.json: EACCES: permission denied, open '/home/runner/work/_temp/awf-reflect.json'
+[copilot-harness] done: exitCode=0 totalDuration=40m 9s
+[INFO] Stopping containers...
+ Container awf-agent  Stopping
+ Container awf-agent  Stopped
+ Container awf-agent  Removing
+ Container awf-agent  Removed
+ Container awf-squid  Stopping
+ Container awf-api-proxy  Stopping
+ Container awf-api-proxy  Stopped
+ Container awf-api-proxy  Removing
+ Container awf-api-proxy  Removed
+ Container awf-squid  Stopped
+ Container awf-squid  Removing
+ Container awf-squid  Removed
+ Network awf-gdxxkc_awf-ext  Removing
+ Network awf-net  Removing
+ Network awf-net  Resource is still in use
+ Network awf-gdxxkc_awf-ext  Removed
+[SUCCESS] Containers stopped successfully
+[INFO] Agent session state preserved at: /tmp/awf-agent-session-state-GDXXkC
+[INFO] API proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs
+[INFO] CLI proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/cli-proxy-logs
+[INFO] Squid logs available at: /tmp/gh-aw/sandbox/firewall/logs
+[INFO] Audit artifacts available at: /tmp/gh-aw/sandbox/firewall/audit
+[SUCCESS] Command completed successfully
+Process exiting with code: 0

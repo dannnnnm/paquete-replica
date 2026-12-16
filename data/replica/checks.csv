@@ -1,0 +1,111 @@
+owner,repo,run_id,engine,check,status,detail
+openvinotoolkit,openvino,37388719244,copilot,completeness,pass,"97 call(s) in source, 97 action(s) in trajectory"
+openvinotoolkit,openvino,37388719244,copilot,fidelity,pass,97 action(s) and 97 result(s) equal the source
+openvinotoolkit,openvino,37388719244,copilot,pairing,pass,all 97 result(s) sit with their call (by id)
+openvinotoolkit,openvino,37388719244,copilot,thoughts,pass,"all 93 thinking/text block(s) present, in order"
+openvinotoolkit,openvino,37388719244,copilot,dropped-input,pass,nothing dropped
+openvinotoolkit,openvino,37388719244,copilot,flattening,pass,98 step(s) = iterations
+openvinotoolkit,openvino,37388719244,copilot,output,pass,"3 item(s), equal to the gh audit created_items, each with its call"
+openvinotoolkit,openvino,37388719244,copilot,copilot-source,info,wire-requests
+openvinotoolkit,openvino,37388719244,copilot,cross-source,pass,all 3 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions
+openvinotoolkit,openvino,37388719244,copilot,failed-calls,info,"10 of 97 call(s) failed (0 flagged by the source, 10 inferred from the output): bash (line 6524): exit code 1; bash (line 11254): exit code 1; bash (line 17865): exit code 1; bash (line 26487): exit code 1; bash (line 38522): exit code 1; bash (line 56403): exit code 1; bash (line 57923): exit code 1; bash (line 64920): exit code 1; and 2 more"
+openvinotoolkit,openvino,37388719244,copilot,determinism,pass,re-extraction is identical
+dotnet,maui,40796388726,copilot,completeness,pass,"5 call(s) in source, 5 action(s) in trajectory"
+dotnet,maui,40796388726,copilot,fidelity,pass,5 action(s) and 5 result(s) equal the source
+dotnet,maui,40796388726,copilot,pairing,pass,all 5 result(s) sit with their call (by id)
+dotnet,maui,40796388726,copilot,thoughts,pass,"all 1 thinking/text block(s) present, in order"
+dotnet,maui,40796388726,copilot,dropped-input,pass,nothing dropped
+dotnet,maui,40796388726,copilot,flattening,pass,5 step(s) = iterations
+dotnet,maui,40796388726,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+dotnet,maui,40796388726,copilot,copilot-source,info,wire-requests
+dotnet,maui,40796388726,copilot,cross-source,pass,all 3 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions (3 through a shell bridge); 1 guard call(s) there correctly left out
+dotnet,maui,40796388726,copilot,failed-calls,info,none of 5 result(s) is a failed call
+dotnet,maui,40796388726,copilot,determinism,pass,re-extraction is identical
+dotnet,aspnetcore,41894498710,copilot,completeness,pass,"42 call(s) in source, 42 action(s) in trajectory"
+dotnet,aspnetcore,41894498710,copilot,fidelity,pass,42 action(s) and 42 result(s) equal the source
+dotnet,aspnetcore,41894498710,copilot,pairing,pass,all 42 result(s) sit with their call (by id)
+dotnet,aspnetcore,41894498710,copilot,thoughts,pass,"all 5 thinking/text block(s) present, in order"
+dotnet,aspnetcore,41894498710,copilot,dropped-input,pass,nothing dropped
+dotnet,aspnetcore,41894498710,copilot,flattening,pass,12 step(s) = iterations
+dotnet,aspnetcore,41894498710,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+dotnet,aspnetcore,41894498710,copilot,copilot-source,info,agent-session
+dotnet,aspnetcore,41894498710,copilot,cross-source,pass,"all 1 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions; all 42 call(s) in the process log match by id, results taken from it"
+dotnet,aspnetcore,41894498710,copilot,failed-calls,info,"9 of 42 call(s) failed (9 flagged by the source, 0 inferred from the output): view (line 102): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/InternalTesting/TaskExtens; view (line 103): flagged as an error: Path /tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55/src/Testing/src/InternalTesting/TaskExtens; view (line 104): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/; view (line 105): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/AGENTS.md.source does ; view (line 106): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/AGENTS.md.source does not ; view (line 112): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskExtensions.cs.source d; view (line 113): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskTimeoutExtensions.cs.s; view (line 114): flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/; and 1 more"
+dotnet,aspnetcore,41894498710,copilot,determinism,pass,re-extraction is identical
+dotnet,msbuild,34971709509,copilot,completeness,pass,"21 call(s) in source, 21 action(s) in trajectory"
+dotnet,msbuild,34971709509,copilot,fidelity,pass,21 action(s) and 21 result(s) equal the source
+dotnet,msbuild,34971709509,copilot,pairing,pass,all 21 result(s) sit with their call (by id)
+dotnet,msbuild,34971709509,copilot,thoughts,pass,"all 5 thinking/text block(s) present, in order"
+dotnet,msbuild,34971709509,copilot,dropped-input,pass,nothing dropped
+dotnet,msbuild,34971709509,copilot,flattening,pass,7 step(s) = iterations
+dotnet,msbuild,34971709509,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+dotnet,msbuild,34971709509,copilot,copilot-source,info,wire-requests
+dotnet,msbuild,34971709509,copilot,cross-source,pass,all 1 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions (1 through a shell bridge)
+dotnet,msbuild,34971709509,copilot,failed-calls,info,"1 of 21 call(s) failed (0 flagged by the source, 1 inferred from the output): bash (line 785): exit code 1"
+dotnet,msbuild,34971709509,copilot,determinism,pass,re-extraction is identical
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,completeness,pass,"24 call(s) in source, 24 action(s) in trajectory"
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,fidelity,pass,24 action(s) and 24 result(s) equal the source
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,pairing,pass,all 24 result(s) sit with their call (by id)
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,thoughts,pass,"all 4 thinking/text block(s) present, in order"
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,dropped-input,pass,nothing dropped
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,flattening,pass,6 step(s) = iterations
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,output,pass,"1 item(s), equal to the gh audit created_items, each with its call"
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,copilot-source,info,wire-requests
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,cross-source,pass,all 16 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,failed-calls,info,none of 24 result(s) is a failed call
+aztfmod,terraform-provider-azurecaf,38065693750,copilot,determinism,pass,re-extraction is identical
+z3prover,z3,42718453732,copilot,completeness,pass,"4 call(s) in source, 4 action(s) in trajectory"
+z3prover,z3,42718453732,copilot,fidelity,pass,4 action(s) and 4 result(s) equal the source
+z3prover,z3,42718453732,copilot,pairing,pass,all 4 result(s) sit with their call (by id)
+z3prover,z3,42718453732,copilot,thoughts,pass,"all 3 thinking/text block(s) present, in order"
+z3prover,z3,42718453732,copilot,dropped-input,pass,nothing dropped
+z3prover,z3,42718453732,copilot,flattening,pass,5 step(s) = iterations
+z3prover,z3,42718453732,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+z3prover,z3,42718453732,copilot,copilot-source,info,wire-requests
+z3prover,z3,42718453732,copilot,cross-source,pass,all 1 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions
+z3prover,z3,42718453732,copilot,failed-calls,info,none of 4 result(s) is a failed call
+z3prover,z3,42718453732,copilot,determinism,pass,re-extraction is identical
+dotnet,fsharp,40149621867,copilot,completeness,pass,"19 call(s) in source, 22 action(s) in trajectory"
+dotnet,fsharp,40149621867,copilot,fidelity,pass,22 action(s) and 5 result(s) equal the source
+dotnet,fsharp,40149621867,copilot,pairing,warn,"1 pairing(s) can't be told from the stream (exact 4, ambiguous 1)"
+dotnet,fsharp,40149621867,copilot,thoughts,pass,"all 5 thinking/text block(s) present, in order"
+dotnet,fsharp,40149621867,copilot,dropped-input,pass,"1 gateway guard call(s) in mcp-logs/rpc-messages.jsonl, not the agent's, left out; 17 call(s) with no result: the replies-only log has no outputs, and only MCP calls get one from mcp-logs/rpc-messages.jsonl"
+dotnet,fsharp,40149621867,copilot,flattening,pass,10 step(s) = iterations
+dotnet,fsharp,40149621867,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+dotnet,fsharp,40149621867,copilot,copilot-source,info,wire-responses+rpc
+dotnet,fsharp,40149621867,copilot,cross-source,pass,all 5 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions; 1 guard call(s) there correctly left out
+dotnet,fsharp,40149621867,copilot,failed-calls,info,none of 5 result(s) is a failed call
+dotnet,fsharp,40149621867,copilot,determinism,pass,re-extraction is identical
+dotnet,aspnetcore,41467828303,copilot,completeness,pass,"3 call(s) in source, 3 action(s) in trajectory"
+dotnet,aspnetcore,41467828303,copilot,fidelity,pass,3 action(s) and 3 result(s) equal the source
+dotnet,aspnetcore,41467828303,copilot,pairing,pass,all 3 result(s) sit with their call (by id)
+dotnet,aspnetcore,41467828303,copilot,thoughts,pass,"all 3 thinking/text block(s) present, in order"
+dotnet,aspnetcore,41467828303,copilot,dropped-input,pass,nothing dropped
+dotnet,aspnetcore,41467828303,copilot,flattening,pass,3 step(s) = iterations
+dotnet,aspnetcore,41467828303,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
+dotnet,aspnetcore,41467828303,copilot,copilot-source,info,agent-session
+dotnet,aspnetcore,41467828303,copilot,cross-source,pass,all 3 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions; 12 guard call(s) there correctly left out; all 3 call(s) in the process log match by id
+dotnet,aspnetcore,41467828303,copilot,failed-calls,info,none of 3 result(s) is a failed call
+dotnet,aspnetcore,41467828303,copilot,determinism,pass,re-extraction is identical
+elastic,kibana,41038531497,claude,completeness,pass,"28 call(s) in source, 28 action(s) in trajectory"
+elastic,kibana,41038531497,claude,fidelity,pass,28 action(s) and 28 result(s) equal the source
+elastic,kibana,41038531497,claude,pairing,pass,all 28 result(s) sit with their call (by id)
+elastic,kibana,41038531497,claude,thoughts,pass,"all 29 thinking/text block(s) present, in order"
+elastic,kibana,41038531497,claude,dropped-input,pass,"35 multi-line JSON block(s), not events; 1 other non-JSON line(s) starting with '{'; event types with no step: None 14"
+elastic,kibana,41038531497,claude,flattening,pass,29 step(s) = iterations
+elastic,kibana,41038531497,claude,output,pass,"4 item(s), equal to the gh audit created_items, each with its call"
+elastic,kibana,41038531497,claude,turns,info,"1 result event(s), num_turns total 29; 27 distinct assistant message(s); 29 iteration(s)"
+elastic,kibana,41038531497,claude,cross-source,skip,no agent-session.jsonl in the agent artifact
+elastic,kibana,41038531497,claude,failed-calls,info,"3 of 28 call(s) failed (3 flagged by the source, 0 inferred from the output): mcp__github__issue_read (line 3999): flagged as an error: WARNING: A GitHub MCP server is active, which adds ~50k tokens of overhead per session. The Kibana repo already provides; Bash (line 4402): flagged as an error: Exit code 1; Bash (line 4417): flagged as an error: Exit code 1"
+elastic,kibana,41038531497,claude,determinism,pass,re-extraction is identical
+opsmill,infrahub,36757226923,claude,completeness,pass,"3 call(s) in source, 3 action(s) in trajectory"
+opsmill,infrahub,36757226923,claude,fidelity,pass,3 action(s) and 3 result(s) equal the source
+opsmill,infrahub,36757226923,claude,pairing,pass,all 3 result(s) sit with their call (by id)
+opsmill,infrahub,36757226923,claude,thoughts,pass,"all 2 thinking/text block(s) present, in order"
+opsmill,infrahub,36757226923,claude,dropped-input,pass,"12 multi-line JSON block(s), not events; event types with no step: None 30"
+opsmill,infrahub,36757226923,claude,flattening,pass,4 step(s) = iterations
+opsmill,infrahub,36757226923,claude,output,pass,"1 item(s), equal to the gh audit created_items, each with its call"
+opsmill,infrahub,36757226923,claude,turns,info,"1 result event(s), num_turns total 4; 4 distinct assistant message(s); 4 iteration(s)"
+opsmill,infrahub,36757226923,claude,cross-source,skip,no agent-session.jsonl in the agent artifact
+opsmill,infrahub,36757226923,claude,failed-calls,info,none of 3 result(s) is a failed call
+opsmill,infrahub,36757226923,claude,determinism,pass,re-extraction is identical

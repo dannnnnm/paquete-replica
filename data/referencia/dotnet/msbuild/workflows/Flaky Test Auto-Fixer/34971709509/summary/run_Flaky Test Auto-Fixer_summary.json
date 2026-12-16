@@ -1,0 +1,57 @@
+{
+    "run_id": 34971709509,
+    "run_name": "Flaky Test Auto-Fixer",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-09-15T12:54:56Z",
+    "artifacts": "https://api.github.com/repos/dotnet/msbuild/actions/runs/34971709509/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 326012,
+            "aic": 48.985049999999994,
+            "ambient_context": {
+                "input_tokens": 27179,
+                "cached_tokens": 0
+            },
+            "action_minutes": 19,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 326k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            },
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "Resource Heavy For Domain",
+                "description": "This Code Fix run consumed a heavy execution profile for its task shape.",
+                "impact": "Higher cost and latency than a comparable well-behaved run"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            },
+            {
+                "priority": "medium",
+                "action": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions.",
+                "reason": "This Code Fix run consumed a heavy execution profile for its task shape."
+            }
+        ]
+    }
+}

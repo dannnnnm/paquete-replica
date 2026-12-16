@@ -1,0 +1,192 @@
+[INFO] Auto-detected DNS servers from /run/systemd/resolve/resolv.conf: 168.63.129.16
+[WARN] ⚠️  Using --env-all: All host environment variables will be passed to container
+[WARN]    This may expose sensitive credentials if logs or configs are shared
+[INFO] API proxy enabled: OpenAI=false, Anthropic=false, Copilot=true (github-token), Gemini=false, Vertex=false
+[INFO] CLI proxy enabled: connecting to external DIFC proxy at awmg-cli-proxy:18443
+[INFO] GitHub token present — will be excluded from agent environment
+[INFO] Allowed domains: *.githubusercontent.com, api.snapcraft.io, archive.ubuntu.com, azure.archive.ubuntu.com, codeload.github.com, crl.geotrust.com, crl.globalsign.com, crl.identrust.com, crl.sectigo.com, crl.thawte.com, crl.usertrust.com, crl.verisign.com, crl3.digicert.com, crl4.digicert.com, crls.ssl.com, docs.github.com, github-cloud.githubusercontent.com, github-cloud.s3.amazonaws.com, github.blog, github.com, github.githubassets.com, json-schema.org, json.schemastore.org, keyserver.ubuntu.com, lfs.github.com, objects.githubusercontent.com, ocsp.digicert.com, ocsp.geotrust.com, ocsp.globalsign.com, ocsp.identrust.com, ocsp.sectigo.com, ocsp.ssl.com, ocsp.thawte.com, ocsp.usertrust.com, ocsp.verisign.com, packagecloud.io, packages.cloud.google.com, packages.microsoft.com, patch-diff.githubusercontent.com, patchdiff.githubusercontent.com, ppa.launchpad.net, raw.githubusercontent.com, s.symcb.com, s.symcd.com, security.ubuntu.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com, www.googleapis.com, awmg-mcpg, awmg-cli-proxy
+[INFO] Network-isolation mode: enforcing egress via Docker network topology (no host iptables, no sudo).
+[INFO] Generating configuration files...
+[INFO] API proxy sidecar enabled - API keys will be held securely in sidecar container
+[INFO] API proxy will route through Squid to respect domain whitelisting
+[INFO] CLI proxy sidecar enabled - connecting to external DIFC proxy at awmg-cli-proxy:18443
+[INFO] Starting containers...
+[INFO] Topology mode: starting squid-proxy first to create awf-net...
+ Network awf-kprdsz_awf-ext  Creating
+ Network awf-kprdsz_awf-ext  Created
+ Network awf-net  Creating
+ Network awf-net  Created
+ Container awf-squid  Creating
+ Container awf-squid  Created
+ Container awf-squid  Starting
+ Container awf-squid  Started
+[INFO] squid-proxy started; attaching topology peers before full bring-up...
+[INFO] Attaching 2 trusted container(s) to the internal network...
+[INFO] Network-isolation: connecting container "awmg-mcpg" to "awf-net"...
+[INFO] Network-isolation: connecting container "awmg-cli-proxy" to "awf-net"...
+[INFO] Topology peer "awmg-mcpg" has IP 172.30.0.2 on awf-net
+[INFO] Topology peer "awmg-cli-proxy" has IP 172.30.0.3 on awf-net
+[INFO] Patched docker-compose.yml with 5 topology peer host(s) for static DNS compatibility
+[INFO] Appended 5 topology peer(s) to chroot hosts file: /tmp/awf-KprDsZ/chroot-b6Cte8/hosts
+[INFO] Topology peers attached; continuing with full container bring-up...
+ Container awf-api-proxy  Creating
+ Container awf-squid  Recreate
+ Container awf-api-proxy  Created
+ Container awf-squid  Recreated
+ Container awf-cli-proxy  Creating
+ Container awf-cli-proxy  Created
+ Container awf-agent  Creating
+ Container awf-agent  Created
+ Container awf-api-proxy  Starting
+ Container awf-squid  Starting
+ Container awf-api-proxy  Started
+ Container awf-squid  Started
+ Container awf-squid  Waiting
+ Container awf-squid  Healthy
+ Container awf-cli-proxy  Starting
+ Container awf-cli-proxy  Started
+ Container awf-squid  Waiting
+ Container awf-api-proxy  Waiting
+ Container awf-cli-proxy  Waiting
+ Container awf-api-proxy  Healthy
+ Container awf-squid  Healthy
+ Container awf-cli-proxy  Healthy
+ Container awf-agent  Starting
+ Container awf-agent  Started
+[SUCCESS] Containers started successfully
+[INFO] Executing agent command...
+[entrypoint] Agentic Workflow Firewall - Agent Container
+[entrypoint] ==================================
+[entrypoint] Adjusting awfuser UID:GID from 1000:1000 to 1001:1001
+[entrypoint] UID/GID adjustment complete
+[entrypoint] Configuring DNS...
+[entrypoint] DNS configured with Docker embedded DNS (127.0.0.11) only
+[entrypoint] iptables-init skipped (proxy-based egress): skipping init container wait
+[health-check] API Proxy Pre-flight Check
+[health-check] ==========================================
+[health-check] Checking GitHub Copilot API proxy configuration...
+[health-check] COPILOT_API_URL=http://172.30.0.30:10002
+[health-check] ✓ COPILOT_GITHUB_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_TOKEN is placeholder value (correct)
+[health-check] ✓ COPILOT_PROVIDER_API_KEY is placeholder value (correct)
+[health-check] COPILOT_PROVIDER_BASE_URL=http://172.30.0.30:10002 (offline+BYOK mode)
+[health-check] ✓ COPILOT_PROVIDER_BASE_URL matches COPILOT_API_URL
+[health-check] ✓ Copilot CLI offline+BYOK mode configured
+[health-check] Testing connectivity to GitHub Copilot API proxy at http://172.30.0.30:10002...
+[health-check] ✓ GitHub Copilot API proxy is reachable at http://172.30.0.30:10002
+[health-check] ==========================================
+[health-check] ✓ All API proxy health checks passed
+[health-check] ✓ Credential isolation verified
+[health-check] ✓ Connectivity established
+[health-check] ==========================================
+[entrypoint] Checking CLI proxy liveness at http://172.30.0.50:11000...
+[entrypoint] ✓ CLI proxy is reachable at http://172.30.0.50:11000
+[entrypoint] Pre-seeding JVM build tool proxy configuration (squid-proxy:3128)...
+[entrypoint] ✓ Created Maven proxy config (/host/home/runner/.m2/settings.xml)
+[entrypoint] ✓ Created Gradle proxy config (/host/home/runner/.gradle/gradle.properties)
+[entrypoint] ✓ Set JAVA_TOOL_OPTIONS with proxy and nonProxyHosts flags
+[entrypoint] Proxy configuration:
+[entrypoint]   HTTP_PROXY=http://172.30.0.10:3128
+[entrypoint]   HTTPS_PROXY=http://172.30.0.10:3128
+[entrypoint] Network information:
+[entrypoint]   IP address: 172.30.0.20 
+[entrypoint]   Hostname: 28e576d4eb77
+[entrypoint] ==================================
+[entrypoint] Chroot mode enabled - dropping CAP_SYS_CHROOT and CAP_SYS_ADMIN
+[entrypoint] Switching to awfuser (UID: 1001, GID: 1001)
+[entrypoint] Executing command: /bin/bash -c /bin/bash -c 'set +o histexpand; export PATH="${RUNNER_TEMP}/gh-aw/mcp-cli/bin:$PATH" && : "${RUNNER_TOOL_CACHE:?RUNNER_TOOL_CACHE must be set}"; GH_AW_TOOL_CACHE="$RUNNER_TOOL_CACHE"; GH_AW_TOOL_BINS="$(find "$GH_AW_TOOL_CACHE" -maxdepth 5 -type d -name bin 2>/dev/null | tr '\''\n'\'' '\'':'\'')"; GH_AW_TOOL_BINS="${GH_AW_TOOL_BINS%:}"; export PATH="$PATH${GH_AW_TOOL_BINS:+:}$GH_AW_TOOL_BINS"; [ -n "$GOROOT" ] && export PATH="$GOROOT/bin:$PATH" || true; [ -n "$ERLANG_HOME" ] && export PATH="$ERLANG_HOME/bin:$PATH" || true && GH_AW_NODE_EXEC="${GH_AW_NODE_BIN:-}"; if [ -z "$GH_AW_NODE_EXEC" ] || [ ! -x "$GH_AW_NODE_EXEC" ]; then GH_AW_NODE_EXEC="$(command -v node 2>/dev/null || true)"; fi; if [ -z "$GH_AW_NODE_EXEC" ]; then echo "node runtime missing on this runner — check runtimes.node in workflow YAML" >&2; exit 127; fi; GH_AW_NPM_GLOBAL_ROOT="$(npm root -g 2>/dev/null || true)"; if [ -n "$GH_AW_NPM_GLOBAL_ROOT" ]; then export NODE_PATH="${GH_AW_NPM_GLOBAL_ROOT}${NODE_PATH:+:${NODE_PATH}}"; fi; "$GH_AW_NODE_EXEC" "${RUNNER_TEMP}/gh-aw/actions/copilot_harness.cjs" "${RUNNER_TEMP}/gh-aw/bin/copilot" --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-all-tools --allow-all-paths --add-dir "${GITHUB_WORKSPACE}" --prompt-file /tmp/gh-aw/aw-prompts/prompt.txt'
+
+[entrypoint] Chroot mode: running command inside host filesystem (/host)
+[entrypoint] Mounted procfs at /host/proc (nosuid,nodev,noexec,hidepid=2)
+[entrypoint] Bind-mounted container cgroup subtree at /host/sys/fs/cgroup (ro)
+[entrypoint] One-shot token library copied to chroot at /run/awf-lib/one-shot-token.so
+[entrypoint] Chromium/Playwright runtime libraries staged for chroot at /host/run/awf-lib/browser-libs
+[entrypoint] gh CLI proxy wrapper installed at /run/awf-lib/gh (inside chroot)
+[entrypoint] System CA bundle found at /etc/ssl/certs/ca-certificates.crt (already accessible in chroot)
+[entrypoint] DNS configuration created in chroot (/host/etc/resolv.conf)
+[entrypoint] Running as host user: runner (UID: 1001)
+[entrypoint] Chroot working directory: /home/runner/work/z3/z3
+[entrypoint] Using host PATH for chroot
+[entrypoint] Adding JAVA_HOME/bin to PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin
+[entrypoint] DNS configuration will be removed on exit
+[entrypoint] Transferred /host/tmp/gh-aw ownership to chroot user (1001:1001)
+[entrypoint][WARN] Failed to transfer /host/home/runner/work/_temp/gh-aw/safeoutputs ownership to chroot user
+[entrypoint] Node.js available via GH_AW_NODE_BIN: /usr/local/bin/node
+[copilot-harness] starting: command=/home/runner/work/_temp/gh-aw/bin/copilot maxRetries=3 initialDelayMs=5000 backoffMultiplier=2 maxDelayMs=60000 nodeVersion=v22.23.4 platform=linux
+[copilot-harness] pre-flight: command is accessible and executable: /home/runner/work/_temp/gh-aw/bin/copilot
+[copilot-harness] resolved --prompt-file: path=/tmp/gh-aw/aw-prompts/prompt.txt size=14404B
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: unable to persist reflect payload to /home/runner/work/_temp/awf-reflect.json: EACCES: permission denied, open '/home/runner/work/_temp/awf-reflect.json'
+[copilot-harness] copilot model alias resolution: 'auto' -> 'claude-sonnet-5.5'
+[copilot-harness] inference routing: mode=cli configuredModel="claude-sonnet-5.5" endpoint=managed-by-copilot-cli
+[copilot-harness] attempt 1: spawning: /home/runner/work/_temp/gh-aw/bin/copilot --add-dir /tmp/gh-aw/ --log-level all --log-dir /tmp/gh-aw/sandbox/agent/logs/ --disable-builtin-mcps --no-ask-user --allow-all-tools --allow-all-paths --add-dir /home/runner/work/z3/z3 -p <redacted>
+[copilot-harness] attempt 1: process started (pid=395)
+[entrypoint] Unsetting sensitive tokens from parent shell environment...
+[entrypoint] Unset COPILOT_GITHUB_TOKEN from /proc/1/environ
+[entrypoint] Unset COPILOT_PROVIDER_API_KEY from /proc/1/environ
+● Read PR metadata (shell)
+  │ cat /tmp/gh-aw/agent/fstar-pr.json; cd /home/runner/work/z3/z3; head -c 1500 fstar/README.md
+  └ 23 lines…
+
+● Check PR state and duplicates (shell)
+  │ cd /tmp/gh-aw/agent; jq
+  │ '{state,title,sha:.head.sha,base:.base.sha,files:(.files//[]|map(.filename)|.[0:30]),keys:keys}'
+  │ fstar-pr.json | head -60; gh pr view 11618 -R Z3Prover/z3 --json state,headRefOid,comments --jq
+  │ '{state,headRefOid,c:[.comments[].body|select(contains("fstar-nfv-audit"))|.[0:80]]}'
+  └ 47 lines…
+
+● List changed files (shell)
+  │ cd /tmp/gh-aw/agent; jq -r '.files[]|"\(.filename) +\(.additions) -\(.deletions)"' fstar-pr.json
+  │ | grep -v audits/; ls /tmp/gh-aw/fstar/bin; /tmp/gh-aw/fstar/bin/fstar.exe --version | head -3
+  └ 22 lines…
+
+● noop (MCP: safeoutputs) · message: "No audit for head c791edfdd9409dbab2504524b91713407724b2c4. …"
+  └ {"result":"success"}
+
+[safeoutputs-cli] hasTerminalSafeOutput: terminal entry found in /home/runner/work/_temp/gh-aw/safeoutputs/outputs.jsonl: type=noop
+[copilot-harness] attempt 1: post-result watchdog armed inactivityTimeout=120000ms
+I did not audit head `c791edfd…`, so no audit result was published for this revision. I recorded a `noop` instead.
+
+PR #11618 is open at that SHA and has no `fstar-nfv-audit` comment for it. The earlier audit comments are for three different SHAs. The PR changes only F* proof modules, tests, OCaml runtime and checker tooling, and earlier audit artifacts. It changes no Z3 C++ source, so there is no production branch guard to audit. I did not verify its proof modules, and the PR's own proofs can't serve as trusted premises. I proved and refuted nothing.
+
+
+
+Changes    +0 -0
+Duration   18s
+Tokens     ↑ 161.6k (122.6k cached) • ↓ 1.4k
+Resume     copilot --resume=a388d3cd-d84c-4daa-919a-991a9e13c1ff
+[copilot-harness] attempt 1: process exit event exitCode=0
+[copilot-harness] attempt 1: process closed exitCode=0 duration=19s stdout=1484B stderr=150B hasOutput=true
+[copilot-harness] success on attempt 1: totalDuration=19s
+[copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+[copilot-harness] awf-reflect: unable to persist reflect payload to /home/runner/work/_temp/awf-reflect.json: EACCES: permission denied, open '/home/runner/work/_temp/awf-reflect.json'
+[copilot-harness] done: exitCode=0 totalDuration=19s
+[INFO] Stopping containers...
+ Container awf-agent  Stopping
+ Container awf-agent  Stopped
+ Container awf-agent  Removing
+ Container awf-agent  Removed
+ Container awf-cli-proxy  Stopping
+ Container awf-api-proxy  Stopping
+ Container awf-cli-proxy  Stopped
+ Container awf-cli-proxy  Removing
+ Container awf-cli-proxy  Removed
+ Container awf-api-proxy  Stopped
+ Container awf-api-proxy  Removing
+ Container awf-squid  Stopping
+ Container awf-api-proxy  Removed
+ Container awf-squid  Stopped
+ Container awf-squid  Removing
+ Container awf-squid  Removed
+ Network awf-kprdsz_awf-ext  Removing
+ Network awf-net  Removing
+ Network awf-net  Resource is still in use
+ Network awf-kprdsz_awf-ext  Removed
+[SUCCESS] Containers stopped successfully
+[INFO] Agent session state preserved at: /tmp/awf-agent-session-state-KprDsZ
+[INFO] API proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs
+[INFO] CLI proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/cli-proxy-logs
+[INFO] Squid logs available at: /tmp/gh-aw/sandbox/firewall/logs
+[INFO] Audit artifacts available at: /tmp/gh-aw/sandbox/firewall/audit
+[SUCCESS] Command completed successfully
+Process exiting with code: 0

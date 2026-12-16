@@ -1,0 +1,70 @@
+{
+    "run_id": 41038531497,
+    "run_name": "Flaky Test Fixer",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-10-30T10:08:24Z",
+    "artifacts": "https://api.github.com/repos/elastic/kibana/actions/runs/41038531497/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 35487,
+            "aic": 241.202025,
+            "ambient_context": {
+                "input_tokens": 15387,
+                "cached_tokens": 0
+            },
+            "action_minutes": 14,
+            "turns": 29,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "Many Iterations",
+                "description": "Workflow took 29 turns to complete",
+                "impact": "Many turns may indicate task complexity or unclear instructions"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 29 turns with no errors",
+                "impact": "No action needed"
+            },
+            {
+                "category": "performance",
+                "severity": "high",
+                "title": "Resource Heavy For Domain",
+                "description": "This Triage run consumed a heavy execution profile for its task shape.",
+                "impact": "Higher cost and latency than a comparable well-behaved run"
+            },
+            {
+                "category": "agentic",
+                "severity": "medium",
+                "title": "Weak Agentic Control",
+                "description": "The run showed signs of broad or weakly controlled agentic behavior.",
+                "impact": "Broad or weakly controlled behavior can reduce trust even when the run succeeds"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "medium",
+                "action": "Clarify workflow instructions or break into smaller tasks",
+                "reason": "Many iterations may indicate unclear objectives or overly complex tasks",
+                "example": "Split complex workflows into discrete steps with clear success criteria"
+            },
+            {
+                "priority": "high",
+                "action": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions.",
+                "reason": "This Triage run consumed a heavy execution profile for its task shape."
+            },
+            {
+                "priority": "medium",
+                "action": "Tighten instructions, reduce unnecessary tools, or delay write actions until the workflow has stronger evidence.",
+                "reason": "The run showed signs of broad or weakly controlled agentic behavior."
+            }
+        ]
+    }
+}

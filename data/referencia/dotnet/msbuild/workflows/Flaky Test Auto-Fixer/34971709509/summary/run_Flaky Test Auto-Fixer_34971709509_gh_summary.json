@@ -1,0 +1,713 @@
+{
+    "overview": {
+        "run_id": 34971709509,
+        "workflow_name": "Flaky Test Auto-Fixer",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-09-15T12:54:56Z",
+        "started_at": "2026-09-15T12:54:56Z",
+        "updated_at": "2026-09-15T13:13:23Z",
+        "duration": "18.4m",
+        "event": "schedule",
+        "branch": "main",
+        "url": "https://github.com/dotnet/msbuild/actions/runs/34971709509",
+        "logs_path": "D:\\gaw-miner\\logs\\run-34971709509"
+    },
+    "comparison": {
+        "baseline_found": false
+    },
+    "task_domain": {
+        "name": "code_fix",
+        "label": "Code Fix",
+        "reason": "The workflow appears oriented toward code changes or pull request review."
+    },
+    "behavior_fingerprint": {
+        "execution_style": "directed",
+        "tool_breadth": "narrow",
+        "actuation_style": "read_only",
+        "resource_profile": "heavy",
+        "dispatch_mode": "standalone",
+        "agentic_fraction": 0
+    },
+    "agentic_assessments": [
+        {
+            "kind": "resource_heavy_for_domain",
+            "severity": "medium",
+            "summary": "This Code Fix run consumed a heavy execution profile for its task shape.",
+            "evidence": "turns=0 tool_types=0 duration=18m27s write_actions=0",
+            "recommendation": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions."
+        }
+    ],
+    "metrics": {
+        "token_usage": 326012,
+        "aic": 48.985049999999994,
+        "ambient_context": {
+            "input_tokens": 27179,
+            "cached_tokens": 0
+        },
+        "action_minutes": 19,
+        "error_count": 0,
+        "warning_count": 0
+    },
+    "key_findings": [
+        {
+            "category": "performance",
+            "severity": "medium",
+            "title": "High Token Usage",
+            "description": "Used 326k tokens",
+            "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+        },
+        {
+            "category": "success",
+            "severity": "info",
+            "title": "Workflow Completed Successfully",
+            "description": "Completed in 0 turns with no errors",
+            "impact": "No action needed"
+        },
+        {
+            "category": "performance",
+            "severity": "medium",
+            "title": "Resource Heavy For Domain",
+            "description": "This Code Fix run consumed a heavy execution profile for its task shape.",
+            "impact": "Higher cost and latency than a comparable well-behaved run"
+        }
+    ],
+    "recommendations": [
+        {
+            "priority": "low",
+            "action": "Monitor workflow performance over time",
+            "reason": "Tracking metrics helps identify trends and optimization opportunities",
+            "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+        },
+        {
+            "priority": "medium",
+            "action": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions.",
+            "reason": "This Code Fix run consumed a heavy execution profile for its task shape."
+        }
+    ],
+    "observability_insights": [
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Directed execution path",
+            "summary": "The run remained relatively linear with 0 turns and 0 tool types.",
+            "evidence": "turns=0 tool_types=0"
+        },
+        {
+            "category": "actuation",
+            "severity": "info",
+            "title": "Read-only posture observed",
+            "summary": "The workflow stayed in an analysis posture and did not emit any GitHub write actions.",
+            "evidence": "created_items=0 safe_items=0"
+        },
+        {
+            "category": "network",
+            "severity": "info",
+            "title": "Network policy aligned",
+            "summary": "The firewall observed 372 request(s) with 0 blocked, for a 0% block rate.",
+            "evidence": "blocked=0 total=372"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Log template patterns mined",
+            "summary": "Analysis identified 2 distinct event templates across 6 pipeline stages from 2 events.",
+            "evidence": "tool_result=1 finish=1"
+        },
+        {
+            "category": "reliability",
+            "severity": "low",
+            "title": "1 anomalous event pattern(s) detected",
+            "summary": "Anomaly detection flagged 1 event(s) as unusual based on template similarity and cluster rarity.",
+            "evidence": "stage=tool_result score=0.65: new log template discovered; rare cluster (few observations)"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Agent stage sequence",
+            "summary": "The observed pipeline stage sequence for this run.",
+            "evidence": "tool_result finish"
+        }
+    ],
+    "performance_metrics": {
+        "tokens_per_minute": 17670.027100271003,
+        "network_requests": 372
+    },
+    "prompt_analysis": {
+        "prompt_size": 36897,
+        "prompt_file": "aw-prompts\\prompt.txt"
+    },
+    "session_analysis": {
+        "wall_time": "18.4m",
+        "timeout_detected": false
+    },
+    "safe_output_summary": {
+        "total_items": 0,
+        "items_by_type": {},
+        "summary": "No items",
+        "temporary_id_map_status": "loaded"
+    },
+    "downloaded_files": [
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\.downloaded-artifacts\\all",
+            "size": 0,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\agent-output-fallback\\agent_output.json",
+            "size": 649,
+            "description": "Validated safe outputs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\agent-output-fallback\\safeoutputs.jsonl",
+            "size": 626,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\agent-stdio.log",
+            "size": 18436,
+            "description": "Agent standard output/error logs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\agent_output.json",
+            "size": 649,
+            "description": "Validated safe outputs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\agent_usage.json",
+            "size": 171,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\aw-prompts\\prompt.txt",
+            "size": 36897,
+            "description": "Input prompt for AI agent"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\awf-config.json",
+            "size": 6155,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\detection_result.json",
+            "size": 118,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\audit\\awf-resolved-config.json",
+            "size": 8449,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\audit\\docker-compose.redacted.yml",
+            "size": 24548,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\audit\\image-manifest.json",
+            "size": 531,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\audit\\policy-manifest.json",
+            "size": 2454,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\audit\\squid.conf",
+            "size": 5392,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\access.log",
+            "size": 8848,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\models.json",
+            "size": 17817,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\otel.jsonl",
+            "size": 17938,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\token-tracker-audit.jsonl",
+            "size": 7036,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\token-usage.jsonl",
+            "size": 13292,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\audit.jsonl",
+            "size": 17363,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\detection\\sandbox\\firewall\\logs\\cache.log",
+            "size": 2763,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\github_rate_limits.jsonl",
+            "size": 8582,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\gateway.md",
+            "size": 2344,
+            "description": "Markdown documentation"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\mcp-gateway.log",
+            "size": 177696,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\observed-url-domains.json",
+            "size": 2,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\proxy.log",
+            "size": 1045293,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\rpc-messages.jsonl",
+            "size": 15786,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\safeoutputs\\server.log",
+            "size": 6993,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\safeoutputs.log",
+            "size": 35765,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\mcp-logs\\tools.json",
+            "size": 4226,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\otel.jsonl",
+            "size": 3301,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\pre-agent-audit.txt",
+            "size": 50706,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\run_summary.json",
+            "size": 11351,
+            "description": "Cached summary of workflow run analysis"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\safe-output-items.jsonl",
+            "size": 0,
+            "description": "Created items manifest (audit trail)"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\safeoutputs.jsonl",
+            "size": 626,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\agent\\logs\\process-1789477047710-130.log",
+            "size": 1536405,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\audit\\awf-resolved-config.json",
+            "size": 10860,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\audit\\docker-compose.redacted.yml",
+            "size": 26543,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\audit\\image-manifest.json",
+            "size": 712,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\audit\\policy-manifest.json",
+            "size": 5239,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\audit\\squid.conf",
+            "size": 8702,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\access.log",
+            "size": 124095,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\api-proxy-logs\\models.json",
+            "size": 17817,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\api-proxy-logs\\otel.jsonl",
+            "size": 7899,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\api-proxy-logs\\token-tracker-audit.jsonl",
+            "size": 3058,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\api-proxy-logs\\token-usage.jsonl",
+            "size": 5824,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\audit.jsonl",
+            "size": 176925,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\cache.log",
+            "size": 5012,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\sandbox\\firewall\\logs\\cli-proxy-logs\\access.jsonl",
+            "size": 53512,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\temporary-id-map.json",
+            "size": 3,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\usage\\activity\\summary.json",
+            "size": 1804,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\usage\\agent\\token_usage.jsonl",
+            "size": 5824,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\usage\\agent_usage.json",
+            "size": 171,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\usage\\detection\\token_usage.jsonl",
+            "size": 13292,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\usage\\github_rate_limits.jsonl",
+            "size": 8582,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\0_conclusion.txt",
+            "size": 55210,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\1_safe_outputs.txt",
+            "size": 39598,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\2_detection.txt",
+            "size": 123247,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\3_agent.txt",
+            "size": 434107,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\4_activation.txt",
+            "size": 122174,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\5_pat_pool.txt",
+            "size": 7290,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\6_pre_activation.txt",
+            "size": 7052,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\activation\\system.txt",
+            "size": 855,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\agent\\system.txt",
+            "size": 727,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\conclusion\\system.txt",
+            "size": 1221,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\detection\\system.txt",
+            "size": 704,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\pat_pool\\system.txt",
+            "size": 589,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\pre_activation\\system.txt",
+            "size": 777,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-34971709509\\workflow-logs\\safe_outputs\\system.txt",
+            "size": 782,
+            "description": "Text file"
+        }
+    ],
+    "noops": [
+        {
+            "message": "Quarantine scan completed successfully (136 builds scanned, scanComplete=true, 13 still-flaking tests), but no candidate qualified for a confident minimal test-only fix. The strongest signature, SdkResolverItemsAndPropertiesAreInPreprocessedOutput, is documented in open issue #11498 as a product behavior change from #11474; GraphBuildInvalid and GraphBuildCircular reference closed issue #4368; InlineTaskWithAssembly is not currently quarantined; remaining tests were trending green, had scattered signatures, or were timeout/infrastructure failures. No files were changed and no PR was opened.",
+            "timestamp": "",
+            "workflow_name": "Flaky Test Auto-Fixer",
+            "run_id": 34971709509
+        }
+    ],
+    "firewall_token_usage": {
+        "total_input_tokens": 323670,
+        "total_output_tokens": 2342,
+        "total_cache_read_tokens": 266391,
+        "total_cache_write_tokens": 0,
+        "total_requests": 8,
+        "total_duration_ms": 82205,
+        "total_response_bytes": 2894673,
+        "cache_efficiency": 0,
+        "total_aic": 48.985049999999994,
+        "ambient_context": {
+            "input_tokens": 27179,
+            "cached_tokens": 0
+        },
+        "by_model": {
+            "gpt-5.6-sol": {
+                "provider": "copilot",
+                "input_tokens": 323670,
+                "output_tokens": 2342,
+                "cache_read_tokens": 266391,
+                "cache_write_tokens": 0,
+                "requests": 8,
+                "duration_ms": 82205,
+                "response_bytes": 2894673,
+                "aic": 48.985049999999994
+            }
+        },
+        "subagent_model_requests": [
+            {
+                "agent_name": "container",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-5.6-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "host",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-5.6-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "peer",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "effective_model": "gpt-5.6-sol",
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            }
+        ],
+        "subagent_model_actuals": [
+            {
+                "model": "gpt-5.6-sol",
+                "provider": "copilot",
+                "requests": 8
+            }
+        ],
+        "mismatch_count": 3,
+        "warnings": [
+            "partial or incorrect data: sub-agent model requests are inferred from agent-stdio.log; use token_usage.jsonl for reliable token consumption"
+        ]
+    },
+    "github_rate_limit_usage": {
+        "total_requests_made": 12,
+        "core_consumed": 4,
+        "core_consumed_source": "response_headers_delta",
+        "core_remaining": 14996,
+        "core_limit": 15000,
+        "resources": [
+            {
+                "resource": "core",
+                "requests_made": 12,
+                "quota_consumed": 4,
+                "final_remaining": 14996,
+                "limit": 15000
+            },
+            {
+                "resource": "scim",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 15000,
+                "limit": 15000
+            },
+            {
+                "resource": "actions_runner_registration",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 10000,
+                "limit": 10000
+            },
+            {
+                "resource": "code_scanning_autofix",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 10,
+                "limit": 10
+            },
+            {
+                "resource": "code_search",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 10,
+                "limit": 10
+            },
+            {
+                "resource": "copilot_usage_records",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 1750,
+                "limit": 1750
+            },
+            {
+                "resource": "dependency_snapshots",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 100,
+                "limit": 100
+            },
+            {
+                "resource": "source_import",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 100,
+                "limit": 100
+            },
+            {
+                "resource": "search",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 30,
+                "limit": 30
+            },
+            {
+                "resource": "audit_log",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 1750,
+                "limit": 1750
+            },
+            {
+                "resource": "audit_log_streaming",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 15,
+                "limit": 15
+            },
+            {
+                "resource": "enterprise_token_inventory",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 1750,
+                "limit": 1750
+            },
+            {
+                "resource": "dependency_sbom",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 200,
+                "limit": 200
+            },
+            {
+                "resource": "graphql",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 10000,
+                "limit": 10000
+            },
+            {
+                "resource": "integration_manifest",
+                "requests_made": 0,
+                "quota_consumed": 0,
+                "final_remaining": 5000,
+                "limit": 5000
+            }
+        ]
+    },
+    "firewall_analysis": {
+        "allowed_domains": [
+            "api.githubcopilot.com:443",
+            "dc.services.visualstudio.com:443",
+            "dev.azure.com:443"
+        ],
+        "total_requests": 372,
+        "allowed_requests": 372,
+        "blocked_requests": 0,
+        "requests_by_domain": {
+            "api.githubcopilot.com:443": {
+                "allowed": 18,
+                "blocked": 0
+            },
+            "dc.services.visualstudio.com:443": {
+                "allowed": 1,
+                "blocked": 0
+            },
+            "dev.azure.com:443": {
+                "allowed": 353,
+                "blocked": 0
+            }
+        }
+    },
+    "policy_analysis": {
+        "policy_summary": "11 rules, SSL Bump disabled, DLP disabled",
+        "rule_hits": [],
+        "total_requests": 0,
+        "allowed_count": 0,
+        "denied_count": 0,
+        "unique_domains": 0
+    }
+}

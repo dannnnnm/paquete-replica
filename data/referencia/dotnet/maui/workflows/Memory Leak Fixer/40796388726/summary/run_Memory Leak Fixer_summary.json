@@ -1,0 +1,44 @@
+{
+    "run_id": 40796388726,
+    "run_name": "Memory Leak Fixer",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-10-29T00:47:55Z",
+    "artifacts": "https://api.github.com/repos/dotnet/maui/actions/runs/40796388726/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 206740,
+            "ambient_context": {
+                "input_tokens": 32083,
+                "cached_tokens": 0
+            },
+            "action_minutes": 6,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 207k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            }
+        ]
+    }
+}

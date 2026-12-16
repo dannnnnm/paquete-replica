@@ -1,0 +1,902 @@
+{
+    "overview": {
+        "run_id": 41038531497,
+        "workflow_name": "Flaky Test Fixer",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-10-30T10:08:24Z",
+        "started_at": "2026-10-30T10:08:24Z",
+        "updated_at": "2026-10-30T10:22:20Z",
+        "duration": "13.9m",
+        "event": "issues",
+        "branch": "main",
+        "url": "https://github.com/elastic/kibana/actions/runs/41038531497",
+        "logs_path": "D:\\gaw-miner\\logs\\run-41038531497"
+    },
+    "comparison": {
+        "baseline_found": false
+    },
+    "task_domain": {
+        "name": "triage",
+        "label": "Triage",
+        "reason": "The run focused on classification, routing, or issue state updates."
+    },
+    "behavior_fingerprint": {
+        "execution_style": "exploratory",
+        "tool_breadth": "narrow",
+        "actuation_style": "write_heavy",
+        "resource_profile": "heavy",
+        "dispatch_mode": "standalone",
+        "agentic_fraction": 0
+    },
+    "agentic_assessments": [
+        {
+            "kind": "resource_heavy_for_domain",
+            "severity": "high",
+            "summary": "This Triage run consumed a heavy execution profile for its task shape.",
+            "evidence": "turns=29 tool_types=0 duration=13m56s write_actions=8",
+            "recommendation": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions."
+        },
+        {
+            "kind": "poor_agentic_control",
+            "severity": "medium",
+            "summary": "The run showed signs of broad or weakly controlled agentic behavior.",
+            "evidence": "friction=0 execution=exploratory actuation=write_heavy",
+            "recommendation": "Tighten instructions, reduce unnecessary tools, or delay write actions until the workflow has stronger evidence."
+        }
+    ],
+    "metrics": {
+        "token_usage": 35487,
+        "aic": 241.202025,
+        "ambient_context": {
+            "input_tokens": 15387,
+            "cached_tokens": 0
+        },
+        "action_minutes": 14,
+        "turns": 29,
+        "error_count": 0,
+        "warning_count": 0
+    },
+    "key_findings": [
+        {
+            "category": "performance",
+            "severity": "medium",
+            "title": "Many Iterations",
+            "description": "Workflow took 29 turns to complete",
+            "impact": "Many turns may indicate task complexity or unclear instructions"
+        },
+        {
+            "category": "success",
+            "severity": "info",
+            "title": "Workflow Completed Successfully",
+            "description": "Completed in 29 turns with no errors",
+            "impact": "No action needed"
+        },
+        {
+            "category": "performance",
+            "severity": "high",
+            "title": "Resource Heavy For Domain",
+            "description": "This Triage run consumed a heavy execution profile for its task shape.",
+            "impact": "Higher cost and latency than a comparable well-behaved run"
+        },
+        {
+            "category": "agentic",
+            "severity": "medium",
+            "title": "Weak Agentic Control",
+            "description": "The run showed signs of broad or weakly controlled agentic behavior.",
+            "impact": "Broad or weakly controlled behavior can reduce trust even when the run succeeds"
+        }
+    ],
+    "recommendations": [
+        {
+            "priority": "medium",
+            "action": "Clarify workflow instructions or break into smaller tasks",
+            "reason": "Many iterations may indicate unclear objectives or overly complex tasks",
+            "example": "Split complex workflows into discrete steps with clear success criteria"
+        },
+        {
+            "priority": "high",
+            "action": "Compare this run to similar successful runs and trim unnecessary turns, tools, or write actions.",
+            "reason": "This Triage run consumed a heavy execution profile for its task shape."
+        },
+        {
+            "priority": "medium",
+            "action": "Tighten instructions, reduce unnecessary tools, or delay write actions until the workflow has stronger evidence.",
+            "reason": "The run showed signs of broad or weakly controlled agentic behavior."
+        }
+    ],
+    "observability_insights": [
+        {
+            "category": "execution",
+            "severity": "medium",
+            "title": "Exploratory execution path",
+            "summary": "The agent used 29 turns across 0 tool types, which indicates adaptive planning instead of a strictly linear path.",
+            "evidence": "turns=29 tool_types=0"
+        },
+        {
+            "category": "actuation",
+            "severity": "info",
+            "title": "Write path executed",
+            "summary": "The workflow crossed from analysis into action, producing 4 created item(s) and 4 safe output action(s).",
+            "evidence": "created_items=4 safe_items=4"
+        },
+        {
+            "category": "network",
+            "severity": "info",
+            "title": "Network policy aligned",
+            "summary": "The firewall observed 86 request(s) with 0 blocked, for a 0% block rate.",
+            "evidence": "blocked=0 total=86"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Log template patterns mined",
+            "summary": "Analysis identified 2 distinct event templates across 6 pipeline stages from 2 events.",
+            "evidence": "finish=1 plan=1"
+        },
+        {
+            "category": "reliability",
+            "severity": "low",
+            "title": "1 anomalous event pattern(s) detected",
+            "summary": "Anomaly detection flagged 1 event(s) as unusual based on template similarity and cluster rarity.",
+            "evidence": "stage=plan score=0.65: new log template discovered; rare cluster (few observations)"
+        },
+        {
+            "category": "execution",
+            "severity": "info",
+            "title": "Agent stage sequence",
+            "summary": "The observed pipeline stage sequence for this run.",
+            "evidence": "plan finish"
+        }
+    ],
+    "performance_metrics": {
+        "tokens_per_minute": 2546.913875598086,
+        "network_requests": 86
+    },
+    "engine_config": {
+        "engine_id": "claude",
+        "engine_name": "Claude Code"
+    },
+    "prompt_analysis": {
+        "prompt_size": 58128,
+        "prompt_file": "aw-prompts\\prompt.txt"
+    },
+    "session_analysis": {
+        "wall_time": "13.9m",
+        "timeout_detected": false
+    },
+    "safe_output_summary": {
+        "total_items": 4,
+        "items_by_type": {
+            "add_comment": 1,
+            "create_pull_request": 1,
+            "link_fix_pr": 1,
+            "remove_labels": 1
+        },
+        "summary": "1 comment(s), 1 PR(s), 1 link_fix_pr, 1 remove_labels",
+        "temporary_id_map_status": "loaded",
+        "temporary_id_mappings": 1,
+        "type_details": [
+            {
+                "type": "add_comment",
+                "count": 1
+            },
+            {
+                "type": "create_pull_request",
+                "count": 1
+            },
+            {
+                "type": "link_fix_pr",
+                "count": 1
+            },
+            {
+                "type": "remove_labels",
+                "count": 1
+            }
+        ]
+    },
+    "downloaded_files": [
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\.downloaded-artifacts\\all",
+            "size": 0,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agent-output-fallback\\agent_output.json",
+            "size": 4918,
+            "description": "Validated safe outputs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agent-output-fallback\\safeoutputs.jsonl",
+            "size": 5006,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agent-stdio.log",
+            "size": 421867,
+            "description": "Agent standard output/error logs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agent_output.json",
+            "size": 4918,
+            "description": "Validated safe outputs"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agent_usage.json",
+            "size": 191,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\agentic-workflow-usage-cache.jsonl",
+            "size": 78,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\aw-fix-flaky-301939-static-weak-gpg-key-fixture.patch",
+            "size": 3888,
+            "description": "Git patch file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\aw-prompts\\prompt.txt",
+            "size": 58128,
+            "description": "Input prompt for AI agent"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\awf-config.json",
+            "size": 5998,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\detection_result.json",
+            "size": 118,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\audit\\awf-resolved-config.json",
+            "size": 8819,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\audit\\docker-compose.redacted.yml",
+            "size": 24957,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\audit\\image-manifest.json",
+            "size": 531,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\audit\\policy-manifest.json",
+            "size": 3562,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\audit\\squid.conf",
+            "size": 6194,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\access.log",
+            "size": 4275,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\models.json",
+            "size": 2284,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\token-tracker-audit.jsonl",
+            "size": 2222,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\api-proxy-logs\\token-usage.jsonl",
+            "size": 2497,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\audit.jsonl",
+            "size": 8351,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\detection\\sandbox\\firewall\\logs\\cache.log",
+            "size": 2763,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\github_rate_limits.jsonl",
+            "size": 1006,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\gateway.md",
+            "size": 8857,
+            "description": "Markdown documentation"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\github.log",
+            "size": 6982,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\mcp-gateway.log",
+            "size": 465192,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\observed-url-domains.json",
+            "size": 2,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\rpc-messages.jsonl",
+            "size": 126842,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\safeoutputs\\server.log",
+            "size": 14908,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\safeoutputs.log",
+            "size": 53921,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\mcp-logs\\tools.json",
+            "size": 9766,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\otel.jsonl",
+            "size": 3247,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\pre-agent-audit.txt",
+            "size": 48371,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\run_summary.json",
+            "size": 12321,
+            "description": "Cached summary of workflow run analysis"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\safe-output-items.jsonl",
+            "size": 516,
+            "description": "Created items manifest (audit trail)"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\safeoutputs.jsonl",
+            "size": 5006,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\audit\\awf-resolved-config.json",
+            "size": 12171,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\audit\\docker-compose.redacted.yml",
+            "size": 27673,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\audit\\image-manifest.json",
+            "size": 531,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\audit\\policy-manifest.json",
+            "size": 4995,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\audit\\squid.conf",
+            "size": 8285,
+            "description": ""
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\access.log",
+            "size": 26574,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\api-proxy-logs\\models.json",
+            "size": 2284,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\api-proxy-logs\\token-tracker-audit.jsonl",
+            "size": 12137,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\api-proxy-logs\\token-usage.jsonl",
+            "size": 17503,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\audit.jsonl",
+            "size": 53022,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\sandbox\\firewall\\logs\\cache.log",
+            "size": 6290,
+            "description": "Log file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\temporary-id-map.json",
+            "size": 78,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\usage\\activity\\summary.json",
+            "size": 4515,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\usage\\agent\\token_usage.jsonl",
+            "size": 17503,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\usage\\agent_usage.json",
+            "size": 191,
+            "description": "JSON data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\usage\\detection\\token_usage.jsonl",
+            "size": 2497,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\usage\\github_rate_limits.jsonl",
+            "size": 1006,
+            "description": "JSON Lines data file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\0_conclusion.txt",
+            "size": 71175,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\1_link_fix_pr.txt",
+            "size": 9654,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\2_label_fix_pr.txt",
+            "size": 21248,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\3_safe_outputs.txt",
+            "size": 93943,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\4_detection.txt",
+            "size": 261903,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\5_agent.txt",
+            "size": 1146393,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\6_activation.txt",
+            "size": 169672,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\7_pre_activation.txt",
+            "size": 8767,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\activation\\system.txt",
+            "size": 1161,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\agent\\system.txt",
+            "size": 706,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\conclusion\\system.txt",
+            "size": 1353,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\detection\\system.txt",
+            "size": 698,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\label_fix_pr\\system.txt",
+            "size": 718,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\link_fix_pr\\system.txt",
+            "size": 1048,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\pre_activation\\system.txt",
+            "size": 1083,
+            "description": "Text file"
+        },
+        {
+            "path": "D:\\gaw-miner\\logs\\run-41038531497\\workflow-logs\\safe_outputs\\system.txt",
+            "size": 776,
+            "description": "Text file"
+        }
+    ],
+    "firewall_token_usage": {
+        "total_input_tokens": 18058,
+        "total_output_tokens": 17429,
+        "total_cache_read_tokens": 2527359,
+        "total_cache_write_tokens": 111611,
+        "total_requests": 28,
+        "total_duration_ms": 235877,
+        "total_response_bytes": 392927,
+        "cache_efficiency": 0,
+        "total_aic": 241.202025,
+        "ambient_context": {
+            "input_tokens": 15387,
+            "cached_tokens": 0
+        },
+        "by_model": {
+            "anthropic/claude-haiku-4.5": {
+                "provider": "anthropic",
+                "input_tokens": 15387,
+                "output_tokens": 17,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "requests": 1,
+                "duration_ms": 1872,
+                "response_bytes": 2619,
+                "aic": 1.5472
+            },
+            "anthropic/claude-opus-5": {
+                "provider": "anthropic",
+                "input_tokens": 2671,
+                "output_tokens": 17412,
+                "cache_read_tokens": 2527359,
+                "cache_write_tokens": 111611,
+                "requests": 27,
+                "duration_ms": 234005,
+                "response_bytes": 390308,
+                "aic": 239.654825
+            }
+        },
+        "subagent_model_requests": [
+            {
+                "agent_name": "Buffer.from",
+                "requested_model": "testGpgKey",
+                "invocation_count": 12,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "Buffer.from",
+                "requested_model": "weakGpgKey",
+                "invocation_count": 6,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "Buffer.from",
+                "requested_model": "weakKey",
+                "invocation_count": 10,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "Error",
+                "requested_model": "message",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "console.log",
+                "requested_model": "p.version",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "console.log",
+                "requested_model": "publicKey",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "container",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "expect",
+                "requested_model": "key",
+                "invocation_count": 5,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "expect",
+                "requested_model": "mockLogger.warn",
+                "invocation_count": 13,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "expect",
+                "requested_model": "mockedReadFile",
+                "invocation_count": 15,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "fileURLToPath",
+                "requested_model": "base",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "host",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "item",
+                "requested_model": "s",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "mockedReadFile.mockResolvedValue",
+                "requested_model": "testGpgKeyFileContent",
+                "invocation_count": 15,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "mockedReadFile.mockResolvedValue",
+                "requested_model": "weakGpgKeyFileContent",
+                "invocation_count": 5,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "model",
+                "requested_model": "s",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "nconsole.log",
+                "requested_model": "publicKey",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "peer",
+                "requested_model": "s",
+                "invocation_count": 1,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "process.exit",
+                "requested_model": "1",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "readFile",
+                "requested_model": "gpgKeyPath",
+                "invocation_count": 2,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "toEqual",
+                "requested_model": "testGpgKeyId",
+                "invocation_count": 15,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "toEqual",
+                "requested_model": "undefined",
+                "invocation_count": 10,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            },
+            {
+                "agent_name": "toHaveBeenCalledTimes",
+                "requested_model": "1",
+                "invocation_count": 5,
+                "reason_code": "REQUESTED_MODEL_NOT_OBSERVED"
+            }
+        ],
+        "subagent_model_actuals": [
+            {
+                "model": "anthropic/claude-opus-5",
+                "provider": "anthropic",
+                "requests": 27
+            },
+            {
+                "model": "anthropic/claude-haiku-4.5",
+                "provider": "anthropic",
+                "requests": 1
+            }
+        ],
+        "mismatch_count": 129,
+        "warnings": [
+            "partial or incorrect data: sub-agent model requests are inferred from agent-stdio.log; use token_usage.jsonl for reliable token consumption"
+        ]
+    },
+    "github_rate_limit_usage": {
+        "total_requests_made": 5,
+        "core_consumed": 87,
+        "core_consumed_source": "response_headers_delta",
+        "core_remaining": 13615,
+        "core_limit": 15000,
+        "resources": [
+            {
+                "resource": "core",
+                "requests_made": 5,
+                "quota_consumed": 87,
+                "final_remaining": 13615,
+                "limit": 15000
+            }
+        ]
+    },
+    "firewall_analysis": {
+        "allowed_domains": [
+            "agent-observability-ce9858.ingest.us-east4.gcp.elastic.cloud:443",
+            "api.anthropic.com:443",
+            "ci-stats.kibana.dev:443",
+            "openrouter.ai:443"
+        ],
+        "total_requests": 86,
+        "allowed_requests": 86,
+        "blocked_requests": 0,
+        "requests_by_domain": {
+            "agent-observability-ce9858.ingest.us-east4.gcp.elastic.cloud:443": {
+                "allowed": 21,
+                "blocked": 0
+            },
+            "api.anthropic.com:443": {
+                "allowed": 4,
+                "blocked": 0
+            },
+            "ci-stats.kibana.dev:443": {
+                "allowed": 2,
+                "blocked": 0
+            },
+            "openrouter.ai:443": {
+                "allowed": 59,
+                "blocked": 0
+            }
+        }
+    },
+    "policy_analysis": {
+        "policy_summary": "11 rules, SSL Bump disabled, DLP disabled",
+        "rule_hits": [],
+        "total_requests": 0,
+        "allowed_count": 0,
+        "denied_count": 0,
+        "unique_domains": 0
+    },
+    "created_items": [
+        {
+            "type": "create_pull_request",
+            "url": "https://github.com/elastic/kibana/pull/301948",
+            "number": 301948,
+            "repo": "elastic/kibana",
+            "temporaryId": "aw_64krxkNm",
+            "timestamp": "2026-10-30T10:21:36.310Z"
+        },
+        {
+            "type": "add_comment",
+            "url": "https://github.com/elastic/kibana/issues/301939#issuecomment-6520393167",
+            "number": 301939,
+            "repo": "elastic/kibana",
+            "timestamp": "2026-10-30T10:21:37.402Z"
+        },
+        {
+            "type": "remove_labels",
+            "number": 301939,
+            "timestamp": "2026-10-30T10:21:38.335Z"
+        },
+        {
+            "type": "link_fix_pr",
+            "timestamp": "2026-10-30T10:21:38.335Z"
+        }
+    ],
+    "outcomes": [
+        {
+            "outcome_status": "accepted",
+            "evidence_strength": "strong",
+            "signal": "merged",
+            "type": "create_pull_request",
+            "object_url": "https://github.com/elastic/kibana/pull/301948",
+            "object_number": 301948,
+            "traced_root_url": "https://github.com/elastic/kibana/issues/301939",
+            "attribution_status": "unmapped",
+            "attribution_source": "closing_issue",
+            "repo": "elastic/kibana",
+            "result": "accepted",
+            "detail": "merged",
+            "time_to_outcome_hours": 1.3904694444444443,
+            "human_comments": 1,
+            "human_reviews": 1,
+            "created_at": "2026-10-30T10:21:36.310Z",
+            "checked_at": "2026-11-01T21:24:48Z"
+        },
+        {
+            "outcome_status": "ignored",
+            "evidence_strength": "medium",
+            "signal": "no_engagement",
+            "type": "add_comment",
+            "object_url": "https://github.com/elastic/kibana/issues/301939#issuecomment-6520393167",
+            "repo": "elastic/kibana",
+            "result": "ignored",
+            "detail": "no engagement",
+            "created_at": "2026-10-30T10:21:37.402Z",
+            "checked_at": "2026-11-01T21:24:50Z"
+        },
+        {
+            "outcome_status": "unknown",
+            "evidence_strength": "weak",
+            "signal": "evaluation_error",
+            "type": "remove_labels",
+            "object_number": 301939,
+            "repo": "SwareUG/gaw_trajectories",
+            "result": "error",
+            "created_at": "2026-10-30T10:21:38.335Z",
+            "checked_at": "2026-11-01T21:24:51Z",
+            "eval_error": "gh api issues/301939: exit status 1: gh: Not Found (HTTP 404)"
+        },
+        {
+            "outcome_status": "pending",
+            "evidence_strength": "medium",
+            "signal": "pending",
+            "type": "link_fix_pr",
+            "repo": "SwareUG/gaw_trajectories",
+            "result": "pending",
+            "detail": "no object reference to check",
+            "created_at": "2026-10-30T10:21:38.335Z",
+            "checked_at": "2026-11-01T21:24:52Z"
+        }
+    ],
+    "outcome_summary": {
+        "total": 4,
+        "accepted": 1,
+        "rejected": 0,
+        "ignored": 1,
+        "pending": 1,
+        "accepted_strong": 1,
+        "lifecycle": 0,
+        "errors": 1,
+        "zero_touch": 0,
+        "acceptance_rate": 1,
+        "waste_rate": 0,
+        "zero_touch_rate": 0,
+        "median_time_to_outcome_hours": 1.3904694444444443,
+        "domain_breakdowns": [
+            {
+                "label": "unmapped",
+                "attempted": 4,
+                "accepted": 1,
+                "rejected": 0,
+                "pending": 1,
+                "total_objective_value": 0,
+                "accepted_objective_value": 0,
+                "acceptance_rate": 0.25
+            }
+        ]
+    }
+}

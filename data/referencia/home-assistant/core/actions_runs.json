@@ -1,0 +1,1205 @@
+{
+ "total_count": 200,
+ "workflow_runs": [
+  {
+   "id": 41370850192,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41370548874,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41363103901,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41361146225,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41353411920,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41352209671,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41351972948,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41351286801,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41349891687,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41349654647,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41346745702,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41345557682,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41345168724,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41343995597,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41339630277,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41338629957,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41338624415,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41337088246,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41336536337,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41336318296,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41336019272,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41330881753,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41326733968,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41325781026,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41318107549,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41317871355,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41316905133,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41316384451,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41313832432,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41312790938,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41312196775,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41311294130,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41309440161,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41308701732,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41306810958,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41304830723,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41303685831,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41303576126,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41303164537,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41302033588,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41301677328,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41301409695,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41299445791,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41299402361,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41297997650,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41297695169,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41294383309,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41291869663,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41286802202,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41283951715,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41280149142,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41256589576,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41246034740,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41242681322,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41241412967,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41239832326,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41237252776,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41236051406,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41235925666,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41217523930,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41209325681,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41204842825,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41204764923,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41204228727,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41203145400,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41200106028,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41199845708,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41198953707,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41198601920,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41191443288,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41188335052,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41187136805,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41186165722,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41180390289,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41176720598,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41143271531,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41132867604,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41109085241,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41087095832,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41086209735,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41080216982,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41070985421,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41068366470,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41066173068,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41055473722,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41050176167,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41044620648,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41039449254,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41039230932,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41039056168,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41038962421,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41035985495,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41035848201,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41034281843,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41030912311,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41029811479,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41024562214,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41023777902,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 40987127883,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 40980878114,
+   "run_attempt": 1,
+   "name": "Check requirements (AW)",
+   "placeholder": true
+  },
+  {
+   "id": 41372713227,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189947 Clear Teslemetry gateway repair on first successful local poll",
+   "placeholder": true
+  },
+  {
+   "id": 41372373676,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189946 Prohibit Nest thermostat temperature changes in Eco mode",
+   "placeholder": true
+  },
+  {
+   "id": 41367940180,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189944 Add Omada LAN sensors and fix software update availability",
+   "placeholder": true
+  },
+  {
+   "id": 41364561877,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189943 Merge binary sensor update error tests of pterodactyl",
+   "placeholder": true
+  },
+  {
+   "id": 41361869244,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189942 Remove deprecated cleanup and firmware update buttons from fritz",
+   "placeholder": true
+  },
+  {
+   "id": 41361217813,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189941 Move whirlpool oven sensor removal to 2027.2.0",
+   "placeholder": true
+  },
+  {
+   "id": 41361107149,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189940 Bump pyrainbird to 6.9.0",
+   "placeholder": true
+  },
+  {
+   "id": 41361040416,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189939 Add sensor tests to pterodactyl",
+   "placeholder": true
+  },
+  {
+   "id": 41359448586,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189938 Remove deprecated STANDBY state from media_player",
+   "placeholder": true
+  },
+  {
+   "id": 41359279357,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189930 Fix calendar event triggers across DST fall-back transitions",
+   "placeholder": true
+  },
+  {
+   "id": 41358817848,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189801 Add event platform to SilverCrest Infrared",
+   "placeholder": true
+  },
+  {
+   "id": 41357972630,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #167125 fritzbox: Add open/closed window actions for climate devices",
+   "placeholder": true
+  },
+  {
+   "id": 41357530136,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189936 Translate names of energy sensors",
+   "placeholder": true
+  },
+  {
+   "id": 41355906367,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189927 Add exception translations to Bluesound",
+   "placeholder": true
+  },
+  {
+   "id": 41355696539,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189935 Set removal version for rejseplanen YAML deprecation",
+   "placeholder": true
+  },
+  {
+   "id": 41355689861,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189934 Fix zengge legacy platform setup not being a coroutine",
+   "placeholder": true
+  },
+  {
+   "id": 41355678599,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189933 Remove empty legacy platform setup from plaato",
+   "placeholder": true
+  },
+  {
+   "id": 41355669376,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189932 Remove empty legacy platform setup from ios",
+   "placeholder": true
+  },
+  {
+   "id": 41355662473,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189931 Remove empty legacy platform setup from hue",
+   "placeholder": true
+  },
+  {
+   "id": 41355148469,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #188963 Abort the Blink config flow instead of reporting an unknown error",
+   "placeholder": true
+  },
+  {
+   "id": 41353377077,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189929 Bump universal-silabs-flasher to 1.3.0",
+   "placeholder": true
+  },
+  {
+   "id": 41353249496,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189928 Remove legacy media_player platform setup from songpal",
+   "placeholder": true
+  },
+  {
+   "id": 41353047088,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189926 Preserve SMLIGHT firmware catalog connection failures",
+   "placeholder": true
+  },
+  {
+   "id": 41352964319,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189925 Skip SMLIGHT firmware catalogs for unsupported radio slots",
+   "placeholder": true
+  },
+  {
+   "id": 41351779703,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189922 Fix Zonneplan price sensors lagging behind after the hour",
+   "placeholder": true
+  },
+  {
+   "id": 41349364524,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189893 Bump huum to 0.8.4",
+   "placeholder": true
+  },
+  {
+   "id": 41349310691,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189870 Add alert switches to PAJ GPS",
+   "placeholder": true
+  },
+  {
+   "id": 41346804365,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189870 Add alert switches to PAJ GPS",
+   "placeholder": true
+  },
+  {
+   "id": 41345127403,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189917 bump soco to 0.32.1",
+   "placeholder": true
+  },
+  {
+   "id": 41344198194,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189892 Add quarter-hourly electricity price to Zonneplan",
+   "placeholder": true
+  },
+  {
+   "id": 41343944877,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189893 Bump huum to 0.8.4",
+   "placeholder": true
+  },
+  {
+   "id": 41340314665,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189890 Fix edge cases in Vallox fan.turn_on",
+   "placeholder": true
+  },
+  {
+   "id": 41340057757,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189774 Don't fire toggle entity device triggers on availability changes",
+   "placeholder": true
+  },
+  {
+   "id": 41339007624,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189888 Add support for Tuya cdsxj camera category",
+   "placeholder": true
+  },
+  {
+   "id": 41338591000,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189887 Add a disabled-by-default 1080p live camera to DoorBird",
+   "placeholder": true
+  },
+  {
+   "id": 41338589222,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189886 Bump DoorBirdPy to 3.0.13",
+   "placeholder": true
+  },
+  {
+   "id": 41335069575,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189883 Add jerome-pouiller as Panasonic Viera codeowner",
+   "placeholder": true
+  },
+  {
+   "id": 41334110559,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189882 Fix StopIteration in tplink_omada gateway port binary sensors",
+   "placeholder": true
+  },
+  {
+   "id": 41333299930,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189879 Raise BLUETTI Modbus to the silver quality scale",
+   "placeholder": true
+  },
+  {
+   "id": 41330254745,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189878 Add the valve positions of the HomematicIP Cloud thermal floor heating actuators",
+   "placeholder": true
+  },
+  {
+   "id": 41329488210,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189874 Run Daikin zeroconf UDP discovery in the executor",
+   "placeholder": true
+  },
+  {
+   "id": 41328269807,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189876 Remove Dahua OUI DHCP matchers from imou discovery",
+   "placeholder": true
+  },
+  {
+   "id": 41328181643,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189875 Add diagnostics to Panasonic Viera",
+   "placeholder": true
+  },
+  {
+   "id": 41327494549,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189873 Move the Matter epoch offset to const.py",
+   "placeholder": true
+  },
+  {
+   "id": 41326247370,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189867 Add charging switch to Škoda",
+   "placeholder": true
+  },
+  {
+   "id": 41324915379,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189867 Add charging switch to Škoda",
+   "placeholder": true
+  },
+  {
+   "id": 41323176728,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #186532 Add Matter media player for Basic Video Player devices",
+   "placeholder": true
+  },
+  {
+   "id": 41322874110,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189866 Integrate vehicle image in Skoda integration",
+   "placeholder": true
+  },
+  {
+   "id": 41321346676,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189865 Fix HomeKit fan-only activity reporting as cooling",
+   "placeholder": true
+  },
+  {
+   "id": 41320880110,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189864 Fix HomeKit fan-only activity reporting as cooling",
+   "placeholder": true
+  },
+  {
+   "id": 41317221215,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189862 Deprecate venstar YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317194944,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189861 Deprecate lutron_caseta YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317168194,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189860 Deprecate homematicip_cloud YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317153528,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189859 Deprecate songpal YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317125796,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189858 Deprecate sleepiq YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317101027,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189857 Deprecate octoprint YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317070116,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189855 Deprecate hlk_sw16 YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41317030903,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189854 Deprecate soma YAML configuration",
+   "placeholder": true
+  },
+  {
+   "id": 41316472363,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189853 Code quality updates for SMLIGHT update platform",
+   "placeholder": true
+  },
+  {
+   "id": 41316137390,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #188851 Switch Monoprice to a coordinator",
+   "placeholder": true
+  },
+  {
+   "id": 41315267754,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189852 Remove deprecated YAML import from pjlink",
+   "placeholder": true
+  },
+  {
+   "id": 41315262874,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189851 Remove deprecated YAML connection configuration from influxdb",
+   "placeholder": true
+  },
+  {
+   "id": 41314521767,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #177131 Add iZone quality scale scorecard and claim Bronze",
+   "placeholder": true
+  },
+  {
+   "id": 41314116413,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189848 Bump aiobotocore to 3.10.0, botocore and boto3 to 1.43.117",
+   "placeholder": true
+  },
+  {
+   "id": 41313839605,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189850 Remove deprecated YAML import from london_underground",
+   "placeholder": true
+  },
+  {
+   "id": 41313816893,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189849 Remove deprecated YAML import from hikvision",
+   "placeholder": true
+  },
+  {
+   "id": 41313790504,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189847 Remove leftover YAML import from tautulli",
+   "placeholder": true
+  },
+  {
+   "id": 41313774999,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189846 Set removal version for sky_hub YAML deprecation",
+   "placeholder": true
+  },
+  {
+   "id": 41313758506,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189845 Set removal version for luci YAML deprecation",
+   "placeholder": true
+  },
+  {
+   "id": 41313744322,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189844 Set removal version for unifi_direct YAML deprecation",
+   "placeholder": true
+  },
+  {
+   "id": 41313704440,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189843 Set removal version for saj YAML deprecation",
+   "placeholder": true
+  },
+  {
+   "id": 41311998048,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #185542 Use unit of measurement selector in KNX entity config",
+   "placeholder": true
+  },
+  {
+   "id": 41311712562,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189842 Show the README in the language of the user in the Marketplace",
+   "placeholder": true
+  },
+  {
+   "id": 41309468014,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #170050 Replace National Grid US virtual integration (opower) with new implementation",
+   "placeholder": true
+  },
+  {
+   "id": 41307387100,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189839 Add room window and condensation risk binary sensors to ViCare",
+   "placeholder": true
+  },
+  {
+   "id": 41306773870,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189838 Add PiKVM integration",
+   "placeholder": true
+  },
+  {
+   "id": 41306050195,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189836 Use freezer to move time in trafikverket_ferry tests",
+   "placeholder": true
+  },
+  {
+   "id": 41305219603,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189576 Add System Bridge diagnostics",
+   "placeholder": true
+  },
+  {
+   "id": 41305217434,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189575 Add System Bridge config flow field descriptions and set Bronze",
+   "placeholder": true
+  },
+  {
+   "id": 41304793155,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189834 Bump homematicip to 2.21.0",
+   "placeholder": true
+  },
+  {
+   "id": 41304416343,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189833 Import LiteLLM client resources outside the event loop",
+   "placeholder": true
+  },
+  {
+   "id": 41303461780,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189832 Use freezer to move time in command_line tests",
+   "placeholder": true
+  },
+  {
+   "id": 41303038536,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189831 Add white channel light to Shelly RGBW devices",
+   "placeholder": true
+  },
+  {
+   "id": 41303038749,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189830 Add color_rgbw selector and use it for light actions",
+   "placeholder": true
+  },
+  {
+   "id": 41302009787,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #166207 Modernize SNMP device_tracker",
+   "placeholder": true
+  },
+  {
+   "id": 41301909396,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189803 Bump Pysmlight to v0.6.0",
+   "placeholder": true
+  },
+  {
+   "id": 41301024706,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189764 Back off System Bridge reconnects and log unavailability once",
+   "placeholder": true
+  },
+  {
+   "id": 41300825733,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189828 Add operating time sensor to EHEIM Digital professionel5e filters",
+   "placeholder": true
+  },
+  {
+   "id": 41300437108,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189544 Add power profile and keep awake to System Bridge",
+   "placeholder": true
+  },
+  {
+   "id": 41299942560,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189826 Add reauthentication flow to Skoda integration",
+   "placeholder": true
+  },
+  {
+   "id": 41299564576,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189756 Add the power device class to System Bridge CPU and GPU power sensors",
+   "placeholder": true
+  },
+  {
+   "id": 41297963688,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189824 Reuse the Growatt classic login session instead of logging in every poll",
+   "placeholder": true
+  },
+  {
+   "id": 41297089855,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189823 Add BraviaTV mock client for tests",
+   "placeholder": true
+  },
+  {
+   "id": 41296710810,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189822 Set speaker device class for Bluesound media player",
+   "placeholder": true
+  },
+  {
+   "id": 41295710465,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189821 Resolve iZone control zone source through the entity registry",
+   "placeholder": true
+  },
+  {
+   "id": 41295435424,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189635 Redact PSK in tplink_omada diagnostics",
+   "placeholder": true
+  },
+  {
+   "id": 41294778964,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189820 Use UTC when moving time forward in more tests",
+   "placeholder": true
+  },
+  {
+   "id": 41294414764,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189819 Use the real period length for history stats ratios",
+   "placeholder": true
+  },
+  {
+   "id": 41294349211,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189818 Bump aioswitcher to 6.4.0",
+   "placeholder": true
+  },
+  {
+   "id": 41293966196,
+   "run_attempt": 1,
+   "name": "quality-scale-reviewer: #189553 Add System Bridge quality scale",
+   "placeholder": true
+  }
+ ]
+}

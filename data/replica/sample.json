@@ -1,0 +1,274 @@
+{
+  "root": "data/referencia",
+  "seed": 1821733448,
+  "sample": 10,
+  "created": "20261216-032158",
+  "population": 15623,
+  "runs": [
+    {
+      "owner": "openvinotoolkit",
+      "repo": "openvino",
+      "run_id": 37388719244,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": [
+        {
+          "tool": "bash",
+          "call_id": "toolu_01A6F1USmaoR2NgdFpkgMafV",
+          "line": 6524,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_01LHiM1XermmWs1xo4eJRvGv",
+          "line": 11254,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_014K7JVEdhDsXcv4Yp2bnfay",
+          "line": 17865,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_01912CY1VMMyRshavKCgTEe8",
+          "line": 26487,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_015GKEF4TeAky5HsaByYGwEB",
+          "line": 38522,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_0182B1p8i7ZmYCddQ2bocSsh",
+          "line": 56403,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_01SsypToCgLLzw6fn2q4FkQ6",
+          "line": 57923,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_01PyGVTAVhS2LNVhLFiPUseK",
+          "line": 64920,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_01H2iQ1Ba9UnLZkU6dB7XtTb",
+          "line": 80431,
+          "reason": "exit code 1",
+          "flagged": false
+        },
+        {
+          "tool": "bash",
+          "call_id": "toolu_011yo6kf6oGSpVHFLnTNyBoa",
+          "line": 102810,
+          "reason": "exit code 1",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "owner": "dotnet",
+      "repo": "maui",
+      "run_id": 40796388726,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": []
+    },
+    {
+      "owner": "dotnet",
+      "repo": "aspnetcore",
+      "run_id": 41894498710,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": [
+        {
+          "tool": "view",
+          "call_id": "call_UroAWIlmcKu287lED0RSFc0Z",
+          "line": 102,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/InternalTesting/TaskExtens",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_5vLsj7NdPuiuozHy2IhPN8Bc",
+          "line": 103,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55/src/Testing/src/InternalTesting/TaskExtens",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_gIP5mo5PIR4dASXmD4E309IQ",
+          "line": 104,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_6W6LzK0eZTrp1TPfZQdMJ5vg",
+          "line": 105,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/AGENTS.md.source does ",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_trIsnrfSP1DmO5ypPiCjANAr",
+          "line": 106,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/AGENTS.md.source does not ",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_dJ9IXmVS8ELkgdHx5kRsmLjb",
+          "line": 112,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskExtensions.cs.source d",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_ZDPsbpmTiEhx8qGT2PJYOMFi",
+          "line": 113,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskTimeoutExtensions.cs.s",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_UFnNjWd6M5t6xKhu39GZi7j6",
+          "line": 114,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/",
+          "flagged": true
+        },
+        {
+          "tool": "view",
+          "call_id": "call_DsSHzNtBClb86VB2Oq1qesiI",
+          "line": 115,
+          "reason": "flagged as an error: Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/",
+          "flagged": true
+        }
+      ]
+    },
+    {
+      "owner": "dotnet",
+      "repo": "msbuild",
+      "run_id": 34971709509,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": [
+        {
+          "tool": "bash",
+          "call_id": "call_iK6Qa5UHljxEZtFy22S00EqN",
+          "line": 785,
+          "reason": "exit code 1",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "owner": "aztfmod",
+      "repo": "terraform-provider-azurecaf",
+      "run_id": 38065693750,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": []
+    },
+    {
+      "owner": "z3prover",
+      "repo": "z3",
+      "run_id": 42718453732,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": []
+    },
+    {
+      "owner": "dotnet",
+      "repo": "fsharp",
+      "run_id": 40149621867,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "warn",
+      "failed_calls": []
+    },
+    {
+      "owner": "dotnet",
+      "repo": "aspnetcore",
+      "run_id": 41467828303,
+      "run_attempt": 1,
+      "engine": "copilot",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": []
+    },
+    {
+      "owner": "elastic",
+      "repo": "kibana",
+      "run_id": 41038531497,
+      "run_attempt": 1,
+      "engine": "claude",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": [
+        {
+          "tool": "mcp__github__issue_read",
+          "call_id": "toolu_01SfRBGKrz2nzgDzkn22QmAe",
+          "line": 3999,
+          "reason": "flagged as an error: WARNING: A GitHub MCP server is active, which adds ~50k tokens of overhead per session. The Kibana repo already provides",
+          "flagged": true
+        },
+        {
+          "tool": "Bash",
+          "call_id": "toolu_0169gXmvgFhYFbGxRZvESDLG",
+          "line": 4402,
+          "reason": "flagged as an error: Exit code 1",
+          "flagged": true
+        },
+        {
+          "tool": "Bash",
+          "call_id": "toolu_01SUMfdybxypTkCGkYkRkWET",
+          "line": 4417,
+          "reason": "flagged as an error: Exit code 1",
+          "flagged": true
+        }
+      ]
+    },
+    {
+      "owner": "opsmill",
+      "repo": "infrahub",
+      "run_id": 36757226923,
+      "run_attempt": 1,
+      "engine": "claude",
+      "has_trajectory": true,
+      "status": "pass",
+      "failed_calls": []
+    }
+  ]
+}

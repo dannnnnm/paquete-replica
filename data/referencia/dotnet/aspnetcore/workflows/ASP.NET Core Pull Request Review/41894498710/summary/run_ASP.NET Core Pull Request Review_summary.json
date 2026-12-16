@@ -1,0 +1,46 @@
+{
+    "run_id": 41894498710,
+    "run_name": "ASP.NET Core Pull Request Review",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-11-04T19:11:16Z",
+    "artifacts": "https://api.github.com/repos/dotnet/aspnetcore/actions/runs/41894498710/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 341056,
+            "aic": 60.00815,
+            "ambient_context": {
+                "input_tokens": 18822,
+                "cached_tokens": 0
+            },
+            "action_minutes": 7,
+            "turns": 3,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 341k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 3 turns with no errors",
+                "impact": "No action needed"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            }
+        ]
+    }
+}

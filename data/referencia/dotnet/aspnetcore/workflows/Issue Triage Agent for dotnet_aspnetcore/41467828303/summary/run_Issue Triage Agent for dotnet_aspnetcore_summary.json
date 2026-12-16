@@ -1,0 +1,58 @@
+{
+    "run_id": 41467828303,
+    "run_name": "Issue Triage Agent for dotnet/aspnetcore",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-11-02T15:03:27Z",
+    "artifacts": "https://api.github.com/repos/dotnet/aspnetcore/actions/runs/41467828303/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 213692,
+            "aic": 21.37019,
+            "ambient_context": {
+                "input_tokens": 462,
+                "cached_tokens": 0
+            },
+            "action_minutes": 7,
+            "turns": 1,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 214k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 1 turns with no errors",
+                "impact": "No action needed"
+            },
+            {
+                "category": "optimization",
+                "severity": "low",
+                "title": "Cheaper Model Available",
+                "description": "This Triage run may not need a frontier model. A smaller model (e.g. gpt-4.1-mini, claude-haiku-4-5) could handle the task at lower cost.",
+                "impact": "A smaller model could reduce per-run cost significantly for this task domain"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            },
+            {
+                "priority": "medium",
+                "action": "Try engine.model: gpt-4.1-mini or claude-haiku-4-5 in the workflow frontmatter.",
+                "reason": "This Triage run may not need a frontier model. A smaller model (e.g. gpt-4.1-mini, claude-haiku-4-5) could handle the task at lower cost."
+            }
+        ]
+    }
+}

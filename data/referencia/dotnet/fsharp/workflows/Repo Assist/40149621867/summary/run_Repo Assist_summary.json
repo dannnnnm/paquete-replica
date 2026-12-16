@@ -1,0 +1,45 @@
+{
+    "run_id": 40149621867,
+    "run_name": "Repo Assist",
+    "conclusion": "success",
+    "attempt": 1,
+    "started_at": "2026-10-25T01:11:01Z",
+    "artifacts": "https://api.github.com/repos/dotnet/fsharp/actions/runs/40149621867/artifacts",
+    "audit": {
+        "metrics": {
+            "token_usage": 386741,
+            "aic": 199.908,
+            "ambient_context": {
+                "input_tokens": 37982,
+                "cached_tokens": 0
+            },
+            "action_minutes": 5,
+            "error_count": 0,
+            "warning_count": 0
+        },
+        "key_findings": [
+            {
+                "category": "performance",
+                "severity": "medium",
+                "title": "High Token Usage",
+                "description": "Used 387k tokens",
+                "impact": "High token usage may indicate verbose outputs or inefficient prompts"
+            },
+            {
+                "category": "success",
+                "severity": "info",
+                "title": "Workflow Completed Successfully",
+                "description": "Completed in 0 turns with no errors",
+                "impact": "No action needed"
+            }
+        ],
+        "recommendations": [
+            {
+                "priority": "low",
+                "action": "Monitor workflow performance over time",
+                "reason": "Tracking metrics helps identify trends and optimization opportunities",
+                "example": "Run 'gh aw logs' periodically to review cost and performance trends"
+            }
+        ]
+    }
+}
