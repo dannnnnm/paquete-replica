@@ -2,7 +2,7 @@
   "root": "data/referencia",
   "seed": 1821733448,
   "sample": 10,
-  "created": "20261216-032158",
+  "created": "20261216-143217",
   "population": 15623,
   "runs": [
     {
@@ -215,7 +215,7 @@
       "run_attempt": 1,
       "engine": "copilot",
       "has_trajectory": true,
-      "status": "warn",
+      "status": "pass",
       "failed_calls": []
     },
     {

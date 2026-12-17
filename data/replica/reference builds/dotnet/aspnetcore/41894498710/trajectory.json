@@ -1,0 +1,579 @@
+{
+  "repo_owner": "dotnet",
+  "repo_name": "aspnetcore",
+  "workflow_name": "ASP.NET Core Pull Request Review",
+  "run_id": 41894498710,
+  "engine": "copilot",
+  "sources": [
+    "artifacts/artifact_41894498710_agent_13355800225/agent-session.jsonl",
+    "artifacts/artifact_41894498710_agent_13355800225/sandbox/agent/logs/process-1793819622201-391.log"
+  ],
+  "trajectory": [
+    {
+      "thought": "",
+      "action": {
+        "tool": "skill",
+        "content": {
+          "skill": "review-pull-request"
+        }
+      },
+      "result": {
+        "tool": "skill",
+        "content": "Skill \"review-pull-request\" loaded successfully. Follow the instructions in the skill context.",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I’m validating the frozen bundle and trusted routing metadata before dispatching the required guide workers.",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/manifest.json",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/home/runner/work/aspnetcore/aspnetcore/.github/skills/review-pull-request/routing.md",
+            "forceReadLargeFiles": true
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "1. # Review routing\n2. \n3. Add an area with one table row and one guide file. `*` applies to every PR; every other\n4. prefix ends in `/` and matches at a directory boundary. A path can route more than one guide.\n5. \n6. | Changed path prefix | Guide |\n7. | --- | --- |\n8. | * | docs/CrossCuttingGuidance.md |\n9. | src/Components/ | docs/BlazorComponentsGuidance.md |\n10. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. {\n2.   \"version\": 2,\n3.   \"ready\": true,\n4.   \"producer\": \"3f7fdf6ebcb060e72c68266d9aeb51878753d85ad4868904015bb54308390edf\",\n5.   \"target\": {\n6.     \"hostname\": \"github.com\",\n7.     \"repository\": \"dotnet/aspnetcore\",\n8.     \"repositoryId\": 17620347,\n9.     \"pr\": 70294,\n10.     \"headRepository\": \"dotnet/aspnetcore\",\n11.     \"head\": \"d6074d1f885cc082f6b8cc5f06653111889b5029\",\n12.     \"baseRepository\": \"dotnet/aspnetcore\",\n13.     \"baseRef\": \"main\",\n14.     \"baseTip\": \"227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\",\n15.     \"mergeBase\": \"e644b0c25f8862a067c2fb132182aacf8d671837\"\n16.   },\n17.   \"suffix\": \".source\",\n18.   \"sources\": {\n19.     \"head\": {\n20.       \"root\": \"source/d6074d1f885cc082f6b8cc5f06653111889b5029\",\n21.       \"commit\": \"d6074d1f885cc082f6b8cc5f06653111889b5029\",\n22.       \"tree\": \"a36636f93ed3207302bacc9ead0e2956814e6d1b\",\n23.       \"files\": 17769,\n24.       \"sha256\": \"65d90537afee3eb74ac7d424df7932484ea369cd708ccdfd0edefcdbbbcf0ea4\",\n25.       \"pointers\": [\n26.         {\n27.           \"path\": \"src/submodules/MessagePack-CSharp\",\n28.           \"kind\": \"submodule\",\n29.           \"commit\": \"be938cda59c823ee4a672d45d1d7d642a3f34396\"\n30.         },\n31.         {\n32.           \"path\": \"src/submodules/googletest\",\n33.           \"kind\": \"submodule\",\n34.           \"commit\": \"a8380b01a25ebdb130097b607b3afed2a58d04ba\"\n35.         }\n36.       ]\n37.     },\n38.     \"mergeBase\": {\n39.       \"root\": \"source/e644b0c25f8862a067c2fb132182aacf8d671837\",\n40.       \"commit\": \"e644b0c25f8862a067c2fb132182aacf8d671837\",\n41.       \"tree\": \"08067518ceea17903a455daf16d0ce3071dff0da\",\n42.       \"files\": 17769,\n43.       \"sha256\": \"4a7e43da9326780717a4165c7fd24ce6b042224c60e90c39b8e10bde21165af9\",\n44.       \"pointers\": [\n45.         {\n46.           \"path\": \"src/submodules/MessagePack-CSharp\",\n47.           \"kind\": \"submodule\",\n48.           \"commit\": \"be938cda59c823ee4a672d45d1d7d642a3f34396\"\n49.         },\n50.         {\n51.           \"path\": \"src/submodules/googletest\",\n52.           \"kind\": \"submodule\",\n53.           \"commit\": \"a8380b01a25ebdb130097b607b3afed2a58d04ba\"\n54.         }\n55.       ]\n56.     },\n57.     \"baseTip\": {\n58.       \"root\": \"source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\",\n59.       \"commit\": \"227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\",\n60.       \"tree\": \"49108f7b8da6755d421e058b288eb0652040b565\",\n61.       \"files\": 17778,\n62.       \"sha256\": \"70cc26199c8b178334e35e03d8bd0c7f014ea882b30f34bad6fa5bf48116029f\",\n63.       \"pointers\": [\n64.         {\n65.           \"path\": \"src/submodules/MessagePack-CSharp\",\n66.           \"kind\": \"submodule\",\n67.           \"commit\": \"be938cda59c823ee4a672d45d1d7d642a3f34396\"\n68.         },\n69.         {\n70.           \"path\": \"src/submodules/googletest\",\n71.           \"kind\": \"submodule\",\n72.           \"commit\": \"a8380b01a25ebdb130097b607b3afed2a58d04ba\"\n73.         }\n74.       ]\n75.     }\n76.   },\n77.   \"guidance\": {\n78.     \"mode\": \"remote\",\n79.     \"repository\": \"dotnet/aspnetcore\",\n80.     \"commit\": \"227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\",\n81.     \"root\": \"guidance\",\n82.     \"files\": 301,\n83.     \"sha256\": \"932445499e14c4532e94d90cae8a85d16d7cfe0e9e8233e4db618f08e37ec383\",\n84.     \"pointers\": []\n85.   },\n86.   \"routing\": {\n87.     \"path\": \".github/skills/review-pull-request/routing.md\",\n88.     \"sha256\": \"7234a8ea8f4e5f73a2ce1b7601ecc4c3c71ae3611d65122ead6a53d4e730afb5\"\n89.   },\n90.   \"guides\": [\n91.     {\n92.       \"path\": \"docs/CrossCuttingGuidance.md\",\n93.       \"topics\": [\n94.         \"Cross-cutting scope and change shape\",\n95.         \"Public API surface, compatibility, and lifecycle\",\n96.         \"Nullability, validation, and correctness invariants\",\n97.         \"Async, cancellation, and background work\",\n98.         \"Performance, allocations, caching, and pooling\",\n99.         \"Resource lifetime, disposal, and I/O\",\n100.         \"Thread-safety, shared state, and lazy initialization\",\n101.         \"Options, configuration, and dependency injection\",\n102.         \"Diagnostics, logging, exceptions, and tool output\",\n103.         \"Trust boundaries, security, and sensitive data\",\n104.         \"Localization, text, paths, and cross-platform behavior\",\n105.         \"Analyzers, reflection, source generation, trimming, and AOT\",\n106.         \"Build, packaging, shared framework, and templates\",\n107.         \"Tests, determinism, and test utilities\"\n108.       ],\n109.       \"assignment\": {\n110.         \"files\": [\n111.           {\n112.             \"kind\": \"guide\",\n113.             \"path\": \"guidance/docs/CrossCuttingGuidance.md.source\",\n114.             \"utf8Bytes\": 16147,\n115.             \"sha256\": \"4aac99289d9812ac59c50e5eb702c0226c0afee26ba14d68366a82a55ab0feef\"\n116.           },\n117.           {\n118.             \"kind\": \"diff\",\n119.             \"path\": \"diff.patch\",\n120.             \"utf8Bytes\": 1423,\n121.             \"sha256\": \"b11a9c8fa1f514ec161778571d600696ff9d5a533ad473d159e36dc03a9360d8\"\n122.           },\n123.           {\n124.             \"kind\": \"changedFiles\",\n125.             \"path\": \"files.json\",\n126.             \"utf8Bytes\": 228,\n127.             \"sha256\": \"193c6f0d3b57b3ac9a56f657b5dc2e9a5b938eda2ada090132ab07867d5f3420\"\n128.           },\n129.           {\n130.             \"kind\": \"policy\",\n131.             \"path\": \"required/guides/0000/policies/0000.source\",\n132.             \"utf8Bytes\": 1322,\n133.             \"sha256\": \"3eada7db923125824e4c0019e9f0fd64b242a5cc50e5c45d0cee64a5f0430dbf\"\n134.           },\n135.           {\n136.             \"kind\": \"policy\",\n137.             \"path\": \"required/guides/0000/policies/0001.source\",\n138.             \"utf8Bytes\": 3515,\n139.             \"sha256\": \"6e54f928ed272fa22e055640e56610d031cffb6d0890fa0a9299306e903de22d\"\n140.           },\n141.           {\n142.             \"kind\": \"policy\",\n143.             \"path\": \"required/guides/0000/policies/0002.source\",\n144.             \"utf8Bytes\": 2732,\n145.             \"sha256\": \"549ae530e0f1788989587467c27deb9a78bf4bb863688cb84a600ef0f9b8dbfd\"\n146.           },\n147.           {\n148.             \"kind\": \"policy\",\n149.             \"path\": \"required/guides/0000/policies/0003.source\",\n150.             \"utf8Bytes\": 4252,\n151.             \"sha256\": \"ea9c4adb3390025d3bd342ae84718baae94ddeb6442ed9a6651a5f31a7cccf5e\"\n152.           },\n153.           {\n154.             \"kind\": \"policy\",\n155.             \"path\": \"required/guides/0000/policies/0004.source\",\n156.             \"utf8Bytes\": 326,\n157.             \"sha256\": \"2eddc345b288b1184605a235dc126a20742d4411f4793886adc8bf01633fc187\"\n158.           },\n159.           {\n160.             \"kind\": \"policy\",\n161.             \"path\": \"required/guides/0000/policies/0005.source\",\n162.             \"utf8Bytes\": 2453,\n163.             \"sha256\": \"4b27c572c74685289016bd78ff82b15945c7661aac0651a495180623c3d4bf43\"\n164.           },\n165.           {\n166.             \"kind\": \"exclusion\",\n167.             \"path\": \"required/guides/0000/exclusions/0000-scope.source\",\n168.             \"utf8Bytes\": 203,\n169.             \"sha256\": \"5ba3ced1764c4f5d48a873871e5b3178fcd39f0057a7011c6d9d8883f56d2d88\"\n170.           },\n171.           {\n172.             \"kind\": \"exclusion\",\n173.             \"path\": \"required/guides/0000/exclusions/0000-reason.source\",\n174.             \"utf8Bytes\": 601,\n175.             \"sha256\": \"e432df846708aebcd581eadc6aa5b8325e6faf16a2f699be8a43ff393d92d0c6\"\n176.           },\n177.           {\n178.             \"kind\": \"exclusion\",\n179.             \"path\": \"required/guides/0000/exclusions/0001-body.source\",\n180.             \"utf8Bytes\": 220,\n181.             \"sha256\": \"5387848d792326f75fe2b3b6f9ad3f3bbaa7e199181b315e752b8711320fd3fb\"\n182.           }\n183.         ],\n184.         \"sourceRoles\": [\n185.           \"head\",\n186.           \"mergeBase\",\n187.           \"baseTip\"\n188.         ]\n189.       }\n190.     }\n191.   ],\n192.   \"policies\": [\n193.     {\n194.       \"path\": \"CONTRIBUTING.md\",\n195.       \"anchor\": \"before-submitting-the-pull-request\",\n196.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n197.       \"body\": {\n198.         \"path\": \"required/guides/0000/policies/0000.source\",\n199.         \"utf8Bytes\": 1322,\n200.         \"sha256\": \"3eada7db923125824e4c0019e9f0fd64b242a5cc50e5c45d0cee64a5f0430dbf\"\n201.       }\n202.     },\n203.     {\n204.       \"path\": \"docs/APIReviewProcess.md\",\n205.       \"anchor\": \"process\",\n206.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n207.       \"body\": {\n208.         \"path\": \"required/guides/0000/policies/0001.source\",\n209.         \"utf8Bytes\": 3515,\n210.         \"sha256\": \"6e54f928ed272fa22e055640e56610d031cffb6d0890fa0a9299306e903de22d\"\n211.       }\n212.     },\n213.     {\n214.       \"path\": \".github/copilot-instructions.md\",\n215.       \"anchor\": \"formatting\",\n216.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n217.       \"body\": {\n218.         \"path\": \"required/guides/0000/policies/0002.source\",\n219.         \"utf8Bytes\": 2732,\n220.         \"sha256\": \"549ae530e0f1788989587467c27deb9a78bf4bb863688cb84a600ef0f9b8dbfd\"\n221.       }\n222.     },\n223.     {\n224.       \"path\": \"docs/Trimming.md\",\n225.       \"anchor\": \"validate-trimming-behavior\",\n226.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n227.       \"body\": {\n228.         \"path\": \"required/guides/0000/policies/0003.source\",\n229.         \"utf8Bytes\": 4252,\n230.         \"sha256\": \"ea9c4adb3390025d3bd342ae84718baae94ddeb6442ed9a6651a5f31a7cccf5e\"\n231.       }\n232.     },\n233.     {\n234.       \"path\": \"CONTRIBUTING.md\",\n235.       \"anchor\": \"tests\",\n236.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n237.       \"body\": {\n238.         \"path\": \"required/guides/0000/policies/0004.source\",\n239.         \"utf8Bytes\": 326,\n240.         \"sha256\": \"2eddc345b288b1184605a235dc126a20742d4411f4793886adc8bf01633fc187\"\n241.       }\n242.     },\n243.     {\n244.       \"path\": \".github/copilot-instructions.md\",\n245.       \"anchor\": \"running-tests\",\n246.       \"guide\": \"docs/CrossCuttingGuidance.md\",\n247.       \"body\": {\n248.         \"path\": \"required/guides/0000/policies/0005.source\",\n249.         \"utf8Bytes\": 2453,\n250.         \"sha256\": \"4b27c572c74685289016bd78ff82b15945c7661aac0651a495180623c3d4bf43\"\n251.       }\n252.     }\n253.   ],\n254.   \"context\": [],\n255.   \"skippedLinks\": [],\n256.   \"exclusions\": [\n257.     {\n258.       \"scope\": {\n259.         \"path\": \"required/coordinator/exclusions/0000-scope.source\",\n260.         \"utf8Bytes\": 203,\n261.         \"sha256\": \"5ba3ced1764c4f5d48a873871e5b3178fcd39f0057a7011c6d9d8883f56d2d88\"\n262.       },\n263.       \"reason\": {\n264.         \"path\": \"required/coordinator/exclusions/0000-reason.source\",\n265.         \"utf8Bytes\": 601,\n266.         \"sha256\": \"e432df846708aebcd581eadc6aa5b8325e6faf16a2f699be8a43ff393d92d0c6\"\n267.       }\n268.     },\n269.     {\n270.       \"source\": \".github/copilot-instructions.md#security-concerns-are-out-of-scope\",\n271.       \"body\": {\n272.         \"path\": \"required/coordinator/exclusions/0001-body.source\",\n273.         \"utf8Bytes\": 220,\n274.         \"sha256\": \"5387848d792326f75fe2b3b6f9ad3f3bbaa7e199181b315e752b8711320fd3fb\"\n275.       }\n276.     }\n277.   ],\n278.   \"artifacts\": {\n279.     \"diff.patch\": \"b11a9c8fa1f514ec161778571d600696ff9d5a533ad473d159e36dc03a9360d8\",\n280.     \"files.json\": \"193c6f0d3b57b3ac9a56f657b5dc2e9a5b938eda2ada090132ab07867d5f3420\",\n281.     \"pull.json\": \"6e14b16cd96e226837f6c4d82ffd502641c8b7e19939f908dd8237c3235c16f0\",\n282.     \"feedback.json\": \"a6f6bac674f9e30c6e8a160591ff130b4d421c70078e84ef9045e821bca8d0d7\"\n283.   },\n284.   \"requiredText\": {\n285.     \"root\": \"required\",\n286.     \"files\": 15,\n287.     \"sha256\": \"f5183ec2bed9840e9fa30372f8243f17f5a34477bae44d9511a0295664b43082\"\n288.   },\n289.   \"timingsMs\": {\n290.     \"apiFreeze\": 1584.447,\n291.     \"fetch\": 5144.88,\n292.     \"changedFiles\": 415.158,\n293.     \"diff\": 521.856,\n294.     \"feedback\": 1115.8,\n295.     \"exportTree:d6074d1f885cc082f6b8cc5f06653111889b5029\": 1873.315,\n296.     \"exportTree:e644b0c25f8862a067c2fb132182aacf8d671837\": 1836.806,\n297.     \"exportTree:227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\": 1660.314,\n298.     \"exportGuidance\": 74.656,\n299.     \"manifest\": 9.678\n300.   },\n301.   \"limitations\": \"Tracked Git bytes only. Symlinks, submodules and LFS pointers are inert data and cannot establish their target behavior.\"\n302. }\n303. ",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/diff.patch",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/files.json",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/pull.json",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/feedback.json",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/coordinator/exclusions/0000-scope.source",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/coordinator/exclusions/0000-reason.source",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/coordinator/exclusions/0001-body.source",
+            "forceReadLargeFiles": true
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "1. diff --git a/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs b/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n2. index 4bfc8fb5f242..fb6441be5a84 100644\n3. --- a/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n4. +++ b/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n5. @@ -1,6 +1,7 @@\n6.  // Licensed to the .NET Foundation under one or more agreements.\n7.  // The .NET Foundation licenses this file to you under the MIT license.\n8.  \n9. +using System.Globalization;\n10.  using System.Net;\n11.  using System.Net.Http;\n12.  using System.Net.Sockets;\n13. @@ -467,10 +468,13 @@ public async Task ConfigurationChangeForcesChildProcessRestart()\n14.          var deploymentResult = await DeployAsync(deploymentParameters);\n15.  \n16.          var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n17. +        using var process = System.Diagnostics.Process.GetProcessById(int.Parse(processBefore, CultureInfo.InvariantCulture));\n18.  \n19.          // Just \"touching\" web.config should be enough\n20.          deploymentResult.ModifyWebConfig(element => { });\n21.  \n22. +        await process.WaitForExitAsync().DefaultTimeout();\n23. +\n24.          // Have to retry here to allow ANCM to receive notification and react to it\n25.          // Verify that worker process gets restarted with new process id\n26.          await deploymentResult.HttpClient.RetryRequestAsync(\"/ProcessId\", async r => await r.Content.ReadAsStringAsync() != processBefore);\n27. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. [\n2.   {\n3.     \"filename\": \"src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\",\n4.     \"status\": \"modified\",\n5.     \"sha\": \"fb6441be5a842c88c4b0bced30fc678e99534d2e\",\n6.     \"additions\": 4,\n7.     \"deletions\": 0,\n8.     \"changes\": 4\n9.   }\n10. ]\n11. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. {\n2.   \"number\": 70294,\n3.   \"state\": \"open\",\n4.   \"title\": \"Stabilize IIS child process restart test\",\n5.   \"body\": {\n6.     \"path\": \"required/pull/body.source\",\n7.     \"utf8Bytes\": 1874,\n8.     \"sha256\": \"86eb841a9dc0e3dd730187092a7b66afe4784812a67fef9e10038ba9e1a06681\"\n9.   },\n10.   \"draft\": false,\n11.   \"author\": {\n12.     \"login\": \"BrennanConroy\",\n13.     \"id\": 7574801,\n14.     \"type\": \"User\"\n15.   },\n16.   \"labels\": [\n17.     {\n18.       \"name\": \"area-networking\"\n19.     }\n20.   ],\n21.   \"milestone\": null,\n22.   \"createdAt\": \"2026-11-04T07:33:43Z\",\n23.   \"updatedAt\": \"2026-11-04T19:11:13Z\"\n24. }\n25. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. {\n2.   \"comments\": [\n3.     {\n4.       \"id\": 6639651544,\n5.       \"author\": {\n6.         \"login\": \"PureWeen\",\n7.         \"id\": 5375137,\n8.         \"type\": \"User\"\n9.       },\n10.       \"body\": {\n11.         \"path\": \"required/feedback/comments/6639651544.source\",\n12.         \"utf8Bytes\": 7,\n13.         \"sha256\": \"0d38c8cdf5fee3444d9db3ef6b57fcd16eb80cc74963adf9bc998605169ecb0d\"\n14.       },\n15.       \"createdAt\": \"2026-11-04T19:11:13Z\",\n16.       \"updatedAt\": \"2026-11-04T19:11:13Z\"\n17.     }\n18.   ],\n19.   \"reviews\": [\n20.     {\n21.       \"id\": 5774083845,\n22.       \"author\": {\n23.         \"login\": \"copilot-pull-request-reviewer[bot]\",\n24.         \"id\": 175728472,\n25.         \"type\": \"Bot\"\n26.       },\n27.       \"body\": {\n28.         \"path\": \"required/feedback/reviews/5774083845.source\",\n29.         \"utf8Bytes\": 1060,\n30.         \"sha256\": \"fcc6e60bf4622d57950846a62d1101037d517a61cc82c2bb47cc3459935283ce\"\n31.       },\n32.       \"state\": \"COMMENTED\",\n33.       \"submittedAt\": \"2026-11-04T19:02:14Z\",\n34.       \"commitId\": \"d6074d1f885cc082f6b8cc5f06653111889b5029\"\n35.     }\n36.   ],\n37.   \"inline\": []\n38. }\n39. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. Running PR code, tests, CI, browser workflows, or implementation samples, except an optional minimal test or repro by a native local coordinator without a supplied bundle in a temporary detached worktree",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. Workers, hosted runs, and supplied-bundle runs remain source-only; assess changed tests and contracts from source. Only a native local coordinator without a supplied bundle may optionally run a minimal test or repro under SKILL.md's detached-worktree validation rules: use a temporary detached worktree at manifest.target.head, never execute target code in the developer checkout or bundle, record the exact command and result, and remove the temporary worktree and scratch files afterwards. If optional validation is unavailable, record the reason and remain source-only without reporting INCOMPLETE.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Security Concerns Are Out of Scope\n2. \n3. Do NOT assess, discuss, or make recommendations about potential security implications of an issue or a PR. When reviewing a PR, never make any claims about a security vulnerability.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/pull/body.source",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/feedback/comments/6639651544.source",
+            "forceReadLargeFiles": true
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/feedback/reviews/5774083845.source",
+            "forceReadLargeFiles": true
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "1. # Stabilize IIS child process restart test\n2. \n3. - [x] You've read the [Contributor Guide](https://github.com/dotnet/aspnetcore/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/dotnet/aspnetcore/blob/main/CODE-OF-CONDUCT.md).\n4. - [x] You've included unit or integration tests for your change, where applicable.\n5. - [x] You've included inline docs for your change, where applicable.\n6. - [x] There's an open issue for the PR that you are making.\n7. \n8. Synchronize the restart test with the original child process exit.\n9. \n10. ## Description\n11. \n12. `ConfigurationChangeForcesChildProcessRestart` reads the original out-of-process worker PID, touches `web.config`, and immediately starts polling `/ProcessId`. A poll can reach the old worker while ANCM is terminating it. The IIS integration logging handler then buffers that response body while the connection is forcibly closed, producing the `HttpRequestException` recorded in #68150 before the PID assertion can run.\n13. \n14. Capture the original worker `Process` from the PID already returned by the test and wait for that exact process to exit before polling for its replacement. This synchronizes on the transition the test is verifying without adding sleeps, retries, or timeout increases. The quarantine and the existing assertion that the replacement PID differs remain unchanged.\n15. \n16. ## Validation\n17. \n18. - `git diff --check` passes.\n19. - The repository bootstrap completed after disabling NuGet audit because the audit endpoint was unavailable.\n20. - Two targeted builds of `IIS.NewShim.FunctionalTests.csproj` were attempted. Both were blocked during restore by repeated truncated responses from the configured `dotnet-public` and `dotnet12` feeds; compilation and local execution did not start.\n21. - The affected test is Windows-only, so runtime validation is deferred to the draft PR's Windows CI.\n22. \n23. Fixes #68150\n24. \n25. **🤖 Posted by Flaky (AI Agent)**\n26. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. /review",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. <!-- ccr-overview-v2 -->\n2. \n3. ### 🔵 Needs a closer look\n4. \n5. The Windows IIS/ANCM shutdown-race fix needs targeted Windows CI validation because restore blocked compilation and execution, and the affected test remains quarantined.\n6. \n7. **No open issues** 🎉\n8. \n9. <details>\n10. <summary><strong>What changed in this PR</strong></summary>\n11. \n12. This PR addresses the intermittent IIS restart-test failure in #68150 by waiting for the original child process to exit before polling for its replacement.\n13. \n14. **Changes:**\n15. - Captures the original worker process using its returned PID, parsed with invariant culture.\n16. - Waits for that process to exit using the existing default timeout, preserving the quarantine and replacement-PID assertion.\n17. \n18. Runtime validation remains deferred to Windows CI; local builds were blocked during dependency restore.\n19. \n20. | File | Description |\r\n21. | ---- | ----------- |\r\n22. | src/​Servers/​IIS/​IIS/​test/​Common.LongTests/​ShutdownTests.cs | Synchronizes restart polling with the original worker’s exit. |\n23. </details>\n24. \n25. <sub>Review effort: Balanced</sub>",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "thought": "The bundle is complete and routes this test-only change to one cross-cutting guide. I’m dispatching its required independent source-only review now.",
+      "action": {
+        "tool": "task",
+        "content": {
+          "agent_type": "review-guide-worker",
+          "name": "cross-cutting-review",
+          "description": "Review cross-cutting guide",
+          "model": "gpt-5.6-sol",
+          "mode": "background",
+          "prompt": "Perform the assigned frozen-bundle per-guide source-only review. Your first native tool call MUST be exactly skill(skill=\"review-pull-request\"); after loading it, remain in PATH: per-guide-worker and follow that contract. Do not execute coordinator behavior. Use only native reading/searching/skill tools exposed by your profile. Do not use shell, bash, PowerShell, edit/write tools, live GitHub, delegation, or execution. Read every assigned non-source file directly to EOF. Search/read product source only beneath the assigned frozen source roots and only as relevant to the guide and candidates. Return the complete per-guide worker report and candidates; do not publish.\n\nTrusted bundle root: /tmp/gh-aw/review-bundle\n\nFrozen target identities:\n{\"repository\":\"dotnet/aspnetcore\",\"pr\":70294,\"head\":\"d6074d1f885cc082f6b8cc5f06653111889b5029\",\"mergeBase\":\"e644b0c25f8862a067c2fb132182aacf8d671837\",\"baseTip\":\"227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\"}\n\nAssigned guide: docs/CrossCuttingGuidance.md\n\nVerbatim guides[].assignment object:\n{\"files\":[{\"kind\":\"guide\",\"path\":\"guidance/docs/CrossCuttingGuidance.md.source\",\"utf8Bytes\":16147,\"sha256\":\"4aac99289d9812ac59c50e5eb702c0226c0afee26ba14d68366a82a55ab0feef\"},{\"kind\":\"diff\",\"path\":\"diff.patch\",\"utf8Bytes\":1423,\"sha256\":\"b11a9c8fa1f514ec161778571d600696ff9d5a533ad473d159e36dc03a9360d8\"},{\"kind\":\"changedFiles\",\"path\":\"files.json\",\"utf8Bytes\":228,\"sha256\":\"193c6f0d3b57b3ac9a56f657b5dc2e9a5b938eda2ada090132ab07867d5f3420\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0000.source\",\"utf8Bytes\":1322,\"sha256\":\"3eada7db923125824e4c0019e9f0fd64b242a5cc50e5c45d0cee64a5f0430dbf\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0001.source\",\"utf8Bytes\":3515,\"sha256\":\"6e54f928ed272fa22e055640e56610d031cffb6d0890fa0a9299306e903de22d\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0002.source\",\"utf8Bytes\":2732,\"sha256\":\"549ae530e0f1788989587467c27deb9a78bf4bb863688cb84a600ef0f9b8dbfd\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0003.source\",\"utf8Bytes\":4252,\"sha256\":\"ea9c4adb3390025d3bd342ae84718baae94ddeb6442ed9a6651a5f31a7cccf5e\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0004.source\",\"utf8Bytes\":326,\"sha256\":\"2eddc345b288b1184605a235dc126a20742d4411f4793886adc8bf01633fc187\"},{\"kind\":\"policy\",\"path\":\"required/guides/0000/policies/0005.source\",\"utf8Bytes\":2453,\"sha256\":\"4b27c572c74685289016bd78ff82b15945c7661aac0651a495180623c3d4bf43\"},{\"kind\":\"exclusion\",\"path\":\"required/guides/0000/exclusions/0000-scope.source\",\"utf8Bytes\":203,\"sha256\":\"5ba3ced1764c4f5d48a873871e5b3178fcd39f0057a7011c6d9d8883f56d2d88\"},{\"kind\":\"exclusion\",\"path\":\"required/guides/0000/exclusions/0000-reason.source\",\"utf8Bytes\":601,\"sha256\":\"e432df846708aebcd581eadc6aa5b8325e6faf16a2f699be8a43ff393d92d0c6\"},{\"kind\":\"exclusion\",\"path\":\"required/guides/0000/exclusions/0001-body.source\",\"utf8Bytes\":220,\"sha256\":\"5387848d792326f75fe2b3b6f9ad3f3bbaa7e199181b315e752b8711320fd3fb\"}],\"sourceRoles\":[\"head\",\"mergeBase\",\"baseTip\"]}\n\nRole-to-root mapping (only assigned roles):\n{\"head\":\"/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029\",\"mergeBase\":\"/tmp/gh-aw/review-bundle/source/e644b0c25f8862a067c2fb132182aacf8d671837\",\"baseTip\":\"/tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\"}\n\nCaller-selected worker model: gpt-5.6-sol. Caller reasoning effort: not supplied (runtime default)."
+        }
+      },
+      "result": {
+        "tool": "task",
+        "content": "Agent started in background with agent_id: cross-cutting-review. You'll be notified when it completes. Tell the user you're waiting and end your response, or continue unrelated work until notified. The agent supports multi-turn conversations — use write_agent to send follow-up messages.",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "skill",
+        "content": {
+          "skill": "review-pull-request"
+        }
+      },
+      "result": {
+        "tool": "skill",
+        "content": "Skill \"review-pull-request\" loaded successfully. Follow the instructions in the skill context.",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "read_agent",
+          "content": {
+            "agent_id": "cross-cutting-review",
+            "wait": true,
+            "timeout": 180,
+            "since_turn": 0
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/guidance/docs/CrossCuttingGuidance.md.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/diff.patch"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/files.json"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0000.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0001.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0002.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0003.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0004.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/policies/0005.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/exclusions/0000-scope.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/exclusions/0000-reason.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/required/guides/0000/exclusions/0001-body.source"
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "1. [\n2.   {\n3.     \"filename\": \"src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\",\n4.     \"status\": \"modified\",\n5.     \"sha\": \"fb6441be5a842c88c4b0bced30fc678e99534d2e\",\n6.     \"additions\": 4,\n7.     \"deletions\": 0,\n8.     \"changes\": 4\n9.   }\n10. ]\n11. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ### Tests\n2. \n3. * Tests need to be provided for every bug/feature that is completed.\n4. * Tests only need to be present for issues that need to be verified by QA (for example, not tasks)\n5. * If there is a scenario that is far too hard to test there does not need to be a test for it.\n6.   * \"Too hard\" is determined by the team as a whole.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. Workers, hosted runs, and supplied-bundle runs remain source-only; assess changed tests and contracts from source. Only a native local coordinator without a supplied bundle may optionally run a minimal test or repro under SKILL.md's detached-worktree validation rules: use a temporary detached worktree at manifest.target.head, never execute target code in the developer checkout or bundle, record the exact command and result, and remove the temporary worktree and scratch files afterwards. If optional validation is unavailable, record the reason and remain source-only without reporting INCOMPLETE.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. # Cross-cutting guidance\n2. \n3. This guidance covers ASP.NET Core source work. Consult the relevant sections alongside the\n4. requested task and applicable repository and area instructions.\n5. \n6. ## Overarching principles\n7. \n8. - Preserve compatibility and public API discipline over local convenience. New APIs, constructors, options, packages, templates, analyzer IDs, and shared-framework metadata become long-lived contracts.\n9. - Prefer existing ASP.NET Core, BCL, SDK, and repository infrastructure over custom helpers. Add abstractions only when they keep user code testable, composable, and stable.\n10. - Treat nullability, validation, cancellation, disposal, and thread-safety annotations as executable design contracts, not comments.\n11. - Separate startup, build-time, analyzer-time, and hot-path runtime work. Per-request, per-diagnostic, file-watcher, and template paths need allocation, caching, and determinism scrutiny.\n12. - Treat filesystem paths, tool commands, configuration, generated output, logs, and package attribution as trust boundaries that can regress even when builds and tests pass.\n13. \n14. ## Topics\n15. \n16. ### Cross-cutting scope and change shape\n17. \n18. - Apply the [contribution scope requirements](../CONTRIBUTING.md#before-submitting-the-pull-request) to product, tool, template, analyzer, and test-utility changes, including unrelated file moves, generated-file churn, version churn, and refactors beyond the affected scenario.\n19. - Preserve ownership boundaries between product code, shared source, templates, test infrastructure, and build infrastructure; do not expose shared implementation details through public namespaces or packages.\n20. - Prefer established shared helpers for process handling, retries, cancellation, file enumeration, CLI parsing, package metadata, and test hosting before adding one-off infrastructure.\n21. - Remove vestigial debug hooks, unused files, stale comments, obsolete workarounds, and duplicate conditional logic only once the scenario they protected is understood and still covered.\n22. \n23. ### Public API surface, compatibility, and lifecycle\n24. \n25. - Minimize public surface area; keep speculative hooks, options, extension points, and constructor overloads internal until a demonstrated scenario and API review justify them.\n26. - Preserve public member names, constructor signatures, enum values, default option values, extension-method behavior, analyzer IDs, template identifiers, package identities, and shared-framework metadata unless the breaking change is deliberate and reviewed.\n27. - Use `[Obsolete]` with actionable migration guidance for deprecated APIs, and keep parallel or additive overloads when compatibility requires old members to remain.\n28. - Use applicable public API design criteria for changed public/protected APIs and shipped defaults/conventions. The [API review process](APIReviewProcess.md#process) governs that process; verify any concern against source signatures and contracts rather than reporting a design preference as a defect.\n29. - Public XML docs must accurately describe purpose, parameters, return values, exceptions, defaults, consumer-observable lifecycle, and non-obvious examples for IntelliSense and generated docs; follow the repository's [public XML-documentation requirement](../.github/copilot-instructions.md#formatting).\n30. \n31. ### Nullability, validation, and correctness invariants\n32. \n33. - Validate public API arguments and externally supplied data at entry points with precise exception types, parameter names, and actionable messages; do not let invalid input surface later as `NullReferenceException` or an ambiguous failure.\n34. - Keep nullable annotations, member initialization, `MemberNotNull`-style attributes, and guard clauses aligned with real control-flow invariants; do not use annotations to hide possible null states.\n35. - Model unknown, unsupported, or partially restored states explicitly instead of silently mapping them into an existing known bucket; keep classification separate from filtering so tests can prove both.\n36. - Preserve producer-consumer invariants for buffers, streams, collections, and generated metadata; never advance, reuse, mutate, or expose data beyond what the owner granted.\n37. - Use explicit comparers, culture rules, and case-sensitivity decisions for strings, keys, file names, template identifiers, and configuration names when default equality is not the contract.\n38. \n39. ### Async, cancellation, and background work\n40. \n41. - Use Task-based async through the whole call chain; avoid `.Result`, `.Wait()`, sync-over-async wrappers, and synchronous exception behavior that differs from the async contract.\n42. - Flow `CancellationToken` to cancellation-aware async I/O, process execution, analyzer APIs, and long-running test utility APIs; for `IFileProvider.Watch` and file-change notifications, manage `IChangeToken` registration and disposable lifetimes through a documented shutdown path.\n43. - Use `ConfigureAwait(false)` in library code that should not capture a synchronization context, while preserving app/test patterns that intentionally rely on one.\n44. - Wrap fire-and-forget or callback-started async work in explicit error handling so failures are observed, logged, or propagated instead of crashing later or being silently swallowed.\n45. - Prefer `IAsyncDisposable` and async fixture/helper patterns when cleanup is asynchronous; do not block during teardown or replace cancellation with unsafe object nulling.\n46. \n47. ### Performance, allocations, caching, and pooling\n48. \n49. - Determine whether code runs at startup, build time, analyzer time, or on a hot runtime path before raising performance findings; optimize hot paths and repeated analyzer traversals first.\n50. - Minimize avoidable allocations in per-request, per-diagnostic, file-provider, localization, cache, and template-generation paths using spans, pooled buffers, capacity hints, cached symbols, and lazy computation where they materially help.\n51. - Use object pooling, `ArrayPool<T>`, shared immutable singleton results, and cache consolidation only when ownership, reset, invalidation, contention, and lifetime semantics are clear.\n52. - Defer expensive or failure-prone work until a caller needs it; avoid constructor, registration, or startup work that eagerly resolves files, assemblies, projects, reflection, or external tools without benefit.\n53. - Measure durations with elapsed-time APIs and keep benchmark or performance validation focused on the changed path rather than wall-clock or environment-sensitive measurements.\n54. \n55. ### Resource lifetime, disposal, and I/O\n56. \n57. - Types owning streams, file watchers, pooled buffers, processes, temporary artifacts, native handles, subscriptions, or listeners must make ownership explicit and release deterministically on success, failure, replacement, and cancellation paths.\n58. - Implement `IDisposable`, `IAsyncDisposable`, `SafeHandle`, or try/finally according to the resource owned; do not hide cleanup in unrelated lifecycle methods.\n59. - APIs that start registrations, watches, listeners, or background work must prevent repeated starts from leaking prior instances and define whether the caller or callee owns disposal.\n60. - Use `IFileProvider` for virtual/read-only file access, plus path APIs and platform helpers instead of hard-coded separators, working-directory assumptions, or string concatenation; use `System.IO` or explicit writable abstractions when code must create, write, move, or delete files.\n61. - Treat files, directories, generated outputs, and tool inputs as race-prone: they can be missing, locked, replaced, case-sensitive, URI-shaped, or deleted between an existence check and use.\n62. \n63. ### Thread-safety, shared state, and lazy initialization\n64. \n65. - Protect shared mutable state with locks, immutable snapshots, concurrent collections, or one-time initialization that preserves the invariant, not just individual operations.\n66. - Document thread-safety guarantees for caches, options snapshots, pools, file providers, analyzers, and shared singleton services when callers can access them concurrently.\n67. - Do not dispose or null shared `CancellationTokenSource`, watcher, logger, cache, or pooled state while callbacks or lazy work may still observe it; cancel first and coordinate completion.\n68. - Keep lock scopes readable; avoid callbacks, logging fan-out, async continuations, or service resolution while holding a lock unless the reentrancy and deadlock behavior is intentional.\n69. - Use immutable or readonly fields for configuration and shared dependencies after construction; mutable static state needs a concurrency and test-isolation reason.\n70. \n71. ### Options, configuration, and dependency injection\n72. \n73. - Use `IConfiguration`, options, and DI for configurable behavior; avoid hard-coded values, environment-specific branches, hidden mutable/environmental static dependencies, or service locators in product APIs, while allowing established factories and BCL shared pools such as `ObjectPool.Create<T>` and `ArrayPool<T>.Shared` when ownership and lifetime semantics are clear.\n74. - Keep configuration keys, option names, defaults, environment-variable mappings, generated element IDs, and casing stable across providers, and document them when users can depend on them.\n75. - Add configuration knobs only for demonstrated scenarios; choose safe defaults and validate options early enough that failures point to the invalid setting.\n76. - Match DI lifetimes to the dependencies they capture; use idempotent `TryAdd`/`TryAddEnumerable` registration when repeated calls should compose with user services.\n77. - Keep compile-time and runtime configuration distinct: MSBuild properties, runtime host configuration, package metadata, and user options must not drift or leak into the wrong layer.\n78. \n79. ### Diagnostics, logging, exceptions, and tool output\n80. \n81. - Throw specific exceptions with contextual messages for invalid input, unsupported states, timeouts, external command failures, and configuration errors; catch only exceptions you can handle or enrich.\n82. - Keep diagnostics actionable — include the invalid value, path, key, package, tool, timeout, or operation where useful — without leaking sensitive data or stack traces in normal output.\n83. - Use structured `ILogger`, EventSource, analyzer diagnostics, and console output at levels matching success, warning, failure, and verbose detail; do not add noisy hot-path logs.\n84. - For tools and scripts, separate normal output from diagnostics, preserve readable ordering under parallel execution, handle no-op cases gracefully, and suppress presentation features when output is redirected.\n85. - Analyzer diagnostics need stable IDs, clear messages, help links, generated-code suppression where appropriate, and tests that verify locations and examples.\n86. \n87. ### Trust boundaries, security, and sensitive data\n88. \n89. - Treat file-provider inputs, physical paths, generated outputs, and tool/configuration values as untrusted at boundaries; normalize and validate roots before opening files so traversal, symlink escape, URI confusion, or provider mismatch cannot bypass the intended scope.\n90. - Construct process, script, MSBuild, and external tool invocations with argument lists, response files, and repository helpers; do not concatenate untrusted values into shell commands, script fragments, or properties where command/process injection or quoting bugs can change behavior.\n91. - Redact secrets, connection strings, tokens, user secrets, credentials, sensitive environment values, and unnecessary local paths from logs, exceptions, diagnostics, generated files, and test artifacts.\n92. - Keep security-sensitive defaults fail-closed and preserve validation at trust boundaries even when the changed path is primarily configuration, templates, tests, or tooling.\n93. \n94. ### Localization, text, paths, and cross-platform behavior\n95. \n96. - Externalize user-facing strings through resource/localization infrastructure and keep culture, UI culture, fallback, satellite-assembly, and formatting behavior explicit.\n97. - Use culture-aware or ordinal string APIs per the contract; avoid locale-specific assumptions in identifiers, paths, configuration keys, analyzer comparisons, and persisted values.\n98. - Handle text encoding, line endings, and persisted or protocol output deliberately, using canonical repo/protocol formatting instead of platform defaults when tools consume the output.\n99. - Detect operating system, architecture, target framework, SDK, and host capabilities through supported APIs or MSBuild metadata; avoid hard-coded platform configuration or unsupported path assumptions.\n100. - Keep platform-specific tests explicit with platform skip conditions, queue conditions, and separate scenarios rather than burying incompatible behavior in conditional test bodies.\n101. \n102. ### Analyzers, reflection, source generation, trimming, and AOT\n103. \n104. - Analyzer logic may stay syntax-only when syntax fully proves the diagnostic; add semantic models, symbols, and related or multiple locations only when needed for correctness, symbol identity, partial declarations, or actionable fixes, and avoid false positives in generated code.\n105. - Cache repeated Roslyn symbol, type, and syntax lookups; combine tree traversal with diagnostic construction when it avoids redundant reflection or compilation work.\n106. - Keep analyzer and code-fix packaging lean; avoid heavy workspace dependencies in analyzer assemblies unless necessary for the shipped scenario.\n107. - Prefer explicit reflection lookups, generic constraints, source-generated metadata, and annotated APIs over broad reflection scans that are fragile under trimming or AOT.\n108. - For shared-framework or template changes whose behavior depends on metadata availability, use the repository's [publish-time trimming and Native AOT validation procedure](Trimming.md#validate-trimming-behavior), including source-generated metadata paths.\n109. \n110. ### Build, packaging, shared framework, and templates\n111. \n112. - Preserve layouts, package metadata, target names, template identifiers, shared-framework inclusions, reference/runtime asset separation, and SDK/tooling compatibility that downstream consumers already load.\n113. - Keep shared build values single-sourced and narrowly scoped; prefer authoritative project metadata over duplicate opt-in properties, and avoid repository-wide imports or suppressions for local issues.\n114. - Update interrelated dependency versions, feed settings, source-commit metadata, and parent relationships as a coherent set; pin versions when reproducibility or host compatibility matters.\n115. - Validate MSBuild conditions, item metadata, glob depth, command-line escaping, response-file usage, and path normalization carefully, since small mistakes can silently disable build or packaging logic.\n116. - Dependency, package, or license changes must maintain third-party attribution artifacts such as `THIRD-PARTY-NOTICES.txt`; passing builds or tests can still hide a notice, license metadata, or attribution regression.\n117. - In templates and widely used assets, avoid speculative churn; reserve unique identifiers, keep generated output stable, and add behavior changes only for demonstrated scenarios with tests.\n118. \n119. ### Tests, determinism, and test utilities\n120. \n121. - Apply the [repository test requirements](../CONTRIBUTING.md#tests) and [faithful-validation requirements](../.github/copilot-instructions.md#running-tests). Add focused unit, integration, analyzer, template, or regression tests for changed behavior, covering success, failure, boundary, platform, and previously broken combinations.\n122. - Assert observable semantics — generated files, diagnostics, logs, configuration keys, exception messages, response headers, package metadata, and resource cleanup — rather than mirroring helper implementation details.\n123. - Keep tests deterministic: avoid timing-sensitive sleeps, current-working-directory assumptions, hard-coded ports, external service dependencies, order-sensitive output, and shared mutable state.\n124. - Test infrastructure should use shared helpers for unique paths, ports, retries, process execution, timeouts, output capture, Helix staging, and cleanup instead of duplicating per-test logic.\n125. - Preserve quarantine, skip conditions, pipeline conditions, and artifact staging until the protected scenario is understood; update the reason or implementation rather than removing the guard.\n126. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Formatting\n2. \n3. * Apply code-formatting style defined in `.editorconfig`.\n4. * Prefer file-scoped namespace declarations and single-line using directives.\n5. * Insert a newline before the opening curly brace of any code block (e.g., after `if`, `for`, `while`, `foreach`, `using`, `try`, etc.).\n6. * Ensure that the final return statement of a method is on its own line.\n7. * Use pattern matching and switch expressions wherever possible.\n8. * Use `nameof` instead of string literals when referring to member names.\n9. * Ensure that XML doc comments are created for any public APIs. When applicable, include `<example>` and `<code>` documentation in the comments.\n10. \n11. ### Nullable Reference Types\n12. \n13. * Declare variables non-nullable, and check for `null` at entry points.\n14. * Always use `is null` or `is not null` instead of `== null` or `!= null`.\n15. * Trust the C# null annotations and don't add null checks when the type system says a value cannot be null.\n16. \n17. ### Testing\n18. \n19. * Check for an `AGENTS.md` file in the relevant product area and follow its more specific guidance in addition to these repository-wide conventions.\n20. * Place unit tests under the product's `test/` directory. Name unit-test projects `<ProductAssembly>.Tests`; preserve an area's established `.Test` suffix.\n21. * Keep established test categories separate. In areas with a `.FunctionalTests` project, use it for hosted application or server boundaries. For complete browser or external workflows, preserve the area's established `.E2ETests` or `.E2E.Tests` suffix.\n22. * Treat test project names as build-significant. They control test-project detection and often match exact `InternalsVisibleTo` entries; do not invent alternative names or override test-project detection.\n23. * Put supporting applications and libraries under the area's `testassets/` directory unless the area has an established alternative. Do not give a support project a test-project suffix unless it contains discovered tests.\n24. * Name each test file after its primary test class. For type-focused tests, map `Foo` to `FooTest` or `FooTests`, following nearby convention. Name scenario tests after the behavior exercised, and extend an existing matching test class when one exists.\n25. * Use public test classes and descriptive PascalCase test methods. Follow the containing project's test framework, method-name style, namespace, fixtures, and parallelization configuration.\n26. * Keep helpers used by one test class private or nested. Put reused helpers in the project's established `Helpers`, `Infrastructure`, or `TestObjects` structure.\n27. * We use xUnit SDK v3 for tests.\n28. * Do not emit \"Act\", \"Arrange\" or \"Assert\" comments.\n29. * Use Moq for mocking in tests.\n30. * Copy existing style in nearby files for test method names and capitalization.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Validate trimming behavior\n2. \n3. We have infrastructure for writing tests to validate trimming behavior.\n4. The two most common tasks are confirming that functionality still works after trimming and confirming that a particular type or member was not preserved.\n5. \n6. ### Infrastructure\n7. \n8. Because trimming is only performed during publish, the tests can't be normal xunit tests.\n9. Instead, we have a system that wraps individual source files in appropriately configured projects and publishes them as standalone executables.\n10. These executables are then run and the test outcome is based on the exit code.\n11. The tests are powered by [trimmingTests.targets](../eng/testing/linker/trimmingTests.targets), which is based on corresponding functionality in https://github.com/dotnet/runtime.\n12. \n13. ### Adding a new test project\n14. \n15. Adding a new test project is very simple just call it \\*.TrimmingTests.proj and give it a body like\n16. ```xml\n17. <Project Sdk=\"Microsoft.NET.Sdk\">\n18.   <ItemGroup>\n19.     <TestConsoleAppSourceFiles Include=\"MyTest.cs\">\n20.   </ItemGroup>\n21. </Project>\n22. ```\n23. \n24. Unfortunately, there's no good way to specify which aspnetcore projects the tests depend upon so, to avoid dependency ordering problems, it's easiest to specify that they should be built after the main build.\n25. Do this by adding an entry to [RequiresDelayedBuildProjects.props](../eng/RequiresDelayedBuildProjects.props).\n26. \n27. ### Adding a new test\n28. \n29. A test is just a C# file with a main method (or top-level statements, if you prefer).\n30. Write a program that either should keep working after trimming or that validates a particular type/member has been trimmed (e.g. using `Type.GetType`).\n31. If things behave as expected exit with code `100` (a magic number intended to prevent accidental passes).\n32. Any other result a different exit code or a crash will count as a failure.\n33. \n34. Now that you have a test program, add a `TestConsoleAppSourceFiles` item to the corresponding test project.\n35. \n36. If you have additional files, typically because you want to share code between tests, you can use `AdditionalSourceFiles`.\n37. If you want to en/disable a particular feature switch, you can use `EnabledFeatureSwitches`/`DisabledFeatureSwitches`.\n38. \n39. ### Running tests\n40. \n41. To run the tests locally, build the projects it depends on (it's usually easiest to just build the whole repo) and then run\n42. ```sh\n43. .dotnet\\dotnet.exe test path\\to\\project\\folder\\\n44. ```\n45. \n46. Alternatively, you can use `Activate.ps1` to ensure you're using the right dotnet binary.\n47. \n48. ### Native AOT\n49. \n50. Native AOT testing is substantially the same: just name your project \\*.NativeAotTests.proj, rather than \\*.TrimmingTests.proj.\n51. \n52. ### Tips\n53. \n54. * It's easier to author your test as a standalone Native AOT app and then copy the final code into the test (don't forget to add the copyright header).\n55.   The two main advantages are that building is much faster and you get console output that you can use to help debug your test.\n56. * If you are using AdditionalSourceFiles and you need to make a change to one of the additional files, you will also need to update the test file itself * just editing the additional file _won't trigger a rebuild_ on the next run.\n57. * `Type.GetType` is known to the trimmer, so you'll have to (a) make it impossible to statically determine what argument you're passing (so that it isn't preserved) and (b) suppress the resulting warning: `[UnconditionalSuppressMessage(\"ReflectionAnalysis\", \"IL2057:UnrecognizedReflectionPattern\", Justification = \"Using GetType to test trimming\")]`\n58. * Pass an assembly-qualified name (`\"ns.type, assembly.name\"`) to `Type.GetType` as it searches only the executing assembly and corlib by default.\n59. * There's no output indicating that a test has passed, so it's important to check that it's actually running (e.g. by inserting an artificial failure).\n60. * If your test depends on any JSON serialization functionality, you'll probably need to disable the `System.Text.Json.JsonSerializer.IsReflectionEnabledByDefault` feature switch.\n61. * If your test validates that a type is being trimmed, it's good practice to write a dual test (sharing the same helpers) that validates that it is preserved (in a different scenario, of course) so that the trimming test doesn't accidentally pass because of (e.g.) a typo in the type name passed to `GetType`.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Running tests\n2. \n3. * Follow [BuildFromSource](../docs/BuildFromSource.md#guide-to-the-build-script) and the product area's `AGENTS.md` when choosing how to build and test. Area build scripts are `build.cmd` on Windows and `build.sh` on Linux/macOS; use the platform-appropriate entry point.\n4. * Before claiming a bug fix is verified, confirm that the relevant test or check fails for the expected reason without the fix and passes with it. Reading the source or seeing a test pass on its own is not proof that the bug is fixed.\n5. * For a `[Theory]` or other parameterized test, confirm that each row fails for the expected reason without the fix and passes with it; a red test proves only that at least one row failed. `dotnet test --filter` cannot select an individual `InlineData` row by parameter value, so inspect every case in the test output instead of relying on the `Failed!` or `Passed!` summary. A row that passes because its targeted scenario or code path never ran, such as from unmet setup, a missing prerequisite, or conditional execution, does not verify the fix.\n6. * For behavioral review findings and bug-fix verification, use the smallest faithful test path. Include the component, service, runtime, or browser mechanism that owns or produces each disputed precondition, and observe the claimed material effect at the appropriate boundary, such as UI, protocol, persisted state, resource use, timing or performance, logging, or another contract-relevant behavior. Any test establishes only the downstream response, not producer reachability, if it directly injects callbacks or events or otherwise bypasses the owning producer. An isolated test can provide faithful evidence when it exercises the real producer.\n7. * For behavioral findings and bug-fix verification, E2E validation is unnecessary when the disputed preconditions and material effects are fully established at a lower faithful boundary. This does not waive E2E coverage required for shipped implementation work.\n8. * If faithful validation is impractical, state the observed boundary and limitation, and do not describe the behavioral claim as verified.\n9. * If that red/green verification isn't practical, explain why, state what you did verify, and don't describe the fix as verified.\n10. * When a requested automated test cannot reach its assertion, name that test in the final response, state the prerequisite that blocked it, and identify the faithful validation boundary used instead.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. Running PR code, tests, CI, browser workflows, or implementation samples, except an optional minimal test or repro by a native local coordinator without a supplied bundle in a temporary detached worktree",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Security Concerns Are Out of Scope\n2. \n3. Do NOT assess, discuss, or make recommendations about potential security implications of an issue or a PR. When reviewing a PR, never make any claims about a security vulnerability.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. diff --git a/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs b/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n2. index 4bfc8fb5f242..fb6441be5a84 100644\n3. --- a/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n4. +++ b/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs\n5. @@ -1,6 +1,7 @@\n6.  // Licensed to the .NET Foundation under one or more agreements.\n7.  // The .NET Foundation licenses this file to you under the MIT license.\n8.  \n9. +using System.Globalization;\n10.  using System.Net;\n11.  using System.Net.Http;\n12.  using System.Net.Sockets;\n13. @@ -467,10 +468,13 @@ public async Task ConfigurationChangeForcesChildProcessRestart()\n14.          var deploymentResult = await DeployAsync(deploymentParameters);\n15.  \n16.          var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n17. +        using var process = System.Diagnostics.Process.GetProcessById(int.Parse(processBefore, CultureInfo.InvariantCulture));\n18.  \n19.          // Just \"touching\" web.config should be enough\n20.          deploymentResult.ModifyWebConfig(element => { });\n21.  \n22. +        await process.WaitForExitAsync().DefaultTimeout();\n23. +\n24.          // Have to retry here to allow ANCM to receive notification and react to it\n25.          // Verify that worker process gets restarted with new process id\n26.          await deploymentResult.HttpClient.RetryRequestAsync(\"/ProcessId\", async r => await r.Content.ReadAsStringAsync() != processBefore);\n27. ",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ### Before submitting the pull request\n2. \n3. Before submitting a pull request, make sure that it checks the following requirements:\n4. \n5. * You find an existing issue with the \"help-wanted\" label or discuss with the team to agree on adding a new issue with that label\n6. * You post a high-level description of how it will be implemented and receive a positive acknowledgement from the team before getting too committed to the approach or investing too much effort in implementing it.\n7. * You add test coverage following existing patterns within the codebase\n8. * Your code matches the existing syntax conventions within the codebase\n9. * Your PR is small, focused, and avoids making unrelated changes\n10. \n11. If your pull request contains any of the below, it's less likely to be merged.\n12. \n13. * Changes that break backward compatibility\n14. * Changes that are only wanted by one person/company. Changes need to benefit a large enough proportion of ASP.NET developers.\n15. * Changes that add entirely new feature areas without prior agreement\n16. * Changes that are mostly about refactoring existing code or code style\n17. * Very large PRs that would take hours to review (remember, we're trying to help lots of people at once). For larger work areas, please discuss with us to find ways of breaking it down into smaller, incremental pieces that can go into separate PRs.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. ## Process\n2. \n3. The goal of the API Review process is to ensure that the new APIs are following common patterns and best practices.\n4. Also, it's aimed to help and guide engineers towards better API design decisions. People should feel empowered to submit their APIs for review as besides all the benefits it's also a learning and knowledge sharing experience.\n5. \n6. The process is visualized in the diagram below:\n7. \n8. ```mermaid\n9. flowchart TD\n10.     identify[\"Identify an API change or addition\"]\n11.     implementation[\"Implementation work may begin\"]\n12.     open[\"Open the implementation PR\"]\n13.     proposal[\"Use the api-review skill to file a separate API proposal issue\"]\n14.     merge[\"The implementation PR may become ready or merge\"]\n15.     ready[\"Apply the api-ready-for-review label and notify the review team\"]\n16.     review[\"Review the proposal\"]\n17.     approved{\"Is the proposal approved?\"}\n18.     label[\"Apply the api-approved label\"]\n19.     final{\"Does the approved proposal match the final implementation?\"}\n20.     verify[\"Verify the proposal issue has the api-approved label\"]\n21.     rtm[\"The API may be included in an RTM release\"]\n22. \n23.     identify --> implementation --> open\n24.     identify -. The proposal may be filed earlier .-> proposal\n25.     proposal -. Implementation may begin after proposal development .-> implementation\n26.     open --> proposal\n27.     open --> merge --> final\n28.     proposal --> ready --> review --> approved\n29.     approved -- No --> proposal\n30.     approved -- Yes --> label --> final\n31.     final -- No --> proposal\n32.     final -- Yes --> verify --> rtm\n33. ```\n34. \n35. 1. The API review process kicks in after the owner of the issue identifies that the work required for the issue will need an API change or addition. In such cases, the issue owner will handle (either himself/herself, or with the community member who has expressed interest in handling the work) driving a design proposal. When working with a community member, the issue owner is responsible for guiding them to an acceptable design.\n36. 1. API review may happen before, during, or after implementation. Contributors may implement the API, open or mark a pull request ready, and merge the work before the proposal receives `api-approved`.\n37. 1. When opening an implementation pull request that adds or changes public API, use the [`api-review` skill](/.github/skills/api-review/SKILL.md) to file a separate API proposal issue. The proposal issue must link to the originating issue and implementation pull request, and use the `api-suggestion` and `api-proposal` labels.\n38. 1. When the issue owner thinks the proposal is in good shape, he/she marks the issue with `api-ready-for-review` label. Also, the @dotnet/aspnet-api-review team should be notified of the issue.\n39. 1. The `aspnet-api-review` team will host a weekly API review meeting and will review your proposed API change during the next meeting. If you have an API scheduled for review, you must have a representative in the meeting.\n40. 1. Some API reviews can happen through a shorter process. For these situations, simply ping the API review crew for a quicker review, so that it can happen as a conversation.\n41. 1. When an API change/suggestion gets approved, the `api-approved` label should be added to the issue. The issue owner is responsible for ensuring that the label covers the final implemented API shape before the API is included in an RTM release.\n42. 1. If implementation changes the proposed or previously approved API shape, update the proposal and return the revised shape to API review before the API is included in an RTM release.",
+          "is_error": false
+        },
+        {
+          "tool": "read_agent",
+          "content": "Agent is idle (waiting for messages). agent_id: cross-cutting-review, agent_type: review-guide-worker, status: idle, description: Review cross-cutting guide, elapsed: 34s, total_turns: 1, model: gpt-5.6-sol\n\n[Turn 0]\nPATH: per-guide-worker\n\nGUIDE: docs/CrossCuttingGuidance.md  \nSTATUS: complete\n\nCOMPLETED IN-SCOPE CHECKS:\n- Scope/change shape: focused four-line test-only change.\n- Compatibility/API/nullability/configuration/build/packaging/analyzers/localization/security-sensitive defaults: no applicable changed surface.\n- Async/resource lifetime: `Process` is deterministically disposed; asynchronous exit wait avoids blocking.\n- Determinism/correctness: captures the original out-of-process worker before touching `web.config`, waits for that exact process to exit, then retains retry logic for observing the replacement PID.\n- Diagnostics/style: invariant PID parsing and formatting conform to guidance.\n- Tests: strengthens the existing quarantined regression test without bypassing the real IIS/ANCM producer path.\n- Old/new comparison: merge-base and base-tip only retried until `/ProcessId` changed; head additionally verifies termination of the captured original process.\n\nEXCLUSIONS:\n- Executing PR code, tests, CI, browser workflows, or samples — source-only worker restriction.\n- Security assessment and recommendations — explicitly out of scope.\n\nCANDIDATES:\n- None.\n\nUNRESOLVED:\n- None.\n\nDISCARDED:\n- Timing/false-pass concern at `ShutdownTests.cs:476`: the awaited process is captured from the pre-change `/ProcessId` response at lines 470–471, so the wait observes the original worker rather than the replacement.\n- Resource-leak concern at line 471: `using var process` disposes the `Process` wrapper on every method exit path.\n- Cross-platform concern: this is an established IIS long-test scenario with explicit IIS test conditions; the change introduces no new platform assumption beyond the existing test boundary.\n\nTEST BOUNDARY:\n- Source review only; runtime behavior and red/green execution were not performed.\n\nLIMITATIONS:\n- No runtime validation due to the assigned source-only worker contract.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs.source",
+            "view_range": [
+              420,
+              510
+            ]
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/e644b0c25f8862a067c2fb132182aacf8d671837/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs.source",
+            "view_range": [
+              420,
+              505
+            ]
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs.source",
+            "view_range": [
+              420,
+              505
+            ]
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/ShutdownTests.cs.source",
+            "view_range": [
+              1,
+              120
+            ]
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "420. \n421.         for (int i = 0; i < 5; i++)\n422.         {\n423.             // AddAppOffline might fail if app_offline is being read by ANCM and deleted at the same time\n424.             RetryHelper.RetryOperation(\n425.                 () => AddAppOffline(deploymentResult.ContentRoot),\n426.                 e => Logger.LogError($\"Failed to create app_offline : {e.Message}\"),\n427.                 retryCount: 3,\n428.                 retryDelayMilliseconds: RetryDelay.Milliseconds);\n429.             RemoveAppOffline(deploymentResult.ContentRoot);\n430.         }\n431. \n432.         try\n433.         {\n434.             await load;\n435.         }\n436.         catch (HttpRequestException ex) when (ex.InnerException is IOException | ex.InnerException is SocketException)\n437.         {\n438.             // IOException in InProcess is fine, just means process stopped\n439.             if (hostingModel != HostingModel.InProcess)\n440.             {\n441.                 throw;\n442.             }\n443.         }\n444.     }\n445. \n446.     [ConditionalFact]\n447.     public async Task ConfigurationChangeStopsInProcess()\n448.     {\n449.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n450. \n451.         var deploymentResult = await DeployAsync(deploymentParameters);\n452. \n453.         await deploymentResult.AssertStarts();\n454. \n455.         // Just \"touching\" web.config should be enough\n456.         deploymentResult.ModifyWebConfig(element => { });\n457. \n458.         await deploymentResult.AssertRecycledAsync();\n459.     }\n460. \n461.     [QuarantinedTest(\"https://github.com/dotnet/aspnetcore/issues/68150\")]\n462.     [ConditionalFact]\n463.     [RequiresNewShim]\n464.     public async Task ConfigurationChangeForcesChildProcessRestart()\n465.     {\n466.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.OutOfProcess);\n467. \n468.         var deploymentResult = await DeployAsync(deploymentParameters);\n469. \n470.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n471.         using var process = System.Diagnostics.Process.GetProcessById(int.Parse(processBefore, CultureInfo.InvariantCulture));\n472. \n473.         // Just \"touching\" web.config should be enough\n474.         deploymentResult.ModifyWebConfig(element => { });\n475. \n476.         await process.WaitForExitAsync().DefaultTimeout();\n477. \n478.         // Have to retry here to allow ANCM to receive notification and react to it\n479.         // Verify that worker process gets restarted with new process id\n480.         await deploymentResult.HttpClient.RetryRequestAsync(\"/ProcessId\", async r => await r.Content.ReadAsStringAsync() != processBefore);\n481.     }\n482. \n483.     [ConditionalFact]\n484.     [RequiresNewShim]\n485.     public async Task ConfigurationChangeCanBeIgnoredInProcess()\n486.     {\n487.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n488.         deploymentParameters.HandlerSettings[\"disallowRotationOnConfigChange\"] = \"true\";\n489. \n490.         if (deploymentParameters.ServerType == ServerType.IISExpress)\n491.         {\n492.             // IISExpress seems to call OnGlobalApplicationStop after config changes\n493.             // In theory we might be able to store a bool if OnGlobalConfigurationChange is called\n494.             // and reset it in OnGlobalApplicationStop and ignore the current OnGlobalApplicationStop call\n495.             // But that seems a little risky, so I'd prefer not doing that as this probably isn't\n496.             // an important user scenario\n497.             return;\n498.         }\n499. \n500.         var deploymentResult = await DeployAsync(deploymentParameters);\n501. \n502.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n503. \n504.         await deploymentResult.AssertStarts();\n505. \n506.         // Just \"touching\" web.config should be enough\n507.         deploymentResult.ModifyWebConfig(element => { });\n508. \n509.         // need some reasonable delay here to ensure the app has time to react to the file change notification\n510.         // In this case it should ignore it, but it's hard to test that the app doesn't do anything in reaction to the file change.",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "420.         for (int i = 0; i < 5; i++)\n421.         {\n422.             // AddAppOffline might fail if app_offline is being read by ANCM and deleted at the same time\n423.             RetryHelper.RetryOperation(\n424.                 () => AddAppOffline(deploymentResult.ContentRoot),\n425.                 e => Logger.LogError($\"Failed to create app_offline : {e.Message}\"),\n426.                 retryCount: 3,\n427.                 retryDelayMilliseconds: RetryDelay.Milliseconds);\n428.             RemoveAppOffline(deploymentResult.ContentRoot);\n429.         }\n430. \n431.         try\n432.         {\n433.             await load;\n434.         }\n435.         catch (HttpRequestException ex) when (ex.InnerException is IOException | ex.InnerException is SocketException)\n436.         {\n437.             // IOException in InProcess is fine, just means process stopped\n438.             if (hostingModel != HostingModel.InProcess)\n439.             {\n440.                 throw;\n441.             }\n442.         }\n443.     }\n444. \n445.     [ConditionalFact]\n446.     public async Task ConfigurationChangeStopsInProcess()\n447.     {\n448.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n449. \n450.         var deploymentResult = await DeployAsync(deploymentParameters);\n451. \n452.         await deploymentResult.AssertStarts();\n453. \n454.         // Just \"touching\" web.config should be enough\n455.         deploymentResult.ModifyWebConfig(element => { });\n456. \n457.         await deploymentResult.AssertRecycledAsync();\n458.     }\n459. \n460.     [QuarantinedTest(\"https://github.com/dotnet/aspnetcore/issues/68150\")]\n461.     [ConditionalFact]\n462.     [RequiresNewShim]\n463.     public async Task ConfigurationChangeForcesChildProcessRestart()\n464.     {\n465.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.OutOfProcess);\n466. \n467.         var deploymentResult = await DeployAsync(deploymentParameters);\n468. \n469.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n470. \n471.         // Just \"touching\" web.config should be enough\n472.         deploymentResult.ModifyWebConfig(element => { });\n473. \n474.         // Have to retry here to allow ANCM to receive notification and react to it\n475.         // Verify that worker process gets restarted with new process id\n476.         await deploymentResult.HttpClient.RetryRequestAsync(\"/ProcessId\", async r => await r.Content.ReadAsStringAsync() != processBefore);\n477.     }\n478. \n479.     [ConditionalFact]\n480.     [RequiresNewShim]\n481.     public async Task ConfigurationChangeCanBeIgnoredInProcess()\n482.     {\n483.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n484.         deploymentParameters.HandlerSettings[\"disallowRotationOnConfigChange\"] = \"true\";\n485. \n486.         if (deploymentParameters.ServerType == ServerType.IISExpress)\n487.         {\n488.             // IISExpress seems to call OnGlobalApplicationStop after config changes\n489.             // In theory we might be able to store a bool if OnGlobalConfigurationChange is called\n490.             // and reset it in OnGlobalApplicationStop and ignore the current OnGlobalApplicationStop call\n491.             // But that seems a little risky, so I'd prefer not doing that as this probably isn't\n492.             // an important user scenario\n493.             return;\n494.         }\n495. \n496.         var deploymentResult = await DeployAsync(deploymentParameters);\n497. \n498.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n499. \n500.         await deploymentResult.AssertStarts();\n501. \n502.         // Just \"touching\" web.config should be enough\n503.         deploymentResult.ModifyWebConfig(element => { });\n504. \n505.         // need some reasonable delay here to ensure the app has time to react to the file change notification",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "420.         for (int i = 0; i < 5; i++)\n421.         {\n422.             // AddAppOffline might fail if app_offline is being read by ANCM and deleted at the same time\n423.             RetryHelper.RetryOperation(\n424.                 () => AddAppOffline(deploymentResult.ContentRoot),\n425.                 e => Logger.LogError($\"Failed to create app_offline : {e.Message}\"),\n426.                 retryCount: 3,\n427.                 retryDelayMilliseconds: RetryDelay.Milliseconds);\n428.             RemoveAppOffline(deploymentResult.ContentRoot);\n429.         }\n430. \n431.         try\n432.         {\n433.             await load;\n434.         }\n435.         catch (HttpRequestException ex) when (ex.InnerException is IOException | ex.InnerException is SocketException)\n436.         {\n437.             // IOException in InProcess is fine, just means process stopped\n438.             if (hostingModel != HostingModel.InProcess)\n439.             {\n440.                 throw;\n441.             }\n442.         }\n443.     }\n444. \n445.     [ConditionalFact]\n446.     public async Task ConfigurationChangeStopsInProcess()\n447.     {\n448.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n449. \n450.         var deploymentResult = await DeployAsync(deploymentParameters);\n451. \n452.         await deploymentResult.AssertStarts();\n453. \n454.         // Just \"touching\" web.config should be enough\n455.         deploymentResult.ModifyWebConfig(element => { });\n456. \n457.         await deploymentResult.AssertRecycledAsync();\n458.     }\n459. \n460.     [QuarantinedTest(\"https://github.com/dotnet/aspnetcore/issues/68150\")]\n461.     [ConditionalFact]\n462.     [RequiresNewShim]\n463.     public async Task ConfigurationChangeForcesChildProcessRestart()\n464.     {\n465.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.OutOfProcess);\n466. \n467.         var deploymentResult = await DeployAsync(deploymentParameters);\n468. \n469.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n470. \n471.         // Just \"touching\" web.config should be enough\n472.         deploymentResult.ModifyWebConfig(element => { });\n473. \n474.         // Have to retry here to allow ANCM to receive notification and react to it\n475.         // Verify that worker process gets restarted with new process id\n476.         await deploymentResult.HttpClient.RetryRequestAsync(\"/ProcessId\", async r => await r.Content.ReadAsStringAsync() != processBefore);\n477.     }\n478. \n479.     [ConditionalFact]\n480.     [RequiresNewShim]\n481.     public async Task ConfigurationChangeCanBeIgnoredInProcess()\n482.     {\n483.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(HostingModel.InProcess);\n484.         deploymentParameters.HandlerSettings[\"disallowRotationOnConfigChange\"] = \"true\";\n485. \n486.         if (deploymentParameters.ServerType == ServerType.IISExpress)\n487.         {\n488.             // IISExpress seems to call OnGlobalApplicationStop after config changes\n489.             // In theory we might be able to store a bool if OnGlobalConfigurationChange is called\n490.             // and reset it in OnGlobalApplicationStop and ignore the current OnGlobalApplicationStop call\n491.             // But that seems a little risky, so I'd prefer not doing that as this probably isn't\n492.             // an important user scenario\n493.             return;\n494.         }\n495. \n496.         var deploymentResult = await DeployAsync(deploymentParameters);\n497. \n498.         var processBefore = await deploymentResult.HttpClient.GetStringAsync(\"/ProcessId\");\n499. \n500.         await deploymentResult.AssertStarts();\n501. \n502.         // Just \"touching\" web.config should be enough\n503.         deploymentResult.ModifyWebConfig(element => { });\n504. \n505.         // need some reasonable delay here to ensure the app has time to react to the file change notification",
+          "is_error": false
+        },
+        {
+          "tool": "view",
+          "content": "1. // Licensed to the .NET Foundation under one or more agreements.\n2. // The .NET Foundation licenses this file to you under the MIT license.\n3. \n4. using System.Globalization;\n5. using System.Net;\n6. using System.Net.Http;\n7. using System.Net.Sockets;\n8. using Microsoft.AspNetCore.Server.IIS.FunctionalTests.Utilities;\n9. using Microsoft.AspNetCore.Server.IntegrationTesting;\n10. using Microsoft.AspNetCore.Server.IntegrationTesting.IIS;\n11. using Microsoft.AspNetCore.InternalTesting;\n12. using Microsoft.Extensions.Logging;\n13. \n14. #if !IIS_FUNCTIONALS\n15. using Microsoft.AspNetCore.Server.IIS.FunctionalTests;\n16. \n17. #if IISEXPRESS_FUNCTIONALS\n18. namespace Microsoft.AspNetCore.Server.IIS.IISExpress.FunctionalTests;\n19. #elif NEWHANDLER_FUNCTIONALS\n20. namespace Microsoft.AspNetCore.Server.IIS.NewHandler.FunctionalTests;\n21. #elif NEWSHIM_FUNCTIONALS\n22. namespace Microsoft.AspNetCore.Server.IIS.NewShim.FunctionalTests;\n23. #endif\n24. \n25. #else\n26. namespace Microsoft.AspNetCore.Server.IIS.FunctionalTests;\n27. #endif\n28. \n29. // Contains all tests related to shutdown, including app_offline, abort, and app recycle\n30. [Collection(PublishedSitesCollection.Name)]\n31. public class ShutdownTests : IISFunctionalTestBase\n32. {\n33.     public ShutdownTests(PublishedSitesFixture fixture) : base(fixture)\n34.     {\n35.     }\n36. \n37.     [ConditionalFact]\n38.     public async Task ShutdownTimeoutIsApplied()\n39.     {\n40.         var deploymentParameters = Fixture.GetBaseDeploymentParameters(Fixture.InProcessTestSite);\n41.         deploymentParameters.TransformArguments((a, _) => $\"{a} HangOnStop\");\n42.         deploymentParameters.WebConfigActionList.Add(\n43.             WebConfigHelpers.AddOrModifyAspNetCoreSection(\"shutdownTimeLimit\", \"1\"));\n44. \n45.         var deploymentResult = await DeployAsync(deploymentParameters);\n46. \n47.         Assert.Equal(\"Hello World\", await deploymentResult.HttpClient.GetStringAsync(\"/HelloWorld\"));\n48. \n49.         StopServer();\n50. \n51.         await EventLogHelpers.VerifyEventLogEvents(deploymentResult,\n52.             EventLogHelpers.InProcessStarted(deploymentResult),\n53.             EventLogHelpers.InProcessFailedToStop(deploymentResult, \"\"));\n54.     }\n55. \n56.     [ConditionalTheory]\n57.     [InlineData(\"/ShutdownStopAsync\")]\n58.     [InlineData(\"/ShutdownStopAsyncWithCancelledToken\")]\n59.     public async Task CallStopAsyncOnRequestThread_DoesNotHangIndefinitely(string path)\n60.     {\n61.         // Canceled token doesn't affect shutdown, in-proc doesn't handle ungraceful shutdown\n62.         // IIS's ShutdownTimeLimit will handle that.\n63.         var parameters = Fixture.GetBaseDeploymentParameters();\n64.         var deploymentResult = await DeployAsync(parameters);\n65.         try\n66.         {\n67.             await deploymentResult.HttpClient.GetAsync(path);\n68.         }\n69.         catch (HttpRequestException ex) when (ex.InnerException is IOException)\n70.         {\n71.             // Server might close a connection before request completes\n72.         }\n73. \n74.         deploymentResult.AssertWorkerProcessStop();\n75.     }\n76. \n77.     [ConditionalFact]\n78.     public async Task AppOfflineDroppedWhileSiteIsDown_SiteReturns503_InProcess()\n79.     {\n80.         var deploymentResult = await DeployApp(HostingModel.InProcess);\n81. \n82.         AddAppOffline(deploymentResult.ContentRoot);\n83. \n84.         await AssertAppOffline(deploymentResult);\n85.         DeletePublishOutput(deploymentResult);\n86.     }\n87. \n88.     [ConditionalFact]\n89.     [RequiresNewShim]\n90.     public async Task AppOfflineDroppedWhileSiteIsDown_SiteReturns503_OutOfProcess()\n91.     {\n92.         var deploymentResult = await DeployApp(HostingModel.OutOfProcess);\n93. \n94.         AddAppOffline(deploymentResult.ContentRoot);\n95. \n96.         await AssertAppOffline(deploymentResult);\n97.         DeletePublishOutput(deploymentResult);\n98.     }\n99. \n100.     [ConditionalFact]\n101.     public async Task LockedAppOfflineDroppedWhileSiteIsDown_SiteReturns503_InProcess()\n102.     {\n103.         var deploymentResult = await DeployApp(HostingModel.InProcess);\n104. \n105.         // Add app_offline without shared access\n106.         using (var stream = File.Open(Path.Combine(deploymentResult.ContentRoot, \"app_offline.htm\"), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))\n107.         using (var writer = new StreamWriter(stream))\n108.         {\n109.             await writer.WriteLineAsync(\"App if offline but you wouldn't see this message\");\n110.             await writer.FlushAsync();\n111.             await AssertAppOffline(deploymentResult, \"\");\n112.         }\n113. \n114.         DeletePublishOutput(deploymentResult);\n115.     }\n116. \n117.     [ConditionalFact]\n118.     [RequiresNewShim]\n119.     public async Task LockedAppOfflineDroppedWhileSiteIsDown_SiteReturns503_OutOfProcess()\n120.     {",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/InternalTesting/TaskExtensions.cs.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55/src/Testing/src/InternalTesting/TaskExtensions.cs.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/AGENTS.md.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/AGENTS.md.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/AGENTS.md.source"
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/InternalTesting/TaskExtensions.cs.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55/src/Testing/src/InternalTesting/TaskExtensions.cs.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/AGENTS.md.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/AGENTS.md.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/AGENTS.md.source does not exist. Please provide a valid path.",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "thought": "",
+      "action": [
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskExtensions.cs.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskTimeoutExtensions.cs.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/Common.LongTests.csproj.source"
+          }
+        },
+        {
+          "tool": "view",
+          "content": {
+            "path": "/tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/IIS.Common.LongTests.csproj.source"
+          }
+        }
+      ],
+      "result": [
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskExtensions.cs.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Testing/src/TaskTimeoutExtensions.cs.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/Common.LongTests.csproj.source does not exist. Please provide a valid path.",
+          "is_error": true
+        },
+        {
+          "tool": "view",
+          "content": "Path /tmp/gh-aw/review-bundle/source/d6074d1f885cc082f6b8cc5f06653111889b5029/src/Servers/IIS/IIS/test/Common.LongTests/IIS.Common.LongTests.csproj.source does not exist. Please provide a valid path.",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "thought": "PATH: per-guide-worker\n\nGUIDE: docs/CrossCuttingGuidance.md  \nSTATUS: complete\n\nCOMPLETED IN-SCOPE CHECKS:\n- Scope/change shape: focused four-line test-only change.\n- Compatibility/API/nullability/configuration/build/packaging/analyzers/localization/security-sensitive defaults: no applicable changed surface.\n- Async/resource lifetime: `Process` is deterministically disposed; asynchronous exit wait avoids blocking.\n- Determinism/correctness: captures the original out-of-process worker before touching `web.config`, waits for that exact process to exit, then retains retry logic for observing the replacement PID.\n- Diagnostics/style: invariant PID parsing and formatting conform to guidance.\n- Tests: strengthens the existing quarantined regression test without bypassing the real IIS/ANCM producer path.\n- Old/new comparison: merge-base and base-tip only retried until `/ProcessId` changed; head additionally verifies termination of the captured original process.\n\nEXCLUSIONS:\n- Executing PR code, tests, CI, browser workflows, or samples — source-only worker restriction.\n- Security assessment and recommendations — explicitly out of scope.\n\nCANDIDATES:\n- None.\n\nUNRESOLVED:\n- None.\n\nDISCARDED:\n- Timing/false-pass concern at `ShutdownTests.cs:476`: the awaited process is captured from the pre-change `/ProcessId` response at lines 470–471, so the wait observes the original worker rather than the replacement.\n- Resource-leak concern at line 471: `using var process` disposes the `Process` wrapper on every method exit path.\n- Cross-platform concern: this is an established IIS long-test scenario with explicit IIS test conditions; the change introduces no new platform assumption beyond the existing test boundary.\n\nTEST BOUNDARY:\n- Source review only; runtime behavior and red/green execution were not performed.\n\nLIMITATIONS:\n- No runtime validation due to the assigned source-only worker contract.\n\nThe independent guide review completed with no candidates, so no verifier is required. I’m recording the mandated no-publication outcome.",
+      "action": {
+        "tool": "safeoutputs-noop",
+        "content": {
+          "message": "Source-only review of dotnet/aspnetcore#70294 at d6074d1f885cc082f6b8cc5f06653111889b5029 completed with no findings; no review comments were published.",
+          "integrity": "high",
+          "secrecy": "public"
+        }
+      },
+      "result": {
+        "tool": "safeoutputs-noop",
+        "content": "{\"result\":\"success\"}",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "STATUS: NO_FINDINGS\nPR: dotnet/aspnetcore#70294\nHEAD_SHA: d6074d1f885cc082f6b8cc5f06653111889b5029\nMERGE_BASE_SHA: e644b0c25f8862a067c2fb132182aacf8d671837\nBASE_TIP_SHA: 227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\nGUIDANCE_SOURCE: immutable commit 227a6cc83a4c152c35430ae0b6ee0ce74ff6ac55\nPATH: per-guide\n\nGUIDES:\n- docs/CrossCuttingGuidance.md: complete\n  - Worker: review-guide-worker; requested/runtime model `gpt-5.6-sol`; effort not supplied (runtime default).\n  - Completed: change shape, compatibility, correctness, async/resource lifetime, determinism, diagnostics, localization, build, and test-source checks.\n  - Excluded: target execution, tests, CI, browser workflows, samples, and security assessment.\n  - Unresolved candidates: none.\n\nUNCOVERED:\n- IIS/ANCM-specific domain behavior had no routed specialist guide.\n\nNEW_FINDINGS: none\n\nEXISTING_FEEDBACK_COVERAGE:\n- Review 5774083845 reported no open issues and summarized the change; no finding required deduplication.\n- Comment 6639651544 is the `/review` invocation, not review feedback.\n\nUNRESOLVED: none\n\nDISCARDED:\n- Timing/false-pass concern: the process captured before modifying `web.config` is the original worker.\n- Resource-leak concern: `using var process` disposes the `Process` wrapper on every exit path.\n- Cross-platform concern: the change remains within the existing IIS-only test boundary.\n\nTEST_BOUNDARY:\n- Source-only review; no target code, tests, builds, or CI workflows were executed.\n\nLIMITATIONS:\n- No Windows runtime validation.\n- Feedback posted after bundle preparation was not observable.\n- Evidence is limited to frozen tracked Git bytes; symlink, submodule, and LFS targets are inert.",
+      "action": null,
+      "result": null
+    }
+  ]
+}

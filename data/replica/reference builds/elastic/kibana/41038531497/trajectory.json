@@ -1,0 +1,474 @@
+{
+  "repo_owner": "elastic",
+  "repo_name": "kibana",
+  "workflow_name": "Flaky Test Fixer",
+  "run_id": 41038531497,
+  "engine": "claude",
+  "sources": [
+    "logs/run_41038531497_agent_logs.txt"
+  ],
+  "trajectory": [
+    {
+      "thought": "I'll start by reading the duplicate-candidates file and the issue details.",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "cat /tmp/gh-aw/agent/duplicate-candidates.json",
+          "description": "Read duplicate candidates"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "{\n  \"team\": [\n    \"Team:streams-ui\"\n  ],\n  \"candidates\": [\n    {\n      \"number\": 290203,\n      \"title\": \"[Streams] Raise Jest timeout for flaky PreviewTable a11y test\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-09-10T08:03:38Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/290203\",\n      \"linkedIssues\": [\n        286987\n      ]\n    },\n    {\n      \"number\": 295262,\n      \"title\": \"[Chrome Navigation] Stop sidenav clickLink from trapping itself under the More mask\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-02T20:52:21Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/295262\",\n      \"linkedIssues\": [\n        295248,\n        294656,\n        256411\n      ]\n    },\n    {\n      \"number\": 295495,\n      \"title\": \"[Cloud Onboarding] Stop the drift-check error callout from unmounting mid-click\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-05T14:48:35Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/295495\",\n      \"linkedIssues\": [\n        295322\n      ]\n    },\n    {\n      \"number\": 296844,\n      \"title\": \"[Fleet] Drop needless async waits from BackLink navigation tests\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-09T16:44:26Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/296844\",\n      \"linkedIssues\": [\n        290885\n      ]\n    },\n    {\n      \"number\": 297101,\n      \"title\": \"[Fleet] Converge .fleet-agents teardown so the policy delete cannot 400\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-12T12:46:36Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/297101\",\n      \"linkedIssues\": [\n        297050\n      ]\n    },\n    {\n      \"number\": 297130,\n      \"title\": \"[Fleet] Give enrollment token list bulk-action tests a realistic time budget\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-12T14:43:29Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/297130\",\n      \"linkedIssues\": [\n        296855\n      ]\n    },\n    {\n      \"number\": 297649,\n      \"title\": \"[Fleet] Render agentless status flyout test without the Integrations app context\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-14T10:02:34Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/297649\",\n      \"linkedIssues\": [\n        297483\n      ]\n    },\n    {\n      \"number\": 298031,\n      \"title\": \"[Fleet] Enroll the agent before writing the stale variant doc in the Half A negative test\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-15T12:15:01Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/298031\",\n      \"linkedIssues\": [\n        296936\n      ]\n    },\n    {\n      \"number\": 298464,\n      \"title\": \"[Fleet] Render enrollment callout tests without the Fleet app context\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-16T18:18:23Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/298464\",\n      \"linkedIssues\": [\n        288813\n      ]\n    },\n    {\n      \"number\": 298566,\n      \"title\": \"[Observability Onboarding] Drop the deployment-wide V2 flag flip from the host flow Scout suite\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-17T13:21:04Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/298566\",\n      \"linkedIssues\": [\n        298547\n      ]\n    },\n    {\n      \"number\": 299353,\n      \"title\": \"[Streams] Stop canvas flyout-restore test from depending on history depth\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-20T22:09:55Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299353\",\n      \"linkedIssues\": [\n        299320\n      ]\n    },\n    {\n      \"number\": 299462,\n      \"title\": \"[Fleet] Filter the integrations catalog instead of blind-scrolling it\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-21T10:28:04Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299462\",\n      \"linkedIssues\": [\n        299451\n      ]\n    },\n    {\n      \"number\": 299628,\n      \"title\": \"[Fleet] Make the LaunchCloudFormationButton onClick test synchronous\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-21T16:53:27Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299628\",\n      \"linkedIssues\": [\n        299531\n      ]\n    },\n    {\n      \"number\": 299662,\n      \"title\": \"[Streams] Wait for preconfigured stream definitions before asserting on them\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-21T19:04:33Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299662\",\n      \"linkedIssues\": [\n        289762\n      ]\n    },\n    {\n      \"number\": 299717,\n      \"title\": \"[Fleet] Drain the boot-time Fleet setup before the managed inputs suites clean saved objects\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-22T00:56:26Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299717\",\n      \"linkedIssues\": [\n        299657\n      ]\n    },\n    {\n      \"number\": 299785,\n      \"title\": \"[Fleet] Use a FIPS-compatible package for integration tile navigation\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-22T10:15:13Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/299785\",\n      \"linkedIssues\": [\n        299451\n      ]\n    },\n    {\n      \"number\": 300093,\n      \"title\": \"[Streams] Assert Streams-owned assets are gone, not the whole logs* namespace\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-23T10:17:00Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/300093\",\n      \"linkedIssues\": [\n        299921\n      ]\n    },\n    {\n      \"number\": 301321,\n      \"title\": \"[Fleet] Keep the version-specific policy assignment task out of the Fleet API integration tests\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-28T17:16:59Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/301321\",\n      \"linkedIssues\": [\n        301277\n      ]\n    },\n    {\n      \"number\": 301732,\n      \"title\": \"[Streams] Commit the processor editor path without per-character typing\",\n      \"state\": \"MERGED\",\n      \"createdAt\": \"2026-10-29T17:57:19Z\",\n      \"url\": \"https://github.com/elastic/kibana/pull/301732\",\n      \"linkedIssues\": [\n        300992,\n        300874\n      ]\n    }\n  ]\n}",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "mcp__github__issue_read",
+        "content": {
+          "method": "get",
+          "owner": "elastic",
+          "repo": "kibana",
+          "issue_number": 301939
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "WARNING: A GitHub MCP server is active, which adds ~50k tokens of overhead per session. The Kibana repo already provides a gh-based GitHub skill that covers the same functionality and is well-supported by all major models. Consider removing the MCP server to save context budget.",
+        "is_error": true
+      }
+    },
+    {
+      "thought": "The read attempt failed with a warning, so I'll try again.\n\n",
+      "action": {
+        "tool": "mcp__github__issue_read",
+        "content": {
+          "method": "get",
+          "owner": "elastic",
+          "repo": "kibana",
+          "issue_number": 301939
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[{\"assignees\":[],\"author_association\":\"CONTRIBUTOR\",\"body\":\"A test failed on a tracked branch\\n\\n**Test Details:**\\n\\n| Field | Value |\\n|-------|-------|\\n| Report name | Jest Tests |\\n| Location | x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts |\\n| Duration | 0.00s |\\n| Config path | x-pack/platform/plugins/shared/fleet/server/jest.config.js |\\n| Code Owners | elastic/streams-ui |\\n\\n```\\nError: Error generating keypair: algorithm.modulusLength must be at least 2048\\n    at Object.Error [as wrapError] (node_modules/src/util.js:633:16)\\n    at Object.wrapError [as generateKey] (node_modules/src/openpgp.js:91:16)\\n    at Object. (x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts:106:36)\\n```\\n\\nFirst failure: [kibana-fips - main](https://buildkite.com/elastic/kibana-fips/builds/2397#01a18c1e-42b2-4b07-9438-2d013093a1cc)\\n\\nTest history: [passes and failures over time](https://ops.kibana.dev/s/ci/app/dashboards#/view/test-failure-history?_g=(time%3A(from%3Anow-30d%2Cto%3Anow))\\u0026amp;_a=(query%3A(language%3Akuery%2Cquery%3A\\u0026#39;test.id%20%3A%20%2247f17bafac58d5e-b43640644457822%22\\u0026#39;)))\\n\\n\",\"closed_by_pull_requests\":{\"references\":[],\"total_count\":0},\"comments\":6,\"created_at\":\"2026-10-30T09:51:30Z\",\"has_children\":false,\"has_parent\":false,\"html_url\":\"https://github.com/elastic/kibana/issues/301939\",\"labels\":[\"failed-test\",\"failure:ai-fixable\",\"ai:fix-flaky\",\"Team:streams-ui\",\"failure:test-needs-update\",\"jest\"],\"number\":301939,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"state\":\"open\",\"title\":\"Failing test: Jest Tests.x-pack/platform/plugins/shared/fleet/server/services/epm/packages - _readGpgKey should return the key and warn if it cannot be used for verification\",\"updated_at\":\"2026-10-30T10:09:30Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/u/42973632?v=4\",\"id\":42973632,\"login\":\"kibanamachine\",\"profile_url\":\"https://github.com/kibanamachine\"}}]"
+          }
+        ],
+        "is_error": false
+      }
+    },
+    {
+      "thought": "This looks like a FIPS pipeline failure — the package_verification test fails because OpenPGP keypair generation requires RSA keys of at least 2048 bits in FIPS mode. I'm checking the issue comments now, and none of the duplicate candidates seem to match this FIPS keypair root cause.\n\nI also looked at issue 299785 about FIPS-compatible packages for integration tile navigation, but that's unrelated. Let me read through the issue comments more carefully.\n\n",
+      "action": {
+        "tool": "mcp__github__issue_read",
+        "content": {
+          "method": "get_comments",
+          "owner": "elastic",
+          "repo": "kibana",
+          "issue_number": 301939
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[{\"author_association\":\"CONTRIBUTOR\",\"body\":\"New failure: [kibana-fips - main](https://buildkite.com/elastic/kibana-fips/builds/2397#01a18c38-d464-45e1-9bde-494a10478e6e)\\n\\nTest history: [passes and failures over time](https://ops.kibana.dev/s/ci/app/dashboards#/view/test-failure-history?_g=(time%3A(from%3Anow-30d%2Cto%3Anow))\\u0026amp;_a=(query%3A(language%3Akuery%2Cquery%3A\\u0026#39;test.id%20%3A%20%2247f17bafac58d5e-b43640644457822%22\\u0026#39;)))\\n\\nError message matches a failure already reported on this issue.\",\"created_at\":\"2026-10-30T09:57:53Z\",\"html_url\":\"https://github.com/elastic/kibana/issues/301939#issuecomment-6519979845\",\"id\":6519979845,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"updated_at\":\"2026-10-30T09:57:53Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/u/42973632?v=4\",\"id\":42973632,\"login\":\"kibanamachine\",\"profile_url\":\"https://github.com/kibanamachine\"}},{\"author_association\":\"CONTRIBUTOR\",\"body\":\"New failure: [kibana-fips - main](https://buildkite.com/elastic/kibana-fips/builds/2400#01a18c25-36af-483d-b914-a26a5a3ab784)\\n\\nTest history: [passes and failures over time](https://ops.kibana.dev/s/ci/app/dashboards#/view/test-failure-history?_g=(time%3A(from%3Anow-30d%2Cto%3Anow))\\u0026amp;_a=(query%3A(language%3Akuery%2Cquery%3A\\u0026#39;test.id%20%3A%20%2247f17bafac58d5e-b43640644457822%22\\u0026#39;)))\\n\\nError message matches a failure already reported on this issue.\",\"created_at\":\"2026-10-30T09:58:15Z\",\"html_url\":\"https://github.com/elastic/kibana/issues/301939#issuecomment-6519986199\",\"id\":6519986199,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"updated_at\":\"2026-10-30T09:58:15Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/u/42973632?v=4\",\"id\":42973632,\"login\":\"kibanamachine\",\"profile_url\":\"https://github.com/kibanamachine\"}},{\"author_association\":\"CONTRIBUTOR\",\"body\":\"New failure: [kibana-fips - main](https://buildkite.com/elastic/kibana-fips/builds/2400#01a18c3f-17cf-47a7-acbb-5d971ee179be)\\n\\nTest history: [passes and failures over time](https://ops.kibana.dev/s/ci/app/dashboards#/view/test-failure-history?_g=(time%3A(from%3Anow-30d%2Cto%3Anow))\\u0026amp;_a=(query%3A(language%3Akuery%2Cquery%3A\\u0026#39;test.id%20%3A%20%2247f17bafac58d5e-b43640644457822%22\\u0026#39;)))\\n\\nError message matches a failure already reported on this issue.\",\"created_at\":\"2026-10-30T10:04:38Z\",\"html_url\":\"https://github.com/elastic/kibana/issues/301939#issuecomment-6520096913\",\"id\":6520096913,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"updated_at\":\"2026-10-30T10:04:38Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/u/42973632?v=4\",\"id\":42973632,\"login\":\"kibanamachine\",\"profile_url\":\"https://github.com/kibanamachine\"}},{\"author_association\":\"CONTRIBUTOR\",\"body\":\"### Test needs an update — FIPS forbids the test\\u0026#39;s 1024-bit RSA keygen\\n\\n`openpgp.generateKey({ rsaBits: 1024 })` at [`package_verification.test.ts:106`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts#L106-L111) throws `algorithm.modulusLength must be at least 2048` on the FIPS agent, so this fails deterministically on every `kibana-fips` run — it is not flaky.\\n\\n\\nDetails\\n\\n#### Proposed fix\\n\\nReplace the runtime keygen at [`package_verification.test.ts:106-111`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts#L106-L111) with a static armored 1024-bit RSA public key fixture, declared as a constant next to [`testGpgKey`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts#L18-L50) and fed to `mockedReadFile`. Generate it once locally with openpgp v6 (non-FIPS) and commit the armored block, so the test performs no key generation at all.\\n\\nThis keeps the assertion intact on FIPS: the behaviour under test is `readKey` (pure MPI parsing) followed by `getSigningKey()` rejecting the key against openpgp\\u0026#39;s default `minRSABits: 2047` — neither reaches an OpenSSL-restricted primitive. It is also faster and fully deterministic.\\n\\nA `getFips() !== 1` guard, as used in [`get_axios_instance_connection.test.ts:405`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/actions/server/integration_tests/get_axios_instance_connection.test.ts#L405), would also stop the failure, but it drops the coverage on FIPS — prefer the fixture.\\n\\n#### Root cause \\u0026amp; evidence\\n\\n- openpgp v6\\u0026#39;s RSA `generate()` ([`src/crypto/public_key/rsa.js`](https://github.com/openpgpjs/openpgpjs/blob/v6.3.2/src/crypto/public_key/rsa.js)) calls `webCrypto.generateKey({ name: \\u0026#39;RSASSA-PKCS1-v1_5\\u0026#39;, modulusLength: bits, ... })` with **no fallback**. FIPS agents run node with `--enable-fips` ([`env.sh:150-162`](https://github.com/elastic/kibana/blob/main/.buildkite/scripts/common/env.sh#L150-L162)), where WebCrypto enforces a 2048-bit modulus floor, so the call throws and openpgp re-wraps it as `Error generating keypair: ...` — the exact reported message.\\n- Introduced by [#301163](https://github.com/elastic/kibana/pull/301163) (merged 2026-10-29), which added this test case; the first failure landed the next day. Its sibling test generates [`rsaBits: 2048`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts#L53-L56), which is why only the weak-key case breaks.\\n- The asymmetry that makes a static fixture safe: openpgp\\u0026#39;s RSA `verify()` wraps `webVerify` in `try/catch` and falls back to the pure-JS `bnVerify`, so signature verification degrades gracefully under FIPS — key generation has no such fallback.\\n- Product code is not implicated: `_readGpgKey` only parses the key and calls `getSigningKey()` ([`package_verification.ts:62-83`](https://github.com/elastic/kibana/blob/main/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.ts#L62-L83)).\\n\\n#### Additional context\\n\\n- **Ruled out:** not a CI/infrastructure fault (FIPS is a supported target and all three reported failures hit the same line, across builds [2397](https://buildkite.com/elastic/kibana-fips/builds/2397) and [2400](https://buildkite.com/elastic/kibana-fips/builds/2400)), and not shared-state interference — the test generates its key inline and mocks `fs/promises`.\\n- **Verification:** run `node scripts/jest x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts` with a FIPS-enabled node (`--enable-fips` plus the FIPS OpenSSL modules); it reproduces without CI.\\n\\n\\n\\n\\u0026gt; [!NOTE]\\n\\u0026gt; Marked \\u0026#34;AI-fixable\\u0026#34;: fix PR incoming within ~20-30 min.\\n\\n\\u0026gt; [!WARNING]\\n\\u0026gt; \\n\\u0026gt; Firewall blocked 1 domain\\n\\u0026gt;\\n\\u0026gt; The following domain was blocked by the firewall during workflow execution:\\n\\u0026gt;\\n\\u0026gt; - `raw.githubusercontent.com`\\n\\u0026gt;\\n\\u0026gt; To allow these domains, add them to the `network.allowed` list in your workflow frontmatter:\\n\\u0026gt;\\n\\u0026gt; ```yaml\\n\\u0026gt; network:\\n\\u0026gt;   allowed:\\n\\u0026gt;     - defaults\\n\\u0026gt;     - \\u0026#34;raw.githubusercontent.com\\u0026#34;\\n\\u0026gt; ```\\n\\u0026gt;\\n\\u0026gt; See [Network Configuration](https://github.github.com/gh-aw/reference/network/) for more information.\\n\\u0026gt;\\n\\u0026gt; \\n\\n\\u0026gt; Generated by [Failed Test Investigator](https://github.com/elastic/kibana/actions/runs/41037238895) for #301939 · claude · opus · 218.4 AIC · ⌖ 47.9 AIC · ⊞ 14.3K · [◷](https://github.com/search?q=repo%3Aelastic%2Fkibana+%22gh-aw-workflow-call-id%3A+elastic%2Fkibana%2Ffailed-test-investigator%22\\u0026amp;type=issues)\\n\\n\\n\",\"created_at\":\"2026-10-30T10:08:20Z\",\"html_url\":\"https://github.com/elastic/kibana/issues/301939#issuecomment-6520161429\",\"id\":6520161429,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"updated_at\":\"2026-10-30T10:08:20Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\":41898282,\"login\":\"github-actions[bot]\",\"profile_url\":\"https://github.com/apps/github-actions\"}},{\"author_association\":\"CONTRIBUTOR\",\"body\":\"The flaky test fixer is investigating this issue. Follow progress in [Flaky Test Fixer](https://github.com/elastic/kibana/actions/runs/41038531497).\\n\\n\\n\\n\",\"created_at\":\"2026-10-30T10:09:30Z\",\"html_url\":\"https://github.com/elastic/kibana/issues/301939#issuecomment-6520181825\",\"id\":6520181825,\"reactions\":{\"+1\":0,\"-1\":0,\"confused\":0,\"eyes\":0,\"heart\":0,\"hooray\":0,\"laugh\":0,\"rocket\":0,\"total_count\":0},\"updated_at\":\"2026-10-30T10:09:30Z\",\"user\":{\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\":41898282,\"login\":\"github-actions[bot]\",\"profile_url\":\"https://github.com/apps/github-actions\"}}]"
+          },
+          {
+            "type": "text",
+            "text": "[Filtered] 1 item(s) in this response were removed by integrity policy and are not shown: issue:elastic/kibana#unknown (Resource 'issue:elastic/kibana#unknown' has lower integrity than agent requires. The agent cannot read data with integrity below \"approved\".)."
+          }
+        ],
+        "is_error": false
+      }
+    },
+    {
+      "thought": "The investigator's comment is fresh, from minutes ago, confirming this is current with no later failures after it. Checking for duplicates, none of the candidate PRs touch the package_verification test file directly — PR 299785 is a related Fleet FIPS fix but addresses a different root cause around integration tile navigation.\n\nNot a duplicate, so I'll move forward and examine the actual test file now.\n\n\n\nNo duplicate candidates match this root cause. Let me read the test file.",
+      "action": {
+        "tool": "Read",
+        "content": {
+          "file_path": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "1\t/*\n2\t * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n3\t * or more contributor license agreements. Licensed under the Elastic License\n4\t * 2.0; you may not use this file except in compliance with the Elastic License\n5\t * 2.0.\n6\t */\n7\t\n8\timport { readFile } from 'fs/promises';\n9\t\n10\timport * as openpgp from 'openpgp';\n11\timport { loggingSystemMock } from '@kbn/core-logging-server-mocks';\n12\t\n13\tconst mockLoggerFactory = loggingSystemMock.create();\n14\tconst mockLogger = mockLoggerFactory.get('mock logger');\n15\timport { getGpgKeyOrUndefined, _readGpgKey } from './package_verification';\n16\t\n17\tconst testGpgKeyId = 'd27d666cd88e42b4';\n18\tconst testGpgKey = `\n19\t-----BEGIN PGP PUBLIC KEY BLOCK-----\n20\tVersion: GnuPG v2.0.14 (GNU/Linux)\n21\t\n22\tmQENBFI3HsoBCADXDtbNJnxbPqB1vDNtCsqhe49vFYsZN9IOZsZXgp7aHjh6CJBD\n23\tA+bGFOwyhbd7at35jQjWAw1O3cfYsKAmFy+Ar3LHCMkV3oZspJACTIgCrwnkic/9\n24\tCUliQe324qvObU2QRtP4Fl0zWcfb/S8UYzWXWIFuJqMvE9MaRY1bwUBvzoqavLGZ\n25\tj3SF1SPO+TB5QrHkrQHBsmX+Jda6d4Ylt8/t6CvMwgQNlrlzIO9WT+YN6zS+sqHd\n26\t1YK/aY5qhoLNhp9G/HxhcSVCkLq8SStj1ZZ1S9juBPoXV1ZWNbxFNGwOh/NYGldD\n27\t2kmBf3YgCqeLzHahsAEpvAm8TBa7Q9W21C8vABEBAAG0RUVsYXN0aWNzZWFyY2gg\n28\tKEVsYXN0aWNzZWFyY2ggU2lnbmluZyBLZXkpIDxkZXZfb3BzQGVsYXN0aWNzZWFy\n29\tY2gub3JnPokBOAQTAQIAIgUCUjceygIbAwYLCQgHAwIGFQgCCQoLBBYCAwECHgEC\n30\tF4AACgkQ0n1mbNiOQrRzjAgAlTUQ1mgo3nK6BGXbj4XAJvuZDG0HILiUt+pPnz75\n31\tnsf0NWhqR4yGFlmpuctgCmTD+HzYtV9fp9qW/bwVuJCNtKXk3sdzYABY+Yl0Cez/\n32\t7C2GuGCOlbn0luCNT9BxJnh4mC9h/cKI3y5jvZ7wavwe41teqG14V+EoFSn3NPKm\n33\tTxcDTFrV7SmVPxCBcQze00cJhprKxkuZMPPVqpBS+JfDQtzUQD/LSFfhHj9eD+Xe\n34\t8d7sw+XvxB2aN4gnTlRzjL1nTRp0h2/IOGkqYfIG9rWmSLNlxhB2t+c0RsjdGM4/\n35\teRlPWylFbVMc5pmDpItrkWSnzBfkmXL3vO2X3WvwmSFiQbkBDQRSNx7KAQgA5JUl\n36\tzcMW5/cuyZR8alSacKqhSbvoSqqbzHKcUQZmlzNMKGTABFG1yRx9r+wa/fvqP6OT\n37\tRzRDvVS/cycws8YX7Ddum7x8uI95b9ye1/Xy5noPEm8cD+hplnpU+PBQZJ5XJ2I+\n38\t1l9Nixx47wPGXeClLqcdn0ayd+v+Rwf3/XUJrvccG2YZUiQ4jWZkoxsA07xx7Bj+\n39\tLt8/FKG7sHRFvePFU0ZS6JFx9GJqjSBbHRRkam+4emW3uWgVfZxuwcUCn1ayNgRt\n40\tKiFv9jQrg2TIWEvzYx9tywTCxc+FFMWAlbCzi+m4WD+QUWWfDQ009U/WM0ks0Kww\n41\tEwSk/UDuToxGnKU2dQARAQABiQEfBBgBAgAJBQJSNx7KAhsMAAoJENJ9ZmzYjkK0\n42\tc3MIAIE9hAR20mqJWLcsxLtrRs6uNF1VrpB+4n/55QU7oxA1iVBO6IFu4qgsF12J\n43\tTavnJ5MLaETlggXY+zDef9syTPXoQctpzcaNVDmedwo1SiL03uMoblOvWpMR/Y0j\n44\t6rm7IgrMWUDXDPvoPGjMl2q1iTeyHkMZEyUJ8SKsaHh4jV9wp9KmC8C+9CwMukL7\n45\tvM5w8cgvJoAwsp3Fn59AxWthN3XJYcnMfStkIuWgR7U2r+a210W6vnUxU4oN0PmM\n46\tcursYPyeV0NX/KQeUeNMwGTFB6QHS/anRaGQewijkrYYoTNtfllxIu9XYmiBERQ/\n47\tqPDlGRlOgVTd9xUfHFkzB52c70E=\n48\t=92oX\n49\t-----END PGP PUBLIC KEY BLOCK-----\n50\t`;\n51\tconst testGpgKeyFileContent = Buffer.from(testGpgKey);\n52\tconst mockGetConfig = jest.fn();\n53\tjest.mock('../../app_context', () => ({\n54\t  appContextService: {\n55\t    getConfig: () => mockGetConfig(),\n56\t    getLogger: () => mockLogger,\n57\t  },\n58\t}));\n59\t\n60\tjest.mock('fs/promises', () => ({\n61\t  readFile: jest.fn(),\n62\t}));\n63\t\n64\tconst mockedReadFile = readFile as jest.MockedFunction<typeof readFile>;\n65\t\n66\tbeforeEach(() => {\n67\t  jest.resetAllMocks();\n68\t});\n69\tdescribe('getGpgKeyOrUndefined', () => {\n70\t  it('should cache the gpg key after reading file once', async () => {\n71\t    mockedReadFile.mockResolvedValue(testGpgKeyFileContent);\n72\t    mockGetConfig.mockReturnValue({ packageVerification: { gpgKeyPath: 'somePath' } });\n73\t    const key1 = await getGpgKeyOrUndefined();\n74\t    const key2 = await getGpgKeyOrUndefined();\n75\t    expect(key1?.getKeyID().toHex()).toEqual(testGpgKeyId);\n76\t    expect(key2?.getKeyID().toHex()).toEqual(testGpgKeyId);\n77\t    expect(mockedReadFile).toHaveBeenCalledWith('somePath');\n78\t    expect(mockedReadFile).toHaveBeenCalledTimes(1);\n79\t  });\n80\t});\n81\t\n82\tdescribe('_readGpgKey', () => {\n83\t  it('should return undefined if the key file isnt configured', async () => {\n84\t    mockedReadFile.mockResolvedValue(testGpgKeyFileContent);\n85\t    mockGetConfig.mockReturnValue({ packageVerification: {} });\n86\t\n87\t    expect(await _readGpgKey()).toEqual(undefined);\n88\t  });\n89\t  it('should return undefined if there is an error reading the file', async () => {\n90\t    mockedReadFile.mockRejectedValue(new Error('some error'));\n91\t    mockGetConfig.mockReturnValue({ packageVerification: { gpgKeyPath: 'somePath' } });\n92\t    expect(await _readGpgKey()).toEqual(undefined);\n93\t    expect(mockedReadFile).toHaveBeenCalledWith('somePath');\n94\t  });\n95\t  it('should return the key without warning if it can be used for verification', async () => {\n96\t    mockedReadFile.mockResolvedValue(testGpgKeyFileContent);\n97\t    mockGetConfig.mockReturnValue({ packageVerification: { gpgKeyPath: 'somePath' } });\n98\t\n99\t    const key = await _readGpgKey();\n100\t\n101\t    expect(key?.getKeyID().toHex()).toEqual(testGpgKeyId);\n102\t    expect(mockLogger.warn).not.toHaveBeenCalled();\n103\t  });\n104\t  it('should return the key and warn if it cannot be used for verification', async () => {\n105\t    // RSA keys shorter than 2047 bits are rejected by openpgp's default config\n106\t    const { publicKey: weakKey } = await openpgp.generateKey({\n107\t      type: 'rsa',\n108\t      rsaBits: 1024,\n109\t      userIDs: [{ name: 'Weak Key' }],\n110\t      config: { minRSABits: 1024 },\n111\t    });\n112\t    mockedReadFile.mockResolvedValue(Buffer.from(weakKey));\n113\t    mockGetConfig.mockReturnValue({ packageVerification: { gpgKeyPath: 'somePath' } });\n114\t\n115\t    const key = await _readGpgKey();\n116\t\n117\t    expect(key).toBeDefined();\n118\t    expect(mockLogger.warn).toHaveBeenCalledWith(\n119\t      expect.stringContaining(\"GPG key from 'somePath' cannot be used to verify package signatures\")\n120\t    );\n121\t  });\n122\t});\n123\t",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I want to check package_verification.ts next. The existing testGpgKey fixture used in the Elasticsearch signing key test should be at least 2047 bits since that test expects no warning to be returned.\n\n",
+      "action": {
+        "tool": "Read",
+        "content": {
+          "file_path": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.ts"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "1\t/*\n2\t * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n3\t * or more contributor license agreements. Licensed under the Elastic License\n4\t * 2.0; you may not use this file except in compliance with the Elastic License\n5\t * 2.0.\n6\t */\n7\t\n8\timport { readFile } from 'fs/promises';\n9\t\n10\timport type { Key } from 'openpgp';\n11\timport type { Logger } from '@kbn/logging';\n12\t\n13\timport type { PackageVerificationResult } from '../../../types';\n14\t\n15\timport * as Registry from '../registry';\n16\t\n17\timport { appContextService } from '../../app_context';\n18\timport type { Installation } from '../../../types';\n19\t\n20\tinterface VerificationResult {\n21\t  isVerified: boolean;\n22\t  keyId: string;\n23\t}\n24\t\n25\t// Loaded lazily, as the openpgp v6 cjs build fails to load when `document` is defined (e.g. jsdom\n26\t// test environments), which would break any module importing this one.\n27\tconst loadOpenpgp = () => import('openpgp');\n28\t\n29\tlet cachedKey: Key | undefined | null = null;\n30\t\n31\texport async function getGpgKeyIdOrUndefined(): Promise<string | undefined> {\n32\t  const key = await getGpgKeyOrUndefined();\n33\t\n34\t  if (!key) return undefined;\n35\t\n36\t  return key.getKeyID().toHex();\n37\t}\n38\t\n39\texport async function getGpgKeyOrUndefined(): Promise<Key | undefined> {\n40\t  if (cachedKey !== null) return cachedKey;\n41\t\n42\t  cachedKey = await _readGpgKey();\n43\t  return cachedKey;\n44\t}\n45\t\n46\texport async function _readGpgKey(): Promise<Key | undefined> {\n47\t  const config = appContextService.getConfig();\n48\t  const logger = appContextService.getLogger();\n49\t  const gpgKeyPath = config?.packageVerification?.gpgKeyPath;\n50\t  if (!gpgKeyPath) {\n51\t    logger.warn('GPG key path not configured at \"xpack.fleet.packageVerification.gpgKeyPath\"');\n52\t    return undefined;\n53\t  }\n54\t\n55\t  let buffer: Buffer;\n56\t  try {\n57\t    buffer = await readFile(gpgKeyPath);\n58\t  } catch (e) {\n59\t    logger.warn(`Unable to retrieve GPG key from '${gpgKeyPath}': ${e.code}`);\n60\t    return undefined;\n61\t  }\n62\t  let key;\n63\t  try {\n64\t    const openpgp = await loadOpenpgp();\n65\t    key = await openpgp.readKey({\n66\t      armoredKey: buffer.toString(),\n67\t    });\n68\t  } catch (e) {\n69\t    logger.warn(`Unable to parse GPG key from '${gpgKeyPath}': ${e}`);\n70\t    return undefined;\n71\t  }\n72\t\n73\t  // openpgp checks key flags and primary key algorithm and strength when looking for a signing key.\n74\t  // Warn early, as packages verified with an unusable key would be reported as unverified.\n75\t  try {\n76\t    await key.getSigningKey();\n77\t  } catch (e) {\n78\t    logger.warn(\n79\t      `GPG key from '${gpgKeyPath}' cannot be used to verify package signatures, packages will be reported as unverified: ${e}`\n80\t    );\n81\t  }\n82\t\n83\t  return key;\n84\t}\n85\t\n86\texport async function verifyPackageArchiveSignature({\n87\t  pkgName,\n88\t  pkgVersion,\n89\t  pkgArchiveBuffer,\n90\t  logger,\n91\t}: {\n92\t  pkgName: string;\n93\t  pkgVersion: string;\n94\t  pkgArchiveBuffer: Buffer | undefined;\n95\t  logger: Logger;\n96\t}): Promise<PackageVerificationResult> {\n97\t  const verificationKey = await getGpgKeyOrUndefined();\n98\t  const result: PackageVerificationResult = { verificationStatus: 'unknown' };\n99\t  if (!verificationKey) {\n100\t    logger.warn(`Not performing package verification as no local verification key found`);\n101\t    return result;\n102\t  }\n103\t  const pkgArchiveSignature = await Registry.getPackageArchiveSignatureOrUndefined({\n104\t    pkgName,\n105\t    pkgVersion,\n106\t    logger,\n107\t  });\n108\t\n109\t  if (!pkgArchiveSignature) {\n110\t    logger.warn(\n111\t      `Package ${pkgName}-${pkgVersion} has no corresponding signature. Skipping verification.`\n112\t    );\n113\t    return result;\n114\t  }\n115\t\n116\t  if (!pkgArchiveBuffer) {\n117\t    logger.warn(`Archive not found for package ${pkgName}-${pkgVersion}. Skipping verification.`);\n118\t    return result;\n119\t  }\n120\t\n121\t  const { isVerified, keyId } = await _verifyPackageSignature({\n122\t    pkgArchiveBuffer,\n123\t    pkgArchiveSignature,\n124\t    verificationKey,\n125\t    logger,\n126\t  });\n127\t\n128\t  return { verificationStatus: isVerified ? 'verified' : 'unverified', verificationKeyId: keyId };\n129\t}\n130\t\n131\tasync function _verifyPackageSignature({\n132\t  pkgArchiveBuffer,\n133\t  pkgArchiveSignature,\n134\t  verificationKey,\n135\t  logger,\n136\t}: {\n137\t  pkgArchiveBuffer: Buffer;\n138\t  pkgArchiveSignature: string;\n139\t  verificationKey: Key;\n140\t  logger: Logger;\n141\t}): Promise<VerificationResult> {\n142\t  const openpgp = await loadOpenpgp();\n143\t  const signature = await openpgp.readSignature({\n144\t    armoredSignature: pkgArchiveSignature,\n145\t  });\n146\t\n147\t  const message = await openpgp.createMessage({\n148\t    binary: pkgArchiveBuffer,\n149\t    format: 'binary',\n150\t  });\n151\t\n152\t  const verificationResult = await openpgp.verify({\n153\t    verificationKeys: verificationKey,\n154\t    signature,\n155\t    message,\n156\t    format: 'binary',\n157\t    config: {\n158\t      // See https://github.com/openpgpjs/openpgpjs/blob/d6145ac73eebcf66bdeb0873aa60fc49361e1aeb/src/message.js#L800-L809\n159\t      // Essentially, since the sha1 key was reformmated to sha256 as part of https://github.com/elastic/elasticsearch/issues/85876,\n160\t      // there's an error around the creation timestamp for the key/signature. Passing this config allows the verification to succeed\n161\t      // despite the key being reformatted.\n162\t      allowInsecureVerificationWithReformattedKeys: true,\n163\t    },\n164\t  });\n165\t\n166\t  const signatureVerificationResult = verificationResult.signatures[0];\n167\t\n168\t  let isVerified = false;\n169\t  try {\n170\t    isVerified = await signatureVerificationResult.verified;\n171\t  } catch (e) {\n172\t    logger.error(`Error verifying package signature: ${e}`);\n173\t  }\n174\t  return { isVerified, keyId: verificationKey.getKeyID().toHex() };\n175\t}\n176\t\n177\ttype InstallationVerificationKeys = Pick<\n178\t  Installation,\n179\t  'verification_status' | 'verification_key_id'\n180\t>;\n181\t\n182\texport function formatVerificationResultForSO(\n183\t  verificationResult: PackageVerificationResult\n184\t): InstallationVerificationKeys {\n185\t  const verification: InstallationVerificationKeys = {\n186\t    verification_status: verificationResult.verificationStatus,\n187\t  };\n188\t\n189\t  if (verificationResult.verificationKeyId) {\n190\t    verification.verification_key_id = verificationResult.verificationKeyId;\n191\t  }\n192\t\n193\t  return verification;\n194\t}\n195\t",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "The root cause is that the test generates a 1024-bit RSA key at runtime, which FIPS-mode node forbids, and the proposed fix swaps it for a static armored key fixture. I want to confirm the diagnosis is still current and verify the key assumption that a static 1024-bit key works with `readKey` and `getSigningKey()` under FIPS without touching OpenSSL primitives directly — though I should also check whether the test actually needs an RSA key at all, since its real purpose is verifying that `_readGpgKey` warns when `getSigningKey()` throws.\n\nThere are several reasons `getSigningKey()` could throw: a key too weak under `minRSABits`, a missing signing-capable subkey or flags, or an unsupported algorithm — but given the product's stated intent around checking key flags and strength, this test case is specifically about weak key strength. I'm weighing generating a static armored 1024-bit RSA fixture locally with openpgp, but I need to trace through openpgp v6's internals to confirm `getSigningKey()`'s call into `verifyPrimaryKey()` and signature verification doesn't trip any FIPS-restricted crypto operations.\n\nI'm trying to recall whether that function throws \"Key is insufficiently secure\" for weak RSA keys, and I'm second-guessing my memory of the exact v6 internals for verifying the primary key and self-signatures, revocation, and expiration checks. Since I'm not confident about the precise implementation details, I should avoid speculating further and instead verify against the actual source.\n\nRather than keep guessing at the crypto internals, testing empirically seems smarter -- maybe running with FIPS mode enabled, though that's likely unavailable in this environment. I'm reconsidering whether the fixture-based approach is even the right test strategy here, since what really matters is confirming that `_readGpgKey` returns the key and logs a warning when `getSigningKey()` rejects it, and I'm wondering if there's a simpler static fixture that triggers that warning path without needing real crypto at all.\n\nThe existing `testGpgKey` fixture works fine under FIPS for the \"without warning\" case since it's not in the failure list, meaning a 2048-bit key's verification path succeeds under FIPS. For a weak 1024-bit key, `checkKeyStrength` throws before any crypto runs, so I need to figure out whether `getSigningKey` on the good key actually exercises signature verification through `verifyPrimaryKey`.\n\nEither `checkKeyStrength` throws first for a weak key, or verification is attempted and either succeeds via pure-JS fallback or throws — all paths lead to the warning being triggered. So a static 1024-bit fixture should be safe to test in normal mode, and FIPS can only make failure more likely, which is exactly what the test expects.\n\nCould FIPS cause `readKey` itself to throw instead? That function is pure parsing (MPI parsing), with no OpenSSL involvement, and it doesn't check key strength — so that path should be fine. Though I should consider whether fingerprint computation (SHA-1 for v4 keys) could interact with FIPS restrictions somehow.\n\nActually, SHA-1 is still approved under FIPS for non-signature uses, and Node's FIPS mode allows `crypto.createHash('sha1')`. More importantly, openpgp v6 appears to use its own pure-JS hashing library (noble-hashes) rather than WebCrypto, so FIPS mode in Node shouldn't even come into play for fingerprint calculation — which matters since the existing test key is a v4 key relying on SHA-1 fingerprints.\n\nSo the actual fix is to generate a static armored 1024-bit RSA public key and commit it as a fixture. I should check if openpgp is available in node_modules to generate it. Node's WebCrypto in non-FIPS mode should allow 1024-bit RSA since it only requires modulusLength >= 512 and a multiple of 8, so I'll try generating the key that way — though an ECC key might be a cleaner alternative worth considering too.\n\nActually, using a different algorithm would test the wrong dimension — the product comment specifically references \"key flags and primary key algorithm and strength,\" and testing strength is exactly what the other PR added, so I should keep the weak-RSA approach rather than switching dimensions. I also want to confirm the warning is triggered by the default minRSABits of 2047 in the product's getSigningKey() call when no config is passed. Now I'll write the script to generate this fixture.\n\n\n\nThe investigator's analysis was posted minutes ago, with no newer failures — it's current. Let me verify the key claims empirically.",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; node -e \"const p=require('/home/runner/work/kibana/kibana/node_modules/openpgp/package.json'); console.log(p.version)\"; node -p \"process.version\"; node -p \"require('crypto').getFips?require('crypto').getFips():'n/a'\"",
+          "description": "Check openpgp version and FIPS state"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "6.3.2\nv24.22.1\n\u001b[33m0\u001b[39m",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "Confirmed on openpgp 6.3.2, non-FIPS node. Now I need to generate a static 1024-bit RSA public key fixture and also check the git log for PR #301163 to confirm the context there.\n\n",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; cat > /tmp/gh-aw/agent/genkey.mjs <<'EOF'\nimport * as openpgp from 'openpgp';\nconst { publicKey } = await openpgp.generateKey({\n  type: 'rsa',\n  rsaBits: 1024,\n  userIDs: [{ name: 'Weak Key' }],\n  format: 'armored',\n  date: new Date('2026-10-30T00:00:00Z'),\n  config: { minRSABits: 1024 },\n});\nconst key = await openpgp.readKey({ armoredKey: publicKey });\nconsole.log('KEYID=' + key.getKeyID().toHex());\nconsole.log(publicKey);\nEOF\nnode /tmp/gh-aw/agent/genkey.mjs"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "Exit code 1\nnode:internal/modules/package_json_reader:331\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'openpgp' imported from /tmp/gh-aw/agent/genkey.mjs\n\u001b[90m    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)\u001b[39m\n\u001b[90m    at packageResolve (node:internal/modules/esm/resolve:784:25)\u001b[39m\n\u001b[90m    at moduleResolve (node:internal/modules/esm/resolve:873:18)\u001b[39m\n\u001b[90m    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\u001b[39m\n\u001b[90m    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\u001b[39m\n\u001b[90m    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\u001b[39m\n\u001b[90m    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\u001b[39m\n\u001b[90m    at #resolve (node:internal/modules/esm/loader:687:17)\u001b[39m\n\u001b[90m    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\u001b[39m\n\u001b[90m    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)\u001b[39m {\n  code: \u001b[32m'ERR_MODULE_NOT_FOUND'\u001b[39m\n}\n\nNode.js v24.22.1",
+        "is_error": true
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "git log --oneline -5 -- x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts",
+          "description": "Git history for the test file"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "5320d1c3e [Significant Events] Use DEFAULT_RUN_LIMITS in run quota repository test (#301537)",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "The git log is shallow, showing just one commit, which is fine. I should place the script inside the repo so node can properly resolve the openpgp dependency.\n\n",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; cat > /tmp/gh-aw/agent/genkey.cjs <<'EOF'\n(async () => {\n  const openpgp = require('openpgp');\n  const { publicKey } = await openpgp.generateKey({\n    type: 'rsa',\n    rsaBits: 1024,\n    userIDs: [{ name: 'Weak Key' }],\n    format: 'armored',\n    date: new Date('2026-10-30T00:00:00Z'),\n    config: { minRSABits: 1024 },\n  });\n  const key = await openpgp.readKey({ armoredKey: publicKey });\n  console.log('KEYID=' + key.getKeyID().toHex());\n  console.log(publicKey);\n})();\nEOF\nnode /tmp/gh-aw/agent/genkey.cjs"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "Exit code 1\nnode:internal/modules/cjs/loader:1564\n  const err = new Error(message);\n              ^\n\nError: Cannot find module 'openpgp'\nRequire stack:\n- /tmp/gh-aw/agent/genkey.cjs\n\u001b[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\u001b[39m\n\u001b[90m    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\u001b[39m\n\u001b[90m    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\u001b[39m\n\u001b[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1341:5)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.require (node:internal/modules/cjs/loader:1674:12)\u001b[39m\n\u001b[90m    at require (node:internal/modules/helpers:157:16)\u001b[39m\n    at /tmp/gh-aw/agent/genkey.cjs:2:19\n    at Object.<anonymous> (/tmp/gh-aw/agent/genkey.cjs:14:3) {\n  code: \u001b[32m'MODULE_NOT_FOUND'\u001b[39m,\n  requireStack: [ \u001b[32m'/tmp/gh-aw/agent/genkey.cjs'\u001b[39m ]\n}\n\nNode.js v24.22.1",
+        "is_error": true
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; export NODE_PATH=\"/home/runner/work/kibana/kibana/node_modules\"; node /tmp/gh-aw/agent/genkey.cjs",
+          "description": "Generate 1024-bit RSA fixture key"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "KEYID=d0ae43b212f57556\n-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nxo0EauPeAAEEALkukURtOwM52q+w1v/u5xusufo6cOAjf26XspT+gVyblTuQ\n7hjv1r6HquZ8uQl1S2N+MdSQdUgNRAFkvt7QAzkhRBPCtnocrXYPpQ+Zlk9i\nDKb28AB/sz/4bjGso79HpbOhilJ2VgTfn0RivlRIvX69LalB0yDXEhBaaoKo\nPjElABEBAAHNCFdlYWsgS2V5wsBRBBMBCgCFBYJq494AAwsJBwkQ0K5DshL1\ndVZFFAAAAAAAHAAgc2FsdEBub3RhdGlvbnMub3BlbnBncGpzLm9yZ6z+nghp\nxHYV0UVX4ZO/340vikb0+E73rnOa9OKdvFXfBRUKCA4MBBYAAgECGQECmwMC\nHgEWIQSLfWvxJsP/u9GJu23QrkOyEvV1VgAAGjgEALY2JMBw8N/uA7j/Ttfh\nUeGfdJGIimq7LqCHw84RSVSwe71Hvjaj44jQ1ltxU5l9oWgPoIcgYMYQ30T/\nKG2Q3DYOgWCNDI5Dg3lEPRaXAiYk/KZG/0IAnKfL+1I6jYUBt1j96d2rCJ/F\nn0nGmD5X/Jj6HkjLKYkK4azGq5Xo78GLzo0EauPeAAEEAKiGnCXqB7qcmyBb\nMCY8FtUsd8d2Q5SYey810KwnjkFRuPHAczx7pWltyqikExGPR2Eei5dcaK2f\n1oAx1L0wm1VALUrSfDKUVFkG6HRtZbtFLcDNkYtutgN2KoCJyL7GVrxp3/SX\n5zokQAof7kLo0fjQcShOU4fVaxt5HShKEVtlABEBAAHCwDwEGAEKAHAFgmrj\n3gAJENCuQ7IS9XVWRRQAAAAAABwAIHNhbHRAbm90YXRpb25zLm9wZW5wZ3Bq\ncy5vcmctFG1JEm9KBIvBBBIGxirzBUurX4No8LDkBVeTAYku/wKbDBYhBIt9\na/Emw/+70Ym7bdCuQ7IS9XVWAABO0gQAttLHIdWd0eVoravDVYcrOWAn4/g2\n4O+0wopo8EROYCv7xLPEokP++6G387MCz7Y7llleifPHppuOroXIVJZRVTl9\ncBcgVgBeYCqDehQbk+4xrnRkUXa0q3KzRlt9+uQ/i7yQMEDevGe1S9dkCg3O\n0vldKmYTlu2Z2K9idPE/KvY=\n=WR+/\n-----END PGP PUBLIC KEY BLOCK-----",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I notice this generated key uses a salt notation with no Version header, consistent with a v4 key using salted signatures under the openpgp v6 default — that seems fine. But I'm now wondering about a potential issue: the self-signature on this key relies on RSA-1024, which could cause problems when the signing key gets verified later.\n\nI should actually test this empirically by writing the fixture and running it, but first I want to critically assess whether a static fixture is the right fix. Committing a 1024-bit public key (no private key) as a test fixture seems acceptable since the existing file already includes a public key block. I'm also weighing alternatives — passing a minRSABits config isn't viable since the product doesn't accept config, and mocking getSigningKey to throw would be awkward since the key object is created internally via dynamic import, making it hard to spy on directly.\n\nMocking the entire openpgp module would just test the mock rather than real behavior, so the static fixture is still the better choice since it preserves actual openpgp parsing and full FIPS coverage. This also lets me drop the top-level openpgp import from the test, since it's only used once, which is a nice cleanup given the product deliberately lazy-loads openpgp to avoid breaking in browser environments. Now I'm checking whether this generated key will actually parse correctly under readKey and FIPS conditions.\n\nI'm reassured by the fact that an existing passing test already uses a v4 RSA-2048 key with readKey on kibana-fips, since the fingerprint hashing (SHA-1) and packet parsing are pure JS regardless of modulus size. My remaining concern is whether getSigningKey() can verify the self-signature on a 1024-bit key if openpgp tries to use WebCrypto's RSA verify under FIPS restrictions.\n\nIf that verification throws under FIPS due to the weak key, the product's try/catch logs a warning — satisfying both test assertions that key is defined and warn was called. The last edge case to rule out is whether openpgp's pure-JS fallback might actually succeed in verifying the self-signature without applying key strength checks, which could change whether getSigningKey throws at all.\n\nBut since the same code path works in non-FIPS mode with a runtime-generated 1024-bit key, the warning path is already reliably reached there, and FIPS mode only introduces more opportunities for throws, not fewer. I'm confident the fix holds, so now I'll apply the patch, formatting the new test fixture to match the existing file's indentation style within the template literal.\n\n\n\nRoot cause confirmed. Now let me apply the fix — replace the runtime keygen with a static fixture.",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "git checkout -b fix/flaky-301939-static-weak-gpg-key-fixture && git branch --show-current",
+          "description": "Create fix branch"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "Switched to a new branch 'fix/flaky-301939-static-weak-gpg-key-fixture'\nfix/flaky-301939-static-weak-gpg-key-fixture",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "Edit",
+        "content": {
+          "replace_all": false,
+          "file_path": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts",
+          "old_string": "import { readFile } from 'fs/promises';\n\nimport * as openpgp from 'openpgp';\nimport { loggingSystemMock } from '@kbn/core-logging-server-mocks';",
+          "new_string": "import { readFile } from 'fs/promises';\n\nimport { loggingSystemMock } from '@kbn/core-logging-server-mocks';"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "The file /home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts has been updated successfully. (file state is current in your context — no need to Read it back)",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I'll add a static weak key fixture right after the existing `testGpgKey`/`testGpgKeyFileContent` pair, mirroring that same pattern with `weakGpgKey` and `weakGpgKeyFileContent`, and use it in place of the keygen call.\n\n",
+      "action": {
+        "tool": "Edit",
+        "content": {
+          "replace_all": false,
+          "file_path": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts",
+          "old_string": "const testGpgKeyFileContent = Buffer.from(testGpgKey);\nconst mockGetConfig = jest.fn();",
+          "new_string": "const testGpgKeyFileContent = Buffer.from(testGpgKey);\n\n// RSA keys shorter than 2047 bits are rejected by openpgp's default config\nconst weakGpgKey = `\n-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nxo0EauPeAAEEALkukURtOwM52q+w1v/u5xusufo6cOAjf26XspT+gVyblTuQ\n7hjv1r6HquZ8uQl1S2N+MdSQdUgNRAFkvt7QAzkhRBPCtnocrXYPpQ+Zlk9i\nDKb28AB/sz/4bjGso79HpbOhilJ2VgTfn0RivlRIvX69LalB0yDXEhBaaoKo\nPjElABEBAAHNCFdlYWsgS2V5wsBRBBMBCgCFBYJq494AAwsJBwkQ0K5DshL1\ndVZFFAAAAAAAHAAgc2FsdEBub3RhdGlvbnMub3BlbnBncGpzLm9yZ6z+nghp\nxHYV0UVX4ZO/340vikb0+E73rnOa9OKdvFXfBRUKCA4MBBYAAgECGQECmwMC\nHgEWIQSLfWvxJsP/u9GJu23QrkOyEvV1VgAAGjgEALY2JMBw8N/uA7j/Ttfh\nUeGfdJGIimq7LqCHw84RSVSwe71Hvjaj44jQ1ltxU5l9oWgPoIcgYMYQ30T/\nKG2Q3DYOgWCNDI5Dg3lEPRaXAiYk/KZG/0IAnKfL+1I6jYUBt1j96d2rCJ/F\nn0nGmD5X/Jj6HkjLKYkK4azGq5Xo78GLzo0EauPeAAEEAKiGnCXqB7qcmyBb\nMCY8FtUsd8d2Q5SYey810KwnjkFRuPHAczx7pWltyqikExGPR2Eei5dcaK2f\n1oAx1L0wm1VALUrSfDKUVFkG6HRtZbtFLcDNkYtutgN2KoCJyL7GVrxp3/SX\n5zokQAof7kLo0fjQcShOU4fVaxt5HShKEVtlABEBAAHCwDwEGAEKAHAFgmrj\n3gAJENCuQ7IS9XVWRRQAAAAAABwAIHNhbHRAbm90YXRpb25zLm9wZW5wZ3Bq\ncy5vcmctFG1JEm9KBIvBBBIGxirzBUurX4No8LDkBVeTAYku/wKbDBYhBIt9\na/Emw/+70Ym7bdCuQ7IS9XVWAABO0gQAttLHIdWd0eVoravDVYcrOWAn4/g2\n4O+0wopo8EROYCv7xLPEokP++6G387MCz7Y7llleifPHppuOroXIVJZRVTl9\ncBcgVgBeYCqDehQbk+4xrnRkUXa0q3KzRlt9+uQ/i7yQMEDevGe1S9dkCg3O\n0vldKmYTlu2Z2K9idPE/KvY=\n=WR+/\n-----END PGP PUBLIC KEY BLOCK-----\n`;\nconst weakGpgKeyFileContent = Buffer.from(weakGpgKey);\n\nconst mockGetConfig = jest.fn();"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "The file /home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts has been updated successfully. (file state is current in your context — no need to Read it back)",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "Edit",
+        "content": {
+          "replace_all": false,
+          "file_path": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts",
+          "old_string": "    // RSA keys shorter than 2047 bits are rejected by openpgp's default config\n    const { publicKey: weakKey } = await openpgp.generateKey({\n      type: 'rsa',\n      rsaBits: 1024,\n      userIDs: [{ name: 'Weak Key' }],\n      config: { minRSABits: 1024 },\n    });\n    mockedReadFile.mockResolvedValue(Buffer.from(weakKey));",
+          "new_string": "    mockedReadFile.mockResolvedValue(weakGpgKeyFileContent);"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "The file /home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts has been updated successfully. (file state is current in your context — no need to Read it back)",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I realize the 25-run flakiness loop doesn't apply since this failure is deterministic under FIPS and won't reproduce in a non-FIPS environment locally, so I'll note that explicitly as \"Not verified locally.\" Still, I should confirm the patched test passes and that the assertion logic checks out statically.\n\nI'll also try running with `node --enable-fips` to see if the FIPS provider is actually available on this runner — worth attempting since it would give much stronger verification than static reasoning alone.\n\n",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; node scripts/jest x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts 2>&1 | tail -30",
+          "description": "Run the patched test",
+          "timeout": 600000
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": " \u001b[34minfo\u001b[39m node scripts/jest x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts --config /home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/jest.config.js\n\u001b[0m\u001b[7m\u001b[1m\u001b[32m PASS \u001b[39m\u001b[22m\u001b[27m\u001b[0m \u001b[2mx-pack/platform/plugins/shared/fleet/server/services/epm/packages/\u001b[22m\u001b[1mpackage_verification.test.ts\u001b[22m (\u001b[0m\u001b[1m\u001b[41m8.918 s\u001b[49m\u001b[22m\u001b[0m)\n  getGpgKeyOrUndefined\n    \u001b[32m✓\u001b[39m \u001b[2mshould cache the gpg key after reading file once (59 ms)\u001b[22m\n  _readGpgKey\n    \u001b[32m✓\u001b[39m \u001b[2mshould return undefined if the key file isnt configured\u001b[22m\n    \u001b[32m✓\u001b[39m \u001b[2mshould return undefined if there is an error reading the file (1 ms)\u001b[22m\n    \u001b[32m✓\u001b[39m \u001b[2mshould return the key without warning if it can be used for verification (3 ms)\u001b[22m\n    \u001b[32m✓\u001b[39m \u001b[2mshould return the key and warn if it cannot be used for verification (2 ms)\u001b[22m\n\n\u001b[1mTest Suites: \u001b[22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m, 1 total\n\u001b[1mTests:       \u001b[22m\u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m, 5 total\n\u001b[1mSnapshots:   \u001b[22m0 total\n\u001b[1mTime:\u001b[22m        9.237 s\n\u001b[2mRan all test suites\u001b[22m\u001b[2m matching \u001b[22m/x-pack\\/platform\\/plugins\\/shared\\/fleet\\/server\\/services\\/epm\\/packages\\/package_verification.test.ts/i\u001b[2m.\u001b[22m",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "All 5 tests pass, and the weak-key test now runs in 2ms instead of generating a key the slow way. Next I want to actually verify this under FIPS mode, so I'll write a standalone script mimicking the product's weak-key handling and run it with --enable-fips.\n\n\n\nTest passes. Now let me try to verify the behavior actually holds under FIPS.",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; export NODE_PATH=\"/home/runner/work/kibana/kibana/node_modules\"; cat > /tmp/gh-aw/agent/fipscheck.cjs <<'EOF'\n(async () => {\n  const fs = require('fs');\n  const openpgp = require('openpgp');\n  console.log('fips=' + require('crypto').getFips());\n  const src = fs.readFileSync('/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts', 'utf8');\n  const armored = src.slice(src.indexOf('-----BEGIN PGP PUBLIC KEY BLOCK-----', src.indexOf('weakGpgKey')), src.indexOf('-----END PGP PUBLIC KEY BLOCK-----', src.indexOf('weakGpgKey')) + 33);\n  const key = await openpgp.readKey({ armoredKey: armored });\n  console.log('readKey ok, keyID=' + key.getKeyID().toHex());\n  try {\n    await key.getSigningKey();\n    console.log('getSigningKey RESOLVED -> no warning (test would FAIL)');\n  } catch (e) {\n    console.log('getSigningKey threw -> warning path: ' + e.message);\n  }\n})().catch((e) => { console.log('FATAL ' + e.message); process.exit(1); });\nEOF\necho \"--- non-fips ---\"; node /tmp/gh-aw/agent/fipscheck.cjs\necho \"--- fips ---\"; node --enable-fips /tmp/gh-aw/agent/fipscheck.cjs 2>&1 | tail -5",
+          "description": "Verify key parse + getSigningKey under FIPS and non-FIPS"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "--- non-fips ---\nfips=0\nFATAL Misformed armored text\n--- fips ---\nnode: --enable-fips requires an active OpenSSL provider named \"fips\". FIPS mode is configured through OpenSSL; see https://nodejs.org/api/crypto.html#fips-mode",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "My armor-extraction slicing logic was broken, so I should just read the key from a literal instead. Also, this runner doesn't have FIPS OpenSSL support, so I can't verify locally under FIPS — that needs to go under \"Not verified locally.\" The Jest test already confirms the readKey plus warning path works, so I don't need to redo that parse check from scratch.\n\nLet me do a quick sanity check with proper armor extraction to confirm the warning message appears correctly, and verify the key is actually 1024-bit RSA.\n\n",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; export NODE_PATH=\"/home/runner/work/kibana/kibana/node_modules\"; cat > /tmp/gh-aw/agent/keyinfo.cjs <<'EOF'\n(async () => {\n  const fs = require('fs');\n  const openpgp = require('openpgp');\n  const src = fs.readFileSync('/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts', 'utf8');\n  const start = src.indexOf('const weakGpgKey = `');\n  const armored = src.slice(src.indexOf('-----BEGIN', start), src.indexOf('-----END PGP PUBLIC KEY BLOCK-----', start) + '-----END PGP PUBLIC KEY BLOCK-----'.length);\n  const key = await openpgp.readKey({ armoredKey: armored });\n  console.log('keyID', key.getKeyID().toHex(), '| algo', key.getAlgorithmInfo());\n  try { await key.getSigningKey(); console.log('NO WARNING - BAD'); }\n  catch (e) { console.log('throws:', e.message); }\n})().catch((e) => { console.log('FATAL', e.message); process.exit(1); });\nEOF\nnode /tmp/gh-aw/agent/keyinfo.cjs",
+          "description": "Inspect fixture key strength and signing-key rejection"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "keyID d0ae43b212f57556 | algo { algorithm: \u001b[32m'rsaEncryptSign'\u001b[39m, bits: \u001b[33m1024\u001b[39m }\nthrows: Could not verify primary key: RSA keys shorter than 2047 bits are considered too weak.",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "I've confirmed the 1024-bit RSA fixture gets rejected by `getSigningKey()` with the same strength error as the runtime-generated key, and the rejection occurs purely in the config check before any crypto primitive is invoked—stronger proof of FIPS-safety than the \"degrades gracefully\" argument since the throw happens pre-verify. Now I need to run lint and check whether anything else in the repo depends on this behavior.\n\nI should also check `package_verification_signature.test.ts`, which supposedly uses 2048-bit keys and works fine under FIPS, and grep for any other `generateKey` calls with rsaBits under 2048 that could break the same way—worth fixing beyond just the reported test.\n\n\n\nConfirmed: rejection happens in `checkKeyStrength` — a pure bit-length check, before any crypto primitive, so it's FIPS-safe. Let me check for sibling occurrences and lint.",
+      "action": {
+        "tool": "Grep",
+        "content": {
+          "pattern": "rsaBits|generateKey\\(\\{",
+          "glob": "**/*.{ts,tsx,js}",
+          "output_mode": "content",
+          "-C": 2
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-51-\n/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-52-  beforeAll(async () => {\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts:53:    const generated = await openpgp.generateKey({\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-54-      type: 'rsa',\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts:55:      rsaBits: 2048,\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-56-      userIDs: [{ name: 'Test Signing Key', email: 'test@example.com' }],\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-57-      format: 'object',\n--\n/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-93-\n/home/runner/work/kibana/kibana/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-94-  it('should return unverified if the signature was made by another key', async () => {\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts:95:    const other = await openpgp.generateKey({\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-96-      type: 'rsa',\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts:97:      rsaBits: 2048,\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-98-      userIDs: [{ name: 'Other Key' }],\nx-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification_signature.test.ts-99-      format: 'object',",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "Confirming the other key generation file uses 2048 bits already, so it's unaffected—the 1024-bit keygen was the only sub-2048 instance in the repo, and that fix is complete. Now I'll run the linter.\n\n\n\nOnly sibling keygens are 2048-bit (FIPS-allowed) — the 1024-bit call was the sole offender repo-wide. Now lint:",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "export PATH=\"$KBN_NODE_BIN:$PATH\"; node scripts/eslint x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts 2>&1 | tail -20",
+          "description": "Lint changed file",
+          "timeout": 600000
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": " \u001b[32msucc\u001b[39m [oxlint] 1 files linted successfully\n✅ no eslint errors found",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "Lint's clean, so now I want to check the diff before committing. I'm also second-guessing the 25-run flakiness loop guidance here—this failure is a deterministic FIPS issue, not a flake, so running it locally wouldn't even reproduce the problem since it's non-FIPS; the loop would just pass 25/25 without validating the fix.\n\nThe instructions actually cover this case: if a test can't fail on the unpatched baseline, a clean post-fix loop proves nothing, and I should note it as \"Not verified locally\" rather than burn time repeating a check whose inputs haven't changed. Since the fixture is static and deterministic by construction, one run is sufficient confirmation. I'll skip the loop and the runtime table, note this in the PR, and move on to reviewing the diff.\n\n",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "git --no-pager diff",
+          "description": "Review the diff"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "diff --git a/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts b/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts\nindex 37c788234..e07140610 100644\n--- a/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts\n+++ b/x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts\n@@ -7,7 +7,6 @@\n \n import { readFile } from 'fs/promises';\n \n-import * as openpgp from 'openpgp';\n import { loggingSystemMock } from '@kbn/core-logging-server-mocks';\n \n const mockLoggerFactory = loggingSystemMock.create();\n@@ -49,6 +48,35 @@ qPDlGRlOgVTd9xUfHFkzB52c70E=\n -----END PGP PUBLIC KEY BLOCK-----\n `;\n const testGpgKeyFileContent = Buffer.from(testGpgKey);\n+\n+// RSA keys shorter than 2047 bits are rejected by openpgp's default config\n+const weakGpgKey = `\n+-----BEGIN PGP PUBLIC KEY BLOCK-----\n+\n+xo0EauPeAAEEALkukURtOwM52q+w1v/u5xusufo6cOAjf26XspT+gVyblTuQ\n+7hjv1r6HquZ8uQl1S2N+MdSQdUgNRAFkvt7QAzkhRBPCtnocrXYPpQ+Zlk9i\n+DKb28AB/sz/4bjGso79HpbOhilJ2VgTfn0RivlRIvX69LalB0yDXEhBaaoKo\n+PjElABEBAAHNCFdlYWsgS2V5wsBRBBMBCgCFBYJq494AAwsJBwkQ0K5DshL1\n+dVZFFAAAAAAAHAAgc2FsdEBub3RhdGlvbnMub3BlbnBncGpzLm9yZ6z+nghp\n+xHYV0UVX4ZO/340vikb0+E73rnOa9OKdvFXfBRUKCA4MBBYAAgECGQECmwMC\n+HgEWIQSLfWvxJsP/u9GJu23QrkOyEvV1VgAAGjgEALY2JMBw8N/uA7j/Ttfh\n+UeGfdJGIimq7LqCHw84RSVSwe71Hvjaj44jQ1ltxU5l9oWgPoIcgYMYQ30T/\n+KG2Q3DYOgWCNDI5Dg3lEPRaXAiYk/KZG/0IAnKfL+1I6jYUBt1j96d2rCJ/F\n+n0nGmD5X/Jj6HkjLKYkK4azGq5Xo78GLzo0EauPeAAEEAKiGnCXqB7qcmyBb\n+MCY8FtUsd8d2Q5SYey810KwnjkFRuPHAczx7pWltyqikExGPR2Eei5dcaK2f\n+1oAx1L0wm1VALUrSfDKUVFkG6HRtZbtFLcDNkYtutgN2KoCJyL7GVrxp3/SX\n+5zokQAof7kLo0fjQcShOU4fVaxt5HShKEVtlABEBAAHCwDwEGAEKAHAFgmrj\n+3gAJENCuQ7IS9XVWRRQAAAAAABwAIHNhbHRAbm90YXRpb25zLm9wZW5wZ3Bq\n+cy5vcmctFG1JEm9KBIvBBBIGxirzBUurX4No8LDkBVeTAYku/wKbDBYhBIt9\n+a/Emw/+70Ym7bdCuQ7IS9XVWAABO0gQAttLHIdWd0eVoravDVYcrOWAn4/g2\n+4O+0wopo8EROYCv7xLPEokP++6G387MCz7Y7llleifPHppuOroXIVJZRVTl9\n+cBcgVgBeYCqDehQbk+4xrnRkUXa0q3KzRlt9+uQ/i7yQMEDevGe1S9dkCg3O\n+0vldKmYTlu2Z2K9idPE/KvY=\n+=WR+/\n+-----END PGP PUBLIC KEY BLOCK-----\n+`;\n+const weakGpgKeyFileContent = Buffer.from(weakGpgKey);\n+\n const mockGetConfig = jest.fn();\n jest.mock('../../app_context', () => ({\n   appContextService: {\n@@ -102,14 +130,7 @@ describe('_readGpgKey', () => {\n     expect(mockLogger.warn).not.toHaveBeenCalled();\n   });\n   it('should return the key and warn if it cannot be used for verification', async () => {\n-    // RSA keys shorter than 2047 bits are rejected by openpgp's default config\n-    const { publicKey: weakKey } = await openpgp.generateKey({\n-      type: 'rsa',\n-      rsaBits: 1024,\n-      userIDs: [{ name: 'Weak Key' }],\n-      config: { minRSABits: 1024 },\n-    });\n-    mockedReadFile.mockResolvedValue(Buffer.from(weakKey));\n+    mockedReadFile.mockResolvedValue(weakGpgKeyFileContent);\n     mockGetConfig.mockReturnValue({ packageVerification: { gpgKeyPath: 'somePath' } });\n \n     const key = await _readGpgKey();",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "The diff looks clean and minimal — I kept the original comment, just relocated it to the fixture, which still usefully explains why the fixture is weak. Time to commit.\n\n\n\nDiff is minimal and clean. Committing:",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "git add x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts && git status --short && git commit -q -F- <<'EOF'\n[Fleet] Use a static weak-key fixture instead of generating one at runtime\n\nThe `_readGpgKey` weak-key test generated a 1024-bit RSA key with\n`openpgp.generateKey`, which FIPS-mode node rejects outright\n(`modulusLength must be at least 2048`), so it failed on every\nkibana-fips run. Replace the runtime keygen with a committed armored\n1024-bit public key so the test performs no key generation at all.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\nEOF\ngit --no-pager log --oneline -1",
+          "description": "Commit the fix"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "M  x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts\n625856fd4 [Fleet] Use a static weak-key fixture instead of generating one at runtime",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "Now opening the PR:",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "cat > /tmp/gh-aw/agent/pr-body.md <<'EOF'\nFixes #301939\n\n### Summary\n\n- `_readGpgKey`'s weak-key test called `openpgp.generateKey({ type: 'rsa', rsaBits: 1024 })` at runtime. FIPS-mode node rejects that outright (`algorithm.modulusLength must be at least 2048`), so the test failed on **every** `kibana-fips` run — it is deterministic there, not flaky.\n- Replaced the runtime keygen with a committed armored 1024-bit RSA public key fixture, declared next to the existing `testGpgKey`. The test now performs no key generation at all.\n- Coverage is unchanged, including on FIPS: `readKey` is pure MPI parsing, and `getSigningKey()` still rejects the key for the same reason — verified locally to throw `Could not verify primary key: RSA keys shorter than 2047 bits are considered too weak.`\n\n### Relevant history\n\n- #301163: added this `_readGpgKey` weak-key test case with the inline 1024-bit `generateKey` call; the first `kibana-fips` failure landed the next day. Its sibling `package_verification_signature.test.ts` generates `rsaBits: 2048`, which is why only the weak-key case broke.\n\n### Context\n\n- Follows the [failed-test investigator's proposed fix](https://github.com/elastic/kibana/issues/301939#issuecomment-6520161429) (static fixture over a `getFips()` guard, which would have dropped the coverage on FIPS).\n- The investigator argued the fixture is FIPS-safe because openpgp's RSA `verify()` falls back to pure JS. Locally the argument turns out to be stronger than that: the rejection happens in `checkKeyStrength` inside `verifyPrimaryKey`, a plain bit-length comparison against `minRSABits`, so **no OpenSSL primitive is reached on the rejection path at all**. Key *generation* is the only unguarded primitive, and this patch removes it.\n- Grepped the repo for other sub-2048 `rsaBits` usages: there are none. The two remaining `openpgp.generateKey` calls (`package_verification_signature.test.ts`) both use 2048, which FIPS permits, so they are not implicated.\n- All three reported failures hit the same line, across `kibana-fips` builds [2397](https://buildkite.com/elastic/kibana-fips/builds/2397) and [2400](https://buildkite.com/elastic/kibana-fips/builds/2400) on `main`, within ~15 minutes of each other.\n- Side benefit: the test no longer imports `openpgp` at module scope, and the weak-key case dropped from a multi-second keygen to 2 ms.\n\n<details>\n<summary>Verification</summary>\n\n#### Verified locally\n\n- ✅ Passed: `node scripts/eslint x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts`\n- ✅ Passed: `node scripts/jest x-pack/platform/plugins/shared/fleet/server/services/epm/packages/package_verification.test.ts` — all 5 tests pass\n- ✅ Passed: parsed the committed fixture with openpgp 6.3.2 and confirmed `getAlgorithmInfo()` reports `{ algorithm: 'rsaEncryptSign', bits: 1024 }`, and that `getSigningKey()` rejects with the key-strength error the test's warning assertion depends on\n\n#### Not verified locally\n\n- **Not run under FIPS.** This runner has no FIPS OpenSSL provider (`node --enable-fips` fails with `requires an active OpenSSL provider named \"fips\"`), so the original failure cannot be reproduced here and the fix cannot be confirmed end to end against FIPS. The reasoning that it holds is: the patch's only crypto call paths are `readKey` (pure parsing, already exercised on FIPS today by the sibling `testGpgKey` case, which is green) and `getSigningKey()` (throws at the pre-crypto bit-length check). FIPS can only make `getSigningKey()` *more* likely to throw, which is exactly what the test asserts. The `kibana-fips` pipeline on this PR is the real confirmation.\n- No flaky-runner loop was run: this is a deterministic FIPS-only failure rather than a timing flake, so repeated non-FIPS runs would pass regardless and prove nothing.\n\n</details>\n\n> [!IMPORTANT]\n> Requested by @kibanamachine. The flaky test runner may verify the PR, but the owning **team is responsible the next steps**:\n>\n> - Review and merge it (update the branch or add missing labels if needed)\n> - Make changes (check out the branch locally, or ask `@copilot` if Copilot is enabled on your account)\n> - Close it if it is not worth shipping (share feedback in #kibana-qa)\nEOF\njq -Rs '{title: \"[Fleet] Use a static weak-key fixture instead of generating one at runtime\", branch: \"fix/flaky-301939-static-weak-gpg-key-fixture\", body: .}' /tmp/gh-aw/agent/pr-body.md > /tmp/gh-aw/agent/pr-payload.json && echo ok",
+          "description": "Build PR payload"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "ok",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "The requester here is kibanamachine, which the rule says counts as a bot-like account, so I need to omit the \"Requested by\" mention entirely from the IMPORTANT block.\n\n\n\nThe requester is `kibanamachine` — per the mention rule I must drop the \"Requested by\" line. Fixing:",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "cd /tmp/gh-aw/agent && python3 - <<'EOF'\nimport io\np='/tmp/gh-aw/agent/pr-body.md'\ns=io.open(p,encoding='utf-8').read()\nold=\"> [!IMPORTANT]\\n> Requested by @kibanamachine. The flaky test runner may verify the PR, but the owning **team is responsible the next steps**:\"\nnew=\"> [!IMPORTANT]\\n> The flaky test runner may verify the PR, but the owning **team is responsible the next steps**:\"\nassert old in s\nio.open(p,'w',encoding='utf-8').write(s.replace(old,new))\nprint('patched')\nEOF\ngrep -c \"Requested by\" /tmp/gh-aw/agent/pr-body.md || echo \"no Requested-by line remains\"",
+          "description": "Remove bot requester mention from PR body"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "patched\n0\nno Requested-by line remains\nShell cwd was reset to /home/runner/work/kibana/kibana",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "jq -Rs '{title: \"[Fleet] Use a static weak-key fixture instead of generating one at runtime\", branch: \"fix/flaky-301939-static-weak-gpg-key-fixture\", body: .}' /tmp/gh-aw/agent/pr-body.md | safeoutputs create_pull_request .",
+          "description": "Create the draft PR"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "[info] [safeoutputs] Bridge invoked: argumentCount=1\n[info] [safeoutputs] Stdin captured: 4387 bytes\n[info] [safeoutputs] Calling tool 'create_pull_request' (4373 argument bytes)\n[info] [safeoutputs] MCP initialize: POST http://awmg-mcpg:8080/mcp/safeoutputs\n[info] [safeoutputs] MCP initialize: status=200, sessionId=IKAVU6SO..., elapsed=20ms\n[info] [safeoutputs] MCP notifications/initialized\n[info] [safeoutputs] MCP notifications/initialized: done (5ms)\n[info] [safeoutputs] MCP keepalive started (interval=10000ms)\n[info] [safeoutputs] MCP tools/call: tool=create_pull_request, argumentBytes=4373\n[info] [safeoutputs] MCP tools/call: status=200, elapsed=226ms\n[info] [safeoutputs] MCP keepalive stopped\n[info] [safeoutputs] Tool call complete: total=252ms\n{\"result\":\"success\",\"patch\":{\"path\":\"/tmp/gh-aw/aw-fix-flaky-301939-static-weak-gpg-key-fixture.patch\",\"size\":3888,\"lines\":86}}\n[info] [safeoutputs] Tool output: 127 chars",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "PR created. Now posting the outcome comment and removing the label:",
+      "action": {
+        "tool": "Bash",
+        "content": {
+          "command": "cat > /tmp/gh-aw/agent/comment.md <<'EOF'\n### ➡️ A fix PR is ready for review: %%FIX_PR_URL%%\n\nThe PR replaces the weak-key test's runtime 1024-bit `openpgp.generateKey` call — which FIPS-mode node rejects outright — with a committed armored 1024-bit public key fixture, so the test does no key generation at all.\n\n%%FIX_PR_BADGE%%\nEOF\njq -Rs '{item_number: 301939, body: .}' /tmp/gh-aw/agent/comment.md | safeoutputs add_comment .",
+          "description": "Post outcome comment on issue"
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": "[info] [safeoutputs] Bridge invoked: argumentCount=1\n[info] [safeoutputs] Stdin captured: 345 bytes\n[info] [safeoutputs] Calling tool 'add_comment' (335 argument bytes)\n[info] [safeoutputs] MCP initialize: POST http://awmg-mcpg:8080/mcp/safeoutputs\n[info] [safeoutputs] MCP initialize: status=200, sessionId=6CSMEBFK..., elapsed=20ms\n[info] [safeoutputs] MCP notifications/initialized\n[info] [safeoutputs] MCP notifications/initialized: done (5ms)\n[info] [safeoutputs] MCP keepalive started (interval=10000ms)\n[info] [safeoutputs] MCP tools/call: tool=add_comment, argumentBytes=335\n[info] [safeoutputs] MCP tools/call: status=200, elapsed=29ms\n[info] [safeoutputs] MCP keepalive stopped\n[info] [safeoutputs] Tool call complete: total=55ms\n{\"result\":\"success\",\"temporary_id\":\"aw_EziR3guX\",\"comment\":\"#aw_EziR3guX\"}\n[info] [safeoutputs] Tool output: 74 chars",
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "mcp__safeoutputs__remove_labels",
+        "content": {
+          "labels": [
+            "ai:fix-flaky"
+          ],
+          "item_number": 301939
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":\"success\"}"
+          }
+        ],
+        "is_error": false
+      }
+    },
+    {
+      "thought": "",
+      "action": {
+        "tool": "mcp__safeoutputs__link_fix_pr",
+        "content": {
+          "confirm": true
+        }
+      },
+      "result": {
+        "tool": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":\"success\"}"
+          }
+        ],
+        "is_error": false
+      }
+    },
+    {
+      "thought": "Done. Summary of this run:\n\n**Not a flake — a deterministic FIPS failure.** `package_verification.test.ts:106` called `openpgp.generateKey({ type: 'rsa', rsaBits: 1024 })` at runtime. openpgp v6's RSA generator goes straight to WebCrypto `generateKey` with no fallback, and FIPS-mode node enforces a 2048-bit modulus floor — so it threw `algorithm.modulusLength must be at least 2048` on every `kibana-fips` run.\n\n**Duplicate check:** 19 candidate fixer PRs for `Team:streams-ui`; none touch this root cause (the nearest, #299785, is a Fleet FIPS *FTR navigation* fix, unrelated).\n\n**Fix:** replaced the runtime keygen with a committed armored 1024-bit RSA public key fixture next to the existing `testGpgKey`, and dropped the now-unused module-scope `openpgp` import. 10 lines of test code removed, one fixture constant added.\n\n**Verification — and where I went past the investigator:**\n- Both passed: `node scripts/eslint` and `node scripts/jest` (all 5 tests green; the weak-key case went from a multi-second keygen to 2 ms).\n- The investigator argued the fixture is FIPS-safe because openpgp's `verify()` has a pure-JS fallback. I checked empirically and the real reason is simpler and stronger: `getSigningKey()` throws in `checkKeyStrength` inside `verifyPrimaryKey` — a plain bit-length comparison against `minRSABits` — so **no OpenSSL primitive is reached on the rejection path at all**. Key generation was the only unguarded primitive, and it's gone.\n- Grepped repo-wide for other sub-2048 `rsaBits` usages: none. The two remaining `generateKey` calls both use 2048, which FIPS permits.\n\n**One caveat I could not close, stated plainly in the PR:** this runner has no FIPS OpenSSL provider (`node --enable-fips` fails outright), so I could not reproduce the original failure or confirm the fix end to end under FIPS. The reasoning that it holds is in the PR body; the `kibana-fips` lane on the PR is the real confirmation. I also skipped the 25-run flaky loop deliberately — this is a deterministic FIPS-only failure, not a timing flake, so repeated non-FIPS runs would pass regardless and prove nothing.\n\nThe PR is a draft; `ai:fix-flaky` is removed and the outcome comment is linked to it.",
+      "action": null,
+      "result": null
+    }
+  ]
+}

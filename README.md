@@ -30,7 +30,10 @@ Python 3.10 or later is needed (tested on 3.12). Nothing additional needs to be 
 python scripts/validate_trajectories.py
 ```
 
-Failed tool calls are information about the run itself. One warning among results is expected.
+
+
+All 10 runs should pass. Failed tool calls are information about the run itself, not a fault.
+
 
 ## Layout
 
@@ -62,6 +65,7 @@ draws the same runs in the same order as with the full dataset.
 | `sample.json` | Seed, pool size and the runs drawn, with their status and failed calls |
 | `sources/<owner>/<repo>/<run id>/` | Copies of each run's source files; the checks read these copies |
 | `intermediate/<owner>/<repo>/<run id>/` | For each source file, the lines holding calls, results, thoughts or final answers, as JSON lines |
+| `reference builds/<owner>/<repo>/<run id>/trajectory.json` | A bare trajectory rebuilt from the intermediate files alone |
 
 ## What is checked
 

@@ -5,7 +5,7 @@ dotnet,aspnetcore,.github/workflows/pull-request-review.lock.yml,41894498710,cop
 dotnet,msbuild,.github/workflows/flaky-test-fixer.agent.lock.yml,34971709509,copilot,7,1,pass,,
 aztfmod,terraform-provider-azurecaf,.github/workflows/issue-arborist.lock.yml,38065693750,copilot,6,0,pass,,
 z3prover,z3,.github/workflows/fstar-nfv-audit.lock.yml,42718453732,copilot,5,0,pass,,
-dotnet,fsharp,.github/workflows/repo-assist-scheduled.lock.yml,40149621867,copilot,10,0,warn,,
+dotnet,fsharp,.github/workflows/repo-assist-scheduled.lock.yml,40149621867,copilot,9,0,pass,,
 dotnet,aspnetcore,.github/workflows/issue-triage-agent.lock.yml,41467828303,copilot,3,0,pass,,
 elastic,kibana,.github/workflows/flaky-test-fixer.lock.yml,41038531497,claude,29,3,pass,,
 opsmill,infrahub,.github/workflows/issue-triage-labeler.lock.yml,36757226923,claude,4,0,pass,,

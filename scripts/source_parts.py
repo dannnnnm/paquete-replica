@@ -38,6 +38,12 @@ LOG_PREFIX = re.compile(r"^(\S+Z) \[\w+\] (?:\[[^\]]*\] )?(.*)$")  # Copilot CLI
 GATEWAY_CALL = re.compile(r"\[client\] MCP tool call request, .*?\btool=(\S+?), args=")
 GATEWAY_GUARD = re.compile(r"\[DIFC\] Guard calling backend (\S+) tool (\S+) for metadata")
 FINAL_TOOL = "task_complete"  # Copilot CLI's "I'm done" call
+# Openers of a multi-line process-log block: (line suffix, opening char, closing line).
+# CLI 1.0.52 logs a request as its bare Responses-API `input` array; later CLIs log
+# the request object. Replies are a `{` on its own line.
+WIRE_OPENERS = (("Wire request: {", "{", "}"), ("Making responses request with input: [", "[", "]"))
+# A `******` secret mask that eats the backslash of an escaped quote (`\\"******"`).
+MASKED_QUOTE = re.compile(r'(?<!\\)\*{3,}"')
 
 # Agent-artifact members that hold a trajectory record.
 SESSION_LOG = "agent-session.jsonl"
@@ -307,22 +313,42 @@ def scan_gateway(text: str) -> list[dict]:
     return out
 
 
+def load_masked_json(text: str):
+    """(json.loads(text), masks repaired), or (None, 0). On a parse error the
+    `MASKED_QUOTE` closest before it gets its backslash back, while each repair
+    moves the error forward; only a text that then parses is accepted."""
+    repaired, floor = 0, -1
+    while True:
+        try:
+            return json.loads(text), repaired
+        except json.JSONDecodeError as error:
+            found = [m.end() - 1 for m in MASKED_QUOTE.finditer(text, 0, error.pos + 1) if m.end() - 1 > floor]
+            if not found or repaired >= 1000:
+                return None, 0
+            text = text[:found[-1]] + "\\" + text[found[-1]:]
+            floor, repaired = found[-1] + 1, repaired + 1
+        except ValueError:
+            return None, 0
+
+
 def wire_blocks(text: str):
-    """(timestamp, start line, body) of each pretty-printed request/reply in a process log."""
+    """(timestamp, start line, body) of each pretty-printed request/reply in a process log.
+    A request logged as a bare input array comes back as {"input": [...]}."""
     lines = text.split("\n")
     stamp, i = "", 0
     while i < len(lines):
         m = LOG_PREFIX.match(lines[i].rstrip("\r"))
         body = m.group(2) if m else lines[i].rstrip("\r")
         stamp = m.group(1) if m else stamp
-        if body == "{" or body.endswith("Wire request: {"):
+        opener = ("{", "}") if body == "{" else next(
+            ((o, c) for suffix, o, c in WIRE_OPENERS if body.endswith(suffix)), None)
+        if opener:
             j = i + 1
-            while j < len(lines) and lines[j].rstrip("\r") != "}":
+            while j < len(lines) and lines[j].rstrip("\r") != opener[1]:
                 j += 1
-            try:
-                obj = json.loads("{" + "\n".join(lines[i + 1:j + 1]))
-            except ValueError:
-                obj = None
+            obj, _ = load_masked_json(opener[0] + "\n".join(lines[i + 1:j + 1]))
+            if isinstance(obj, list):
+                obj = {"input": obj}
             if isinstance(obj, dict):
                 yield stamp, i + 1, obj
             i = j

@@ -65,16 +65,16 @@ z3prover,z3,42718453732,copilot,copilot-source,info,wire-requests
 z3prover,z3,42718453732,copilot,cross-source,pass,all 1 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions
 z3prover,z3,42718453732,copilot,failed-calls,info,none of 4 result(s) is a failed call
 z3prover,z3,42718453732,copilot,determinism,pass,re-extraction is identical
-dotnet,fsharp,40149621867,copilot,completeness,pass,"19 call(s) in source, 22 action(s) in trajectory"
-dotnet,fsharp,40149621867,copilot,fidelity,pass,22 action(s) and 5 result(s) equal the source
-dotnet,fsharp,40149621867,copilot,pairing,warn,"1 pairing(s) can't be told from the stream (exact 4, ambiguous 1)"
+dotnet,fsharp,40149621867,copilot,completeness,pass,"19 call(s) in source, 19 action(s) in trajectory"
+dotnet,fsharp,40149621867,copilot,fidelity,pass,19 action(s) and 19 result(s) equal the source
+dotnet,fsharp,40149621867,copilot,pairing,pass,all 19 result(s) sit with their call (by id)
 dotnet,fsharp,40149621867,copilot,thoughts,pass,"all 5 thinking/text block(s) present, in order"
-dotnet,fsharp,40149621867,copilot,dropped-input,pass,"1 gateway guard call(s) in mcp-logs/rpc-messages.jsonl, not the agent's, left out; 17 call(s) with no result: the replies-only log has no outputs, and only MCP calls get one from mcp-logs/rpc-messages.jsonl"
-dotnet,fsharp,40149621867,copilot,flattening,pass,10 step(s) = iterations
+dotnet,fsharp,40149621867,copilot,dropped-input,pass,nothing dropped
+dotnet,fsharp,40149621867,copilot,flattening,pass,9 step(s) = iterations
 dotnet,fsharp,40149621867,copilot,output,pass,"0 item(s), equal to the gh audit created_items, each with its call"
-dotnet,fsharp,40149621867,copilot,copilot-source,info,wire-responses+rpc
-dotnet,fsharp,40149621867,copilot,cross-source,pass,all 5 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions; 1 guard call(s) there correctly left out
-dotnet,fsharp,40149621867,copilot,failed-calls,info,none of 5 result(s) is a failed call
+dotnet,fsharp,40149621867,copilot,copilot-source,info,wire-requests
+dotnet,fsharp,40149621867,copilot,cross-source,pass,all 5 agent MCP call(s) in mcp-logs/rpc-messages.jsonl are actions (3 through a shell bridge); 1 guard call(s) there correctly left out
+dotnet,fsharp,40149621867,copilot,failed-calls,info,none of 19 result(s) is a failed call
 dotnet,fsharp,40149621867,copilot,determinism,pass,re-extraction is identical
 dotnet,aspnetcore,41467828303,copilot,completeness,pass,"3 call(s) in source, 3 action(s) in trajectory"
 dotnet,aspnetcore,41467828303,copilot,fidelity,pass,3 action(s) and 3 result(s) equal the source

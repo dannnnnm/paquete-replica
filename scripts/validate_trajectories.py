@@ -254,6 +254,8 @@ class Source:
     finals: list[tuple[dict, int]] = field(default_factory=list)
     assistant_ids: set = field(default_factory=set)
     malformed_events: list[int] = field(default_factory=list)  # look like events, don't parse
+    mask_repaired: list[int] = field(default_factory=list)  # process-log blocks read after a mask repair
+    skipped_requests: list[int] = field(default_factory=list)  # logged requests a replies-only read left out
     malformed_other: int = 0
     multiline_blocks: int = 0      # a bare "{": pretty-printed JSON spread over lines
     ignored_types: Counter = field(default_factory=Counter)
@@ -590,11 +592,18 @@ def _wire_blocks(src: Source, texts: list[str]) -> list[tuple[str, int, dict]]:
             m = _LOG_PREFIX.match(line)
             body = m.group(2) if m else line
             stamp = m.group(1) if m else stamp
-            if body == "{" or body.endswith("Wire request: {"):
+            opener = ("{", "}") if body == "{" else next(
+                ((o, c) for suffix, o, c in source_parts.WIRE_OPENERS if body.endswith(suffix)), None)
+            if opener:
                 j = i + 1
-                while j < len(lines) and lines[j].rstrip("\r") != "}":
+                while j < len(lines) and lines[j].rstrip("\r") != opener[1]:
                     j += 1
-                obj = _maybe_json("{" + "\n".join(lines[i + 1:j + 1]))
+                # A `******` mask can eat an escaped quote's backslash; repaired here as in the parser.
+                obj, repaired = source_parts.load_masked_json(opener[0] + "\n".join(lines[i + 1:j + 1]))
+                if isinstance(obj, list):
+                    obj = {"input": obj}  # CLI 1.0.52 logs a request as its bare input array
+                if repaired:
+                    src.mask_repaired.append(base + i + 1)
                 if isinstance(obj, dict) and ("messages" in obj or "input" in obj or "choices" in obj):
                     blocks.append((stamp, base + i + 1, obj))
                 elif not isinstance(obj, dict):
@@ -639,6 +648,7 @@ def read_copilot_wire(path: str, texts: list[str], replies_only: bool = False) -
         items = body.get("messages") or body.get("input")
         if isinstance(items, list):
             if replies_only:
+                src.skipped_requests.append(number)
                 continue
             for item in items:
                 if not isinstance(item, dict):
@@ -1170,6 +1180,14 @@ def check_dropped_input(r: Run):
         if rpc.non_call_answers:
             problems.append(f"{len(rpc.non_call_answers)} non-tools/call response(s) attributed to a call "
                             f"(lines {_lines(rpc.non_call_answers)})")
+        if src.mask_repaired:
+            notes.append(f"{len(src.mask_repaired)} process-log block(s) read after restoring the backslash "
+                         f"a ****** secret mask ate (lines {_lines(src.mask_repaired)})")
+        if r.copilot_source == SOURCE_WIRE_RPC and src.skipped_requests:
+            # The parser takes the requests when they yield a call; a replies-only
+            # trajectory beside readable requests means it skipped the better record.
+            problems.append(f"{len(src.skipped_requests)} logged request(s) with the outputs, but the trajectory "
+                            f"came from the replies only (lines {_lines(src.skipped_requests)})")
         if r.copilot_source == SOURCE_WIRE_RPC:
             answered = {x.get("call_id") for _, x in r.traj.results}
             builtin = [c.line for c in src.calls if c.id not in answered]

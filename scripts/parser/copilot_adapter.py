@@ -12,9 +12,10 @@ in this order:
    typed session events. Every tool call has the model's own call id on both
    its request and its completion, reasoning and messages included.
 2. The CLI process log (`sandbox/agent/logs/process-*.log`) of newer CLI
-   versions logs every request sent to the model in full ("Wire request"),
-   which is the whole conversation so far: calls and outputs tied by call id,
-   reasoning, messages.
+   versions logs every request sent to the model in full ("Wire request", or
+   in CLI 1.0.52 its bare `input` array, "Making responses request with
+   input"), which is the whole conversation so far: calls and outputs tied by
+   call id, reasoning, messages.
 3. Older CLI versions log only the model's replies. Those still give every call
    the model made (with ids, reasoning and messages), but no outputs: the
    results of MCP calls come from the gateway transcript (4), and calls to the
@@ -156,17 +157,52 @@ class CopilotAdapter:
     # ------------------------------------------------------------------ 2./3. the process log
 
     _LOG_LINE = re.compile(r"^(\S+Z) \[\w+\] (?:\[[^\]]*\] )?(.*)$")
+    # Openers of a multi-line block: (suffix of the log line, opening char, closing line).
+    # CLI 1.0.52 logs a request as the bare Responses-API `input` array
+    # ("Making responses request with input: ["); later versions log the whole
+    # request object ("Wire request: {"). Replies are a `{` on its own.
+    WIRE_OPENERS = (("Wire request: {", "{", "}"),
+                    ("Making responses request with input: [", "[", "]"))
+    # The CLI masks secrets in its own log as `******`, and a mask that ends
+    # right before an escaped quote eats its backslash (`\"Bearer \"` becomes
+    # `\"******"`), which closes the JSON string early. See misc/ODD_BUGS.md.
+    _MASKED_QUOTE = re.compile(r'(?<!\\)\*{3,}"')
 
     @classmethod
-    def wire_blocks(cls, text: str) -> list[tuple[str, dict]]:
+    def load_masked_json(cls, text: str) -> tuple[Any, int]:
+        """(json.loads(text), masks repaired), or (None, 0) if it can't be read.
+
+        Text that parses is returned as is. Otherwise the mask closest before
+        the parse error gets its backslash back, and so on while each repair
+        moves the error forward; only a text that then parses is accepted, so
+        a block truncated for some other reason still comes back None."""
+        repaired, floor = 0, -1
+        while True:
+            try:
+                return json.loads(text), repaired
+            except json.JSONDecodeError as error:
+                candidates = [m for m in cls._MASKED_QUOTE.finditer(text, 0, error.pos + 1)
+                              if m.end() - 1 > floor]
+                if not candidates or repaired >= 1000:
+                    return None, 0
+                quote = candidates[-1].end() - 1
+                text = text[:quote] + "\\" + text[quote:]
+                floor, repaired = quote + 1, repaired + 1
+            except ValueError:
+                return None, 0
+
+    @classmethod
+    def wire_blocks(cls, text: str, stats: dict | None = None) -> list[tuple[str, dict]]:
         """Every model request and reply the CLI logged, as (timestamp, body).
 
         They are pretty-printed JSON spread over many lines: a request opens
-        with `... [rust:model_wire] Wire request: {`, a reply with a `{` on its
-        own (bare in some versions, timestamped in others) after a `response
-        (Request-ID ...)` / `data:` header, and both close with the first `}`
-        at column 0. Anything else multi-line in the log (model info, tool
-        lists) is skipped by the key check."""
+        with one of `WIRE_OPENERS`, a reply with a `{` on its own (bare in some
+        versions, timestamped in others) after a `response (Request-ID ...)` /
+        `data:` header, and each closes with the first `}` (or `]`) at column
+        0. A request logged as a bare `input` array comes back as
+        `{"input": [...]}`. Anything else multi-line in the log (model info,
+        tool lists) is skipped by the key check. `stats`, when given, counts
+        `array-requests`, `mask-repaired` blocks and `unparsed` ones."""
         lines = text.split("\n")
         blocks, stamp, i = [], "", 0
         while i < len(lines):
@@ -176,16 +212,23 @@ class CopilotAdapter:
                 stamp, body = match.group(1), match.group(2)
             else:
                 body = line
-            if body == "{" or body.endswith("Wire request: {"):
+            opener = ("{", "}") if body == "{" else next(
+                ((o, c) for suffix, o, c in cls.WIRE_OPENERS if body.endswith(suffix)), None)
+            if opener:
                 j = i + 1
-                while j < len(lines) and lines[j].rstrip("\r") != "}":
+                while j < len(lines) and lines[j].rstrip("\r") != opener[1]:
                     j += 1
-                try:
-                    obj = json.loads("{" + "\n".join(lines[i + 1:j + 1]))
-                except ValueError:
-                    obj = None
+                obj, repaired = cls.load_masked_json(opener[0] + "\n".join(lines[i + 1:j + 1]))
+                if isinstance(obj, list):
+                    obj = {"input": obj}
+                    if stats is not None:
+                        stats["array-requests"] = stats.get("array-requests", 0) + 1
                 if isinstance(obj, dict) and ("messages" in obj or "input" in obj or "choices" in obj):
                     blocks.append((stamp, obj))
+                    if repaired and stats is not None:
+                        stats["mask-repaired"] = stats.get("mask-repaired", 0) + 1
+                elif obj is None and stats is not None:
+                    stats["unparsed"] = stats.get("unparsed", 0) + 1
                 i = j
             i += 1
         return blocks
