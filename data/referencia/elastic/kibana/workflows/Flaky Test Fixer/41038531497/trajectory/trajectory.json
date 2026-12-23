@@ -5,7 +5,7 @@
   "run_id": "41038531497",
   "engine": "claude",
   "sources": [
-    "logs/run_41038531497_agent_logs.txt"
+    "logs/5_agent.txt"
   ],
   "status": "completed",
   "conclusion": "success",

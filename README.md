@@ -42,7 +42,12 @@ All 10 runs should pass. Failed tool calls are information about the run itself,
 
 Each of the 10 runs has its folder as it is in the dataset:
 
-- `logs/`: the agent job log, which holds the event stream for Claude runs.
+- `logs/`: the agent job log (`<n>_agent.txt`, named as in the run's log zip), which holds the
+  event stream for Claude runs, and the agent artifact's `agent-stdio.log`. For Copilot runs it
+  also holds the artifact files the trajectory was read from (`agent-session.jsonl`,
+  `sandbox/agent/logs/process-*.log`), at their path in the artifact. A trajectory's `sources`
+  names these `logs/` files. The parser and the validator still read the Copilot records from
+  the agent artifact itself; the copies are byte-identical to the members of the zip.
 - `artifacts/`: the run's gh-aw artifacts, as zips. The miner also unpacks the agent artifact
   into a folder next to its zip. Those folders are left out, as in the dataset: they are identical
   to the zips, and some of their paths are longer than Windows allows. The validator and the parser

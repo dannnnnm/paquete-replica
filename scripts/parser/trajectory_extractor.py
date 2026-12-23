@@ -2,6 +2,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import zipfile
 from typing import Any
 
@@ -53,34 +54,115 @@ def list_agent_artifact(artifacts_dir: Path, run_id) -> list[str]:
     return sorted(names)
 
 
-def job_log_path(run_id) -> str:
-    """The agent job log `retrieve_trajectory` reads, relative to the run dir."""
-    return f"logs/run_{run_id}_agent_logs.txt"
+# The agent job's log at the root of the run's log zip. The number is the job's position in the
+# run, so it changes between workflows and runs. Root only, and the whole name: step logs
+# ("conclusion/7_Download agent output artifact.txt") and agent/system.txt also say "agent".
+JOB_LOG_MEMBER = re.compile(r"^\d+_agent\.txt$")
+STDIO_LOG = "agent-stdio.log"
 
 
-def agent_artifact_path(artifacts_dir: Path, run_id, relative_path: str) -> str | None:
-    """`relative_path` as `artifacts/<artifact>/<member>`, relative to the run dir, from the agent
-    artifact `read_agent_artifact` would read it out of (same search order). <artifact> names the
-    zip without `.zip`, which is also the dir it is extracted to, so the path holds either way."""
+def old_job_log_name(run_id) -> str:
+    """What the job log was called in logs/ before it kept its own name (`misc/rename_logs.py`)."""
+    return f"run_{run_id}_agent_logs.txt"
+
+
+def old_stdio_log_name(run_id) -> str:
+    return f"run_{run_id}_stdio.log"
+
+
+def find_job_log(run_dir: Path, run_id) -> str | None:
+    """The run's agent job log, relative to the run dir: logs/<n>_agent.txt, else the old name; None if absent."""
+    try:
+        names = os.listdir(Path(run_dir) / "logs")
+    except OSError:
+        return None
+    found = sorted(n for n in names if JOB_LOG_MEMBER.match(n))
+    if not found and old_job_log_name(run_id) in names:
+        found = [old_job_log_name(run_id)]
+    return f"logs/{found[0]}" if found else None
+
+
+def write_bytes_atomic(target: Path, data: bytes) -> None:
+    """Write beside the target and swap in, so an interrupted write can't leave a truncated file."""
+    tmp = target.with_name(target.name + ".tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, target)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def locate_agent_member(artifacts_dir: Path, run_id, member: str) -> Path | None:
+    """The agent artifact `read_agent_artifact` would read `member` out of (same search order),
+    as artifacts/<artifact>: the zip's path without `.zip`, which is also the extracted dir's."""
     artifacts_dir = Path(artifacts_dir)
     for directory in sorted(artifacts_dir.glob(f"artifact_{run_id}_agent_*")):
-        if (directory / relative_path).is_file():
-            return f"artifacts/{directory.name}/{relative_path}"
+        if (directory / member).is_file():
+            return directory
     for archive in sorted(artifacts_dir.glob(f"artifact_{run_id}_agent_*.zip")):
         try:
             with zipfile.ZipFile(archive) as zf:
-                zf.getinfo(relative_path)
-            return f"artifacts/{archive.stem}/{relative_path}"
+                zf.getinfo(member)
+            return archive.with_name(archive.name[:-len(".zip")])
         except (KeyError, zipfile.BadZipFile):
             continue
     return None
 
 
+def copy_artifact_member(artifact: Path, member: str, target: Path) -> None:
+    """Copy one member of `artifact` (a `locate_agent_member` path) to `target`, byte for byte.
+
+    Binary on both sides, extracted or zipped: a text-mode copy would rewrite line endings on
+    Windows and replace invalid UTF-8. Written beside the target and swapped in, so an
+    interrupted copy can't leave a truncated file under the real name."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_name(target.name + ".tmp")
+    try:
+        extracted = artifact / member
+        if extracted.is_file():
+            shutil.copyfile(extracted, tmp)
+        else:
+            with zipfile.ZipFile(artifact.with_name(artifact.name + ".zip")) as zf:
+                with zf.open(member) as src, open(tmp, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+        os.replace(tmp, target)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def is_copilot_record(member: str) -> bool:
+    """Whether an agent-artifact member is one of the files a Copilot trajectory can be read from."""
+    return (member in copilot_adapter.SESSION_LOGS
+            or member in (copilot_adapter.RPC_LOG, copilot_adapter.GATEWAY_LOG)
+            or bool(copilot_adapter.SESSION_STATE_LOG.match(member))
+            or bool(copilot_adapter.PROCESS_LOG.match(member)))
+
+
+def copy_copilot_sources(run_dir: Path, run_id, sources: list[str]) -> None:
+    """Put the agent-artifact files `sources` names (logs/<member>) at those paths, and remove
+    record copies it doesn't name: a re-run of the same id reuses the dir. The job log and
+    anything else in logs/ that isn't a Copilot record is left alone."""
+    run_dir = Path(run_dir)
+    logs_dir = run_dir / "logs"
+    members = [m for m in (s.removeprefix("logs/") for s in sources) if is_copilot_record(m)]
+    for member in members:
+        artifact = locate_agent_member(run_dir / "artifacts", run_id, member)
+        if artifact is None:
+            raise FileNotFoundError(f"{member} is in no agent artifact of run {run_id}")
+        copy_artifact_member(artifact, member, logs_dir / member)
+    if logs_dir.is_dir():
+        for path in [p for p in logs_dir.rglob("*") if p.is_file()]:
+            member = path.relative_to(logs_dir).as_posix()
+            if is_copilot_record(member) and member not in members:
+                path.unlink()
+
+
 def copilot_source_files(artifacts_dir: Path, run_id, source: str | None,
                          results_source: str | None = None) -> list[str]:
-    """The files a Copilot trajectory built from `source` was read from (`agent_artifact_path`
-    form), by the same rules `copilot_steps` follows; [] for an unknown source. The usage file
-    only feeds the iterations' system step, so it isn't one of them."""
+    """The files a Copilot trajectory built from `source` was read from, by the same rules
+    `copilot_steps` follows; [] for an unknown source. Given as logs/<member>, relative to the
+    run dir: where `copy_copilot_sources` copies them, at their path in the agent artifact. The
+    usage file only feeds the iterations' system step, so it isn't one of them."""
     members = list_agent_artifact(artifacts_dir, run_id)
     process_logs = [n for n in members if copilot_adapter.PROCESS_LOG.match(n)]
     # The gateway log is only read alongside the rpc transcript.
@@ -97,8 +179,7 @@ def copilot_source_files(artifacts_dir: Path, run_id, source: str | None,
         names = rpc
     else:
         names = []
-    located = (agent_artifact_path(artifacts_dir, run_id, n) for n in names if n in members)
-    return [p for p in located if p is not None]
+    return [f"logs/{n}" for n in names if n in members]
 
 
 def _has_action(steps: list[Step]) -> bool:
@@ -170,7 +251,9 @@ class TrajectoryExtractor:
         self.display_name = display_name
         self.run_id = run_id
         run_dir = Path(paths.repo_dir(repo_owner, repo_name)) / "workflows" / workflow_name / run_id
+        self.run_dir = run_dir
         self.artifacts_dir = run_dir / "artifacts"
+        self.sources: list[str] = []  # set by extract_trajectory; empty when it extracts nothing
         self.out_path = str(run_dir / "trajectory" / "trajectory.json")
         self.status = status
         self.conclusion = conclusion
@@ -307,6 +390,14 @@ class TrajectoryExtractor:
 
         return [json.loads(line) for line in raw.splitlines() if line.strip()]
 
+    def copy_sources(self) -> None:
+        """Copy the artifact files a Copilot trajectory was read from to the logs/ paths its
+        `sources` names. Separate from `extract_trajectory` because the validator re-runs that
+        one and must not write to the tree. After an extraction that found nothing it does
+        nothing, since any trajectory.json already there still names the existing copies."""
+        if self.sources:
+            copy_copilot_sources(self.run_dir, self.run_id, self.sources)
+
     def extract_trajectory(self):
         
         provider = None
@@ -338,12 +429,15 @@ class TrajectoryExtractor:
         # whole run, not of any one step.
         engine = provider.name if steps else CopilotAdapter.name
         # What the trajectory was read from, as paths relative to the run dir; the Copilot
-        # fallback replaces it with the artifact files it used.
-        self.sources = [job_log_path(self.run_id)]
+        # fallback replaces it with the artifact files it used, at the logs/ paths
+        # `copy_sources` copies them to.
+        job_log = find_job_log(self.run_dir, self.run_id)
+        self.sources = [job_log] if job_log else []
         if len(steps) == 0:
             steps = self._extract_copilot_steps()
 
         if len(steps) == 0:
+            self.sources = []
             logger.warning(f"No steps extracted from data.")
         else:
             grouped = self._group_iterations(steps)

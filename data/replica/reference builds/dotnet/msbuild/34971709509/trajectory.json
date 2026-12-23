@@ -5,7 +5,7 @@
   "run_id": 34971709509,
   "engine": "copilot",
   "sources": [
-    "artifacts/artifact_34971709509_agent_10398705339/sandbox/agent/logs/process-1789477047710-130.log"
+    "logs/sandbox/agent/logs/process-1789477047710-130.log"
   ],
   "trajectory": [
     {

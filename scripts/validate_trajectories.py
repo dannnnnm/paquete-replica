@@ -85,6 +85,7 @@ import json
 import logging
 import random
 import re
+import shutil
 import sys
 import tempfile
 from collections import Counter
@@ -807,8 +808,11 @@ def make_run(owner, repo, run, repo_dir: Path) -> Run:
     return Run(owner, repo, run, name, repo_dir / "workflows" / name / str(run["id"]))
 
 
-def agent_log(r: Run) -> Path:
-    return r.run_dir / source_parts.job_log_path(r.run_id)
+def agent_log(r: Run) -> str | None:
+    """The agent job log's path relative to the run dir, or None."""
+    if r.files is not None:
+        return source_parts.pick_job_log(r.files, r.run_id)
+    return source_parts.find_job_log(r.run_dir)
 
 
 def load_files(r: Run, copied: Path | None = None):
@@ -833,12 +837,15 @@ def _decode(data: bytes | None) -> str | None:
 
 
 def read_agent_log(r: Run) -> str | None:
+    log = agent_log(r)
+    if log is None:
+        return None
     if r.files is None:  # drawing the sample: read the one file without copying the rest
         try:
-            return agent_log(r).read_text(encoding="utf-8")
+            return (r.run_dir / log).read_text(encoding="utf-8")
         except OSError:
             return None
-    return _decode(r.files.get(source_parts.job_log_path(r.run_id)))
+    return _decode(r.files[log])
 
 
 def agent_members(r: Run) -> dict[str, str]:
@@ -976,7 +983,7 @@ def load_copilot_source(r: Run) -> Source | None:
 
 def read_line_source(r: Run, engine: str | None, text: str) -> Source | None:
     reader = {"claude": read_claude, "openai": read_openai, "google": read_google}.get(engine)
-    return reader(f"logs/{agent_log(r).name}", text) if reader else None
+    return reader(agent_log(r), text) if reader else None
 
 
 def load_source(r: Run) -> Source | None:
@@ -1724,7 +1731,7 @@ def pick(root: Path, sample: int, seed: int) -> tuple[list[Run], int]:
     runs = []
     for owner, repo, run, repo_dir in pool:  # lazily: only stat as many run dirs as needed
         r = make_run(owner, repo, run, repo_dir)
-        if not (r.run_dir / "trajectory" / "trajectory.json").is_file() and not agent_log(r).is_file():
+        if not (r.run_dir / "trajectory" / "trajectory.json").is_file() and agent_log(r) is None:
             continue  # no log to have extracted from: expired, never ran, or not retrieved
         runs.append(r)
         if len(runs) >= sample:
@@ -1755,6 +1762,10 @@ def main() -> int:
         for r in runs:
             # Copy the sources and their detected lines first: the checks then read the copy.
             copied = target / r.parts_path("sources")
+            # data/replica is reused from one validation to the next: drop the run's earlier
+            # copies, so a file the run no longer has (a renamed log) isn't read again.
+            for stale in (copied, target / r.parts_path("intermediate")):
+                shutil.rmtree(stale, ignore_errors=True)
             try:
                 r.parts = source_parts.collect(r.run_dir, copied, target / r.parts_path("intermediate"))
             except Exception as exc:

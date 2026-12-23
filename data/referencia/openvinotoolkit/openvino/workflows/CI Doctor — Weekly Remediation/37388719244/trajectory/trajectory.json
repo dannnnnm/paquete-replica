@@ -5,10 +5,10 @@
   "run_id": "37388719244",
   "engine": "copilot",
   "sources": [
-    "artifacts/artifact_37388719244_agent_11381334047/sandbox/agent/logs/process-1791243137014-390.1.log",
-    "artifacts/artifact_37388719244_agent_11381334047/sandbox/agent/logs/process-1791243137014-390.2.log",
-    "artifacts/artifact_37388719244_agent_11381334047/sandbox/agent/logs/process-1791243137014-390.3.log",
-    "artifacts/artifact_37388719244_agent_11381334047/sandbox/agent/logs/process-1791243137014-390.log"
+    "logs/sandbox/agent/logs/process-1791243137014-390.1.log",
+    "logs/sandbox/agent/logs/process-1791243137014-390.2.log",
+    "logs/sandbox/agent/logs/process-1791243137014-390.3.log",
+    "logs/sandbox/agent/logs/process-1791243137014-390.log"
   ],
   "status": "completed",
   "conclusion": "success",

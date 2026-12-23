@@ -5,7 +5,7 @@
   "run_id": 36757226923,
   "engine": "claude",
   "sources": [
-    "logs/run_36757226923_agent_logs.txt"
+    "logs/3_agent.txt"
   ],
   "trajectory": [
     {

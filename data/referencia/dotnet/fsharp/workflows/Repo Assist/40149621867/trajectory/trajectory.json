@@ -5,7 +5,7 @@
   "run_id": "40149621867",
   "engine": "copilot",
   "sources": [
-    "artifacts/artifact_40149621867_agent_12582467507/sandbox/agent/logs/process-1792890780816-180.log"
+    "logs/sandbox/agent/logs/process-1792890780816-180.log"
   ],
   "status": "completed",
   "conclusion": "success",

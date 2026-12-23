@@ -20,8 +20,8 @@ request/reply item (requests repeat the whole conversation, so each item is
 kept the first time it appears, at the line its block starts), or for the MCP
 gateway log the raw text. `line` counts from 1 in that file.
 
-Sources looked for: the agent job log (logs/run_<id>_agent_logs.txt: Claude,
-OpenAI and Gemini event streams) and, in the agent artifact, agent-session.jsonl,
+Sources looked for: the agent job log (logs/<n>_agent.txt, or
+logs/run_<id>_agent_logs.txt in trees not migrated yet: Claude, OpenAI and Gemini event streams) and, in the agent artifact, agent-session.jsonl,
 copilot-session-state/*/events.jsonl, sandbox/agent/logs/process-*.log,
 mcp-logs/rpc-messages.jsonl and mcp-logs/mcp-gateway.log.
 
@@ -55,8 +55,22 @@ ARTIFACT_MEMBERS = [re.compile(rf"^{re.escape(SESSION_LOG)}$"), SESSION_STATE_LO
                     re.compile(rf"^{re.escape(RPC_LOG)}$"), re.compile(rf"^{re.escape(GATEWAY_LOG)}$")]
 
 
-def job_log_path(run_id) -> str:
-    return f"logs/run_{run_id}_agent_logs.txt"
+JOB_LOG = re.compile(r"^logs/\d+_agent\.txt$")
+
+
+def pick_job_log(paths, run_id) -> str | None:
+    """The agent job log among run-dir-relative paths: logs/<n>_agent.txt, whose number varies
+    by run, else the name it had before misc/rename_logs.py."""
+    paths = set(paths)
+    old = f"logs/run_{run_id}_agent_logs.txt"
+    return next(iter(sorted(p for p in paths if JOB_LOG.match(p))), old if old in paths else None)
+
+
+def find_job_log(run_dir: Path) -> str | None:
+    logs = Path(run_dir) / "logs"
+    if not logs.is_dir():
+        return None
+    return pick_job_log((f"logs/{p.name}" for p in logs.iterdir()), Path(run_dir).name)
 
 
 def sniff(event: dict) -> str | None:
@@ -93,9 +107,9 @@ def find_sources(run_dir: Path) -> dict[str, bytes]:
     """Relative path -> bytes of every source file the run has."""
     run_dir = Path(run_dir)
     found = {}
-    log = run_dir / job_log_path(run_dir.name)
-    if log.is_file():
-        found[job_log_path(run_dir.name)] = log.read_bytes()
+    log = find_job_log(run_dir)
+    if log is not None:
+        found[log] = (run_dir / log).read_bytes()
     for entry in agent_artifacts(run_dir):
         stem = entry.name[:-4] if entry.name.endswith(".zip") else entry.name
         if entry.is_dir():

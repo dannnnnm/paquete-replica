@@ -5,7 +5,7 @@
   "run_id": "41467828303",
   "engine": "copilot",
   "sources": [
-    "artifacts/artifact_41467828303_agent_13154726282/agent-session.jsonl"
+    "logs/agent-session.jsonl"
   ],
   "status": "completed",
   "conclusion": "success",
